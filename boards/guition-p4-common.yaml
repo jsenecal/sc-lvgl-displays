@@ -1,13 +1,16 @@
 # Common to Guition's ESP32-P4 boards: ESP32-P4 with an ESP32-C6 Wi-Fi co-processor over SDIO,
 # MIPI-DSI screen, touch on I2C. Pins from Guition's demo code and the community configs of
 # agillis/esphome-modular-lvgl-buttons (MIT).
+substitutions:
+  # Production silicon (rev 3) is assumed. Early batches have rev 1.x chips (esptool prints
+  # "Chip is ESP32-P4 (revision v1.x)" when flashing): set this to "true" in the device file.
+  engineering_sample: "false"
+
 esp32:
   variant: esp32p4
   flash_size: 16MB
   cpu_frequency: 360MHz
-  # Production silicon (rev 3) is assumed. Early batches have rev 1.x chips (esptool prints
-  # "Chip is ESP32-P4 (revision v1.x)" when flashing): uncomment for those.
-  # engineering_sample: true
+  engineering_sample: ${engineering_sample}
   framework:
     type: esp-idf
     advanced:

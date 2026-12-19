@@ -77,8 +77,8 @@ Each command is sent with `source` set to `<device name>/<button>` (for example
   white or noisy screen.
 - **JC8012P4A1:** batch 2624 or later needs `display_model: JC8012P4A1-V2`. The wrong model shows
   horizontal lines. Set `rotation: "270"` if the image is upside down for how it is mounted.
-- **Older ESP32-P4 chips:** if flashing reports `ESP32-P4 (revision v1.x)`, uncomment
-  `engineering_sample: true` in `boards/guition-p4-common.yaml`.
+- **Older ESP32-P4 chips:** if flashing reports `ESP32-P4 (revision v1.x)`, add
+  `engineering_sample: "true"` to the device file's substitutions.
 
 Pins come from Guition's demo code and the community configs of
 [agillis/esphome-modular-lvgl-buttons](https://github.com/agillis/esphome-modular-lvgl-buttons)
