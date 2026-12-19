@@ -3,13 +3,28 @@
 substitutions:
   name: sc-cockpit-10in
   friendly_name: Star Citizen 10in
-  font_tile: montserrat_14
-  font_small: montserrat_18
-  font_mid: montserrat_24
-  font_big: montserrat_40
-  arc_size: "200"
+  font_tile: f_tile
+  font_small: f_label
+  font_mid: f_mid
+  font_big: f_num
+  arc_size: "220"
 
 packages:
   base: !include common/base.yaml
   board: !include boards/guition-jc8012p4a1.yaml
   ui: !include ui/hud.yaml
+
+# Design E: Rajdhani for labels, Share Tech Mono for the big numbers (downloaded at build time).
+font:
+  - file: { type: gfonts, family: Rajdhani, weight: 700 }
+    id: f_tile
+    size: 16
+  - file: { type: gfonts, family: Rajdhani, weight: 700 }
+    id: f_label
+    size: 20
+  - file: { type: gfonts, family: Rajdhani, weight: 700 }
+    id: f_mid
+    size: 28
+  - file: "gfonts://Share Tech Mono"
+    id: f_num
+    size: 40

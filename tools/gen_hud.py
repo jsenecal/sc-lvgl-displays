@@ -3,8 +3,10 @@
 Run from anywhere: python3 tools/gen_hud.py
 """
 import re
-from pathlib import Path
 from collections import defaultdict
+from pathlib import Path
+
+from lvgl_common import FACES, ann_paint, face_update, flag_paint, shield_gauge
 
 ACTIONS = defaultdict(list)   # topic -> list of YAML action blocks (6-space indented)
 ORDER = []
@@ -51,25 +53,10 @@ def alert_colour(field, label_id):
 """)
 
 def flag_colour(field, tile_id, on_values=("ON",), amber=()):
-    cond = " || ".join(f'x == "{v}"' for v in on_values)
-    am = "".join(f'\n            if (x == "{v}") return lv_color_hex(${{c_warn}});' for v in amber)
-    on(f"state/{field}", f"""      - lvgl.widget.update:
-          id: {tile_id}
-          bg_color: !lambda |-
-            if ({cond}) return lv_color_hex(${{c_accent}});{am}
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${{c_panel}});
-            return lv_color_hex(${{c_dim}});
-""")
+    on(f"state/{field}", flag_paint(tile_id, on_values, amber))
 
 def ann_colour(field, tile_id):
-    on(f"state/{field}", f"""      - lvgl.widget.update:
-          id: {tile_id}
-          bg_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${{c_ok}});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${{c_warn}});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${{c_bad}});
-            return lv_color_hex(${{c_dim}});
-""")
+    on(f"state/{field}", ann_paint(tile_id))
 
 def publish(action, source):
     return f"""- mqtt.publish:
@@ -174,36 +161,17 @@ def warnings(p):
     return tile_row("WARNINGS", [tiles])
 
 def shields_block(p, arc_size="arc_size"):
-    arc_value("shields", f"{p}_arc_shields")
-    on("state/shields", set_text(f"{p}_shields", 'return x == "none" ? std::string("-") : x + "%";'))
-    faces = ""
-    for face, letter in [("front", "F"), ("back", "B"), ("left", "L"), ("right", "R")]:
-        text_value(f"shield_{face}", f"{p}_s{letter.lower()}", "%")
-        faces += lbl(text=letter, color="c_muted") + lbl(f"{p}_s{letter.lower()}")
+    on("state/shields", set_text(f"{p}_lbl_shields", 'return x == "none" ? std::string("-") : x + "%";'))
+    for face, letter, _ in FACES:
+        on(f"state/shield_{face}", face_update(f"{p}_", letter))
     text_value("hull", f"{p}_hull", "%"); bar_value("hull", f"{p}_bar_hull")
     return f"""- obj:
     styles: bare
     width: 100%
     flex_grow: 1
     widgets:
-      - arc:
-          id: {p}_arc_shields
-          align: CENTER
-          width: ${{{arc_size}}}
-          height: ${{{arc_size}}}
-          min_value: 0
-          max_value: 100
-          value: 0
-          adjustable: false
-          arc_width: 14
-          arc_color: 0x1B2430
-          indicator:
-            arc_width: 14
-            arc_color: ${{c_accent}}
-          knob:
-            bg_opa: TRANSP
-{indent(lbl(f"{p}_shields", font="font_big", extra="align: CENTER"), 6)}""" + hbox(faces, align_main="SPACE_AROUND") + row("HULL", f"{p}_hull") + \
-        f"- bar: {{ id: {p}_bar_hull, width: 100%, height: 10, min_value: 0, max_value: 100, value: 0 }}\n"
+{indent(shield_gauge(f"{p}_", size=f"${{{arc_size}}}"), 6)}""" + row("HULL", f"{p}_hull") + \
+        f"- bar: {{ id: {p}_bar_hull, width: 100%, height: 8, min_value: 0, max_value: 100, value: 0, radius: 2, bg_color: ${{c_dim}}, bg_opa: COVER, indicator: {{ bg_color: ${{c_accent}}, radius: 2 }} }}\n"
 
 VITALS = [("health", "HEALTH", ""), ("oxygen", "OXYGEN", "%"), ("body_temp", "BODY TEMP", "C"),
           ("heart_rate", "HEART", "BPM"), ("hunger", "HUNGER", ""), ("thirst", "THIRST", ""),
@@ -381,9 +349,6 @@ doc = f"""# Complete HUD for the 10.1" (1280x800, landscape), with one page per 
 # Needs the substitutions font_tile, font_small, font_mid, font_big and arc_size.
 # Generated from the field catalog; edit freely.
 
-substitutions:
-  c_muted: "0x7A8694"
-
 text_sensor:
 {chr(10).join(sensors)}
 script:
@@ -420,8 +385,9 @@ lvgl:
     - id: panel
       bg_color: ${{c_panel}}
       bg_opa: COVER
-      border_width: 0
-      radius: 8
+      border_color: ${{c_frame}}
+      border_width: 1
+      radius: 6
       pad_all: 10
       pad_row: 4
       pad_column: 8
@@ -439,16 +405,28 @@ lvgl:
       pad_all: 0
     - id: tile
       text_font: ${{font_tile}}
-      bg_color: ${{c_dim}}
+      bg_color: ${{c_void}}
       bg_opa: COVER
-      border_width: 0
-      radius: 6
+      border_color: ${{c_dim}}
+      border_width: 1
+      radius: 4
       pad_all: 0
-      text_color: ${{c_text}}
+      text_color: ${{c_faint}}
     - id: cmd_button
-      bg_color: 0x1B2430
-      radius: 10
+      bg_color: ${{c_panel}}
+      bg_opa: COVER
+      border_color: ${{c_key}}
+      border_width: 1
+      radius: 6
+      shadow_width: 0
       text_color: ${{c_text}}
+  theme:
+    button:
+      shadow_width: 0
+      checked:
+        bg_color: ${{c_accent}}
+        border_color: ${{c_accent}}
+        text_color: ${{c_ink}}
   pages:
 {pages}"""
 

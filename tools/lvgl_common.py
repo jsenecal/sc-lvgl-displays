@@ -1,0 +1,169 @@
+"""Shared by the screen generators: design E's state colours and the four-face shield gauge.
+
+Design E ("amber glass"): amber on warm black. Amber fill means on, an outline means off or
+normal, orange is a caution, red only a major warning. The palette itself is in
+common/base.yaml.
+"""
+
+# State -> (background, border, text) colour substitutions.
+STATES = {
+    "on": ("c_accent", "c_accent", "c_ink"),
+    "off": ("c_panel", "c_frame", "c_muted"),
+    "moving": ("c_move", "c_accent", "c_text"),
+    "na": ("c_void", "c_dim", "c_faint"),
+    "nominal": ("c_panel", "c_frame", "c_text"),
+    "minor": ("c_accent", "c_accent", "c_ink"),
+    "major": ("c_bad", "c_bad", "c_white"),
+}
+
+
+def paint(widget_id, cases, default):
+    """lvgl.widget.update colouring a tile or button from the topic value `x`.
+
+    cases: list of (C++ condition, state); default: the state when none match.
+    """
+    out = f"""      - lvgl.widget.update:
+          id: {widget_id}
+"""
+    for i, prop in enumerate(("bg_color", "border_color", "text_color")):
+        body = "".join(
+            f"\n            if ({cond}) return lv_color_hex(${{{STATES[state][i]}}});"
+            for cond, state in cases
+        )
+        out += f"""          {prop}: !lambda |-{body}
+            return lv_color_hex(${{{STATES[default][i]}}});
+"""
+    return out
+
+
+def ann_paint(tile_id):
+    """Annunciator: outline when nominal, amber when minor, red when major."""
+    return paint(
+        tile_id,
+        [('x == "NOMINAL"', "nominal"), ('x.rfind("MINOR", 0) == 0', "minor"), ('x.rfind("MAJOR", 0) == 0', "major")],
+        "na",
+    )
+
+
+def flag_paint(tile_id, on_values=("ON",), moving=()):
+    """Status tile: amber when on, amber outline while moving, dark when not installed."""
+    cases = [(" || ".join(f'x == "{v}"' for v in on_values), "on")]
+    if moving:
+        cases.append((" || ".join(f'x == "{v}"' for v in moving), "moving"))
+    cases.append(('x == "NOT_INSTALLED" || x == "none"', "na"))
+    return paint(tile_id, cases, "off")
+
+
+# Shield gauge: four 86-degree segments (front on top, then right, back, left; LVGL angles run
+# clockwise from 3 o'clock), each filling with its face's level. The total sits in the middle.
+FACES = [("front", "f", 227), ("right", "r", 317), ("back", "b", 47), ("left", "l", 137)]
+
+
+def face_update(prefix, letter):
+    """Actions for a shield face topic: fill its segment, colour it by level, update its label."""
+    return f"""      - lvgl.arc.update:
+          id: {prefix}arc_s{letter}
+          value: !lambda 'return parse_number<float>(x).value_or(0);'
+          indicator:
+            arc_color: !lambda |-
+              float v = parse_number<float>(x).value_or(0);
+              if (v < 25) return lv_color_hex(${{c_bad}});
+              if (v < 50) return lv_color_hex(${{c_warn}});
+              return lv_color_hex(${{c_accent}});
+      - lvgl.label.update:
+          id: {prefix}lbl_s{letter}
+          text: !lambda 'return x == "none" ? std::string("{letter.upper()} -") : "{letter.upper()} " + x;'
+"""
+
+
+def shield_gauge(prefix="", size="${arc_size}", width=16):
+    """The gauge widgets: a square of `size` holding four arcs, the total and the face labels."""
+    arcs = "".join(f"""    - arc:
+        id: {prefix}arc_s{letter}
+        align: CENTER
+        width: 100%
+        height: 100%
+        rotation: {rot}
+        start_angle: 0
+        end_angle: 86
+        min_value: 0
+        max_value: 100
+        value: 0
+        adjustable: false
+        clickable: false
+        bg_opa: TRANSP
+        arc_width: {width}
+        arc_color: ${{c_dim}}
+        arc_rounded: false
+        indicator:
+          arc_width: {width}
+          arc_color: ${{c_accent}}
+          arc_rounded: false
+        knob:
+          bg_opa: TRANSP
+          pad_all: 0
+""" for _, letter, rot in FACES)
+    inset = width + 10
+    return f"""- obj:
+    width: {size}
+    height: {size}
+    align: CENTER
+    bg_opa: TRANSP
+    border_width: 0
+    pad_all: 0
+    widgets:
+{arcs}    - label: {{ id: {prefix}lbl_shields, align: CENTER, y: -8, text: "-", text_font: ${{font_big}}, text_color: ${{c_text}} }}
+    - label: {{ align: CENTER, y: 24, text: SHIELDS, text_color: ${{c_muted}} }}
+    - label: {{ id: {prefix}lbl_sf, align: TOP_MID, y: {inset}, text: "F -", text_color: ${{c_text}} }}
+    - label: {{ id: {prefix}lbl_sb, align: BOTTOM_MID, y: -{inset}, text: "B -", text_color: ${{c_text}} }}
+    - label: {{ id: {prefix}lbl_sl, align: LEFT_MID, x: {inset}, text: "L -", text_color: ${{c_text}} }}
+    - label: {{ id: {prefix}lbl_sr, align: RIGHT_MID, x: -{inset}, text: "R -", text_color: ${{c_text}} }}
+"""
+
+
+# Styles shared by every screen. A framed panel, a frameless box, a tile and a command button.
+STYLES = """  style_definitions:
+    - id: panel
+      bg_color: ${c_panel}
+      bg_opa: COVER
+      border_color: ${c_frame}
+      border_width: 1
+      radius: 6
+      pad_all: 10
+      pad_row: 6
+      pad_column: 8
+    - id: bare
+      bg_opa: TRANSP
+      border_width: 0
+      pad_all: 0
+      pad_row: 8
+      pad_column: 8
+    - id: tile
+      bg_color: ${c_void}
+      bg_opa: COVER
+      border_color: ${c_dim}
+      border_width: 1
+      radius: 4
+      pad_all: 0
+      text_color: ${c_faint}
+    - id: cmd_button
+      bg_color: ${c_panel}
+      bg_opa: COVER
+      border_color: ${c_key}
+      border_width: 1
+      radius: 6
+      shadow_width: 0
+      text_color: ${c_text}
+  theme:
+    button:
+      shadow_width: 0
+      checked:
+        bg_color: ${c_accent}
+        border_color: ${c_accent}
+        text_color: ${c_ink}
+"""
+
+
+def title(text):
+    """A panel's title: amber, small, at the top."""
+    return f"- label: {{ text: \"{text}\", text_color: ${{c_accent}} }}\n"

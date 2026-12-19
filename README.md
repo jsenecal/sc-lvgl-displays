@@ -28,20 +28,27 @@ automatically from the telemetry:
   buttons.
 
 Every page has a header with the ship, location, jurisdiction, an armistice badge, CrimeStat,
-aUEC and the bridge status. Status tiles are blue when on, grey when off, amber while moving
-(gear, VTOL), and dark when not installed or without a value. Tiles for toggleable systems are
+aUEC and the bridge status. Status tiles are filled amber when on, outlined when off, dark amber
+while moving (gear, VTOL), and dark when not installed or without a value. Tiles for toggleable systems are
 also buttons that send the toggle action the SDK field catalog gives for that field; PWR ALL
 and IFCS CORE need a long press, so a stray touch can't turn the ship off. Vitals and
-environment values turn amber or red at the catalog's warning limits.
+environment values turn orange or red at the catalog's warning limits.
 
-**Full layout (7"):** vehicle name and bridge status; a shield arc with the four faces; hull, speed,
-quantum state and ETA; the ten annunciator tiles (grey off or no value, green nominal, amber
-minor, red major); six buttons: GEAR, LIGHTS, DOORS, LOCKS, MODE (shows the master mode), ATC.
+**Full layout (7"):** vehicle, location, an armistice badge and the bridge status; the shield
+gauge; hull and speed; quantum state, destination, ETA and calibration; the ten annunciator
+tiles (outlined when nominal, amber minor, red major, dark without a value); six buttons: GEAR,
+LIGHTS, DOORS, LOCKS, MODE (shows the master mode), ATC.
 
-**Compact layout:** vehicle name and status, the shield arc, hull, quantum state and ETA, and
+**Compact layout:** vehicle name and status, the shield gauge, hull, quantum state and ETA, and
 two buttons: GEAR and LIGHTS.
 
-A button is highlighted while its state is on in the game (gear deployed, lights on, doors open,
+**Design:** amber on warm black. Amber fill means on, an outline means off or normal, orange is
+a caution and red only a major warning. Labels are Rajdhani and big numbers Share Tech Mono
+(fetched from Google Fonts at build time). The shield gauge is a ring of four segments, front on
+top, back below, left and right at the sides; each fills with its face's level and turns orange
+under 50% and red under 25%, with the total in the middle. Colours are in `common/base.yaml`.
+
+A button fills amber while its state is on in the game (gear deployed, lights on, doors open,
 doors locked). "-" means the game has no value (not in a seat, no vehicle).
 
 ## Files
@@ -50,7 +57,8 @@ doors locked). "-" means the game has no value (not in a seat, no vehicle).
 - `boards/`: hardware only (display, touch, backlight, Wi-Fi co-processor).
 - `ui/hud.yaml`, `ui/full.yaml`, `ui/compact.yaml`: the screens. Sizes are relative, so a layout fits any
   screen of the same orientation. The device files set the fonts and the arc size.
-- `tools/`: the scripts that wrote the screens (`gen_hud.py` for `ui/hud.yaml`, `gen_ui.py` for the other two).
+- `tools/`: the scripts that write the screens (`gen_hud.py` for `ui/hud.yaml`, `gen_ui.py` for the
+  other two, `lvgl_common.py` for what they share: state colours, styles, the shield gauge).
 
 ## Setup
 

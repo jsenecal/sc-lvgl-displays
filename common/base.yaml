@@ -2,15 +2,24 @@
 substitutions:
   base: sc                     # SCB_MQTT_BASE_TOPIC of the bridge
   source: ${name}              # `source` prefix of each command, logged by the bridge
-  # Colours
-  c_bg: "0x05080C"
-  c_panel: "0x101820"
-  c_text: "0xE6EDF3"
-  c_dim: "0x3A4450"
-  c_accent: "0x2E9BFF"
-  c_ok: "0x1F7A3A"
-  c_warn: "0xC98A00"
-  c_bad: "0xC0262D"
+  # Colours: design E, amber on warm black. Amber fill means on, an outline off or normal,
+  # orange a caution, red only a major warning.
+  c_bg: "0x0A0907"       # page
+  c_panel: "0x13110D"    # panels, off tiles
+  c_frame: "0x4A3A1A"    # panel frames, off outlines
+  c_key: "0x7A5C1E"      # command button outline
+  c_text: "0xFFD9A0"     # values
+  c_muted: "0x9A8460"    # captions
+  c_accent: "0xFFB000"   # amber: on, titles, gauges
+  c_ink: "0x0A0907"      # text on amber
+  c_move: "0x3A2A08"     # moving (gear, VTOL): dark amber
+  c_dim: "0x221B10"      # gauge tracks, inactive outlines
+  c_void: "0x0E0C09"     # not installed or no value
+  c_faint: "0x4A3E2A"    # text with no value
+  c_warn: "0xFF7A1A"     # caution
+  c_bad: "0xE5484D"      # major warning
+  c_white: "0xFFFFFF"    # text on red
+  c_ok: "0x4A3A1A"       # nominal (an outline, as the frames)
 
 esphome:
   name: ${name}
