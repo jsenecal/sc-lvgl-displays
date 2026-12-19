@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: ${{ matrix.device }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [sc-cockpit-10in, sc-cockpit-7in, sc-cockpit-4in]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: jdx/mise-action@v5
+      - name: Placeholder secrets
+        run: |
+          sed "s|generate-me|$(openssl rand -base64 32)|" secrets.example.yaml > secrets.yaml
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.platformio
+            .esphome/build/${{ matrix.device }}/.pioenvs
+          key: esphome-${{ matrix.device }}-${{ hashFiles('mise.toml') }}
+      - name: Validate
+        run: esphome config ${{ matrix.device }}.yaml > /dev/null
+      - name: Compile
+        run: esphome compile ${{ matrix.device }}.yaml

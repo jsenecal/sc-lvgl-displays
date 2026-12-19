@@ -1,6 +1,6 @@
-"""Writes esphome/ui/full.yaml (7") and esphome/ui/compact.yaml (4.3").
+"""Writes ui/full.yaml (7") and ui/compact.yaml (4.3").
 
-Run from anywhere: python3 esphome/tools/gen_ui.py
+Run from anywhere: python3 tools/gen_ui.py
 """
 import re
 from pathlib import Path

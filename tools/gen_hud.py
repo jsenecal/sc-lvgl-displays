@@ -1,6 +1,6 @@
-"""Writes esphome/ui/hud.yaml: the 10.1" HUD with flight, driving and on-foot pages.
+"""Writes ui/hud.yaml: the 10.1" HUD with flight, driving and on-foot pages.
 
-Run from anywhere: python3 esphome/tools/gen_hud.py
+Run from anywhere: python3 tools/gen_hud.py
 """
 import re
 from pathlib import Path
