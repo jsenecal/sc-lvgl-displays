@@ -6,7 +6,7 @@ substitutions:
   font_small: f_label
   font_mid: f_mid
   font_big: f_num
-  arc_size: "240"
+  arc_size: "190"
 
 packages:
   base: !include common/base.yaml

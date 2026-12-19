@@ -5,7 +5,7 @@ Run from anywhere: python3 tools/gen_ui.py
 import re
 from pathlib import Path
 
-from lvgl_common import BLINKERS, FACES, STYLES, ann_paint, blink_paint, blink_yaml, face_update, shield_gauge, speed_text, title
+from lvgl_common import BLINKERS, FACES, STYLES, ann_paint, blink_paint, blink_yaml, face_update, flag_paint, shield_gauge, speed_text, title
 
 UI = Path(__file__).resolve().parent.parent / "ui"
 DASH = 'x == "none" ? std::string("-") : '
@@ -80,10 +80,30 @@ def common_sensors():
             snprintf(buf, sizeof(buf), "ETA %02d:%02d", *s / 60, *s % 60);
             return std::string(buf);
 """),
+    ]
+    return s
+
+
+def button_sensors():
+    return [
         sub("gear", "state/gear", blink_paint("btn_gear", [('x == "DEPLOYED"', "on")], "key", rest="key")),
         sub("lights", "state/lights", checked("btn_lights", 'x == "ON"')),
     ]
-    return s
+
+
+def value(field, label_id, unit=""):
+    u = f' + " {unit}"' if unit else ""
+    return sub(field, f"state/{field}", label(label_id, f'return {DASH}x{u};'))
+
+
+def alert(field, label_id):
+    return sub(f"alert_{field}", f"alert/{field}", f"""      - lvgl.label.update:
+          id: {label_id}
+          text_color: !lambda |-
+            if (x == "warning") return lv_color_hex(${{c_warn}});
+            if (x == "danger" || x == "critical") return lv_color_hex(${{c_bad}});
+            return lv_color_hex(${{c_text}});
+""")
 
 
 def location_sensors():
@@ -115,6 +135,35 @@ def button(id_, text, action, extra_label_id=None):
           topic: ${{base}}/cmd/trigger
           payload: '{{"action":"{action}","source":"${{source}}/{id_[4:]}"}}'
 """
+
+
+def toggle(sensors, field, text_, action, long_press=False, on_values=("ON",), moving=()):
+    """A status tile that is also a button sending the field's toggle action (catalog)."""
+    tid = f"tile_{field}"
+    sensors.append(sub(field, f"state/{field}", flag_paint(tid, on_values, moving)))
+    ev = "on_long_press" if long_press else "on_click"
+    return f"""- button:
+    id: {tid}
+    styles: tile
+    flex_grow: 1
+    height: 100%
+    widgets: [label: {{ text: "{text_}", align: CENTER }}]
+    {ev}:
+      - mqtt.publish:
+          topic: ${{base}}/cmd/trigger
+          payload: '{{"action":"{action}","source":"${{source}}/{field}"}}'
+"""
+
+
+def tile_row(caption, tiles):
+    return f"""- obj:
+    styles: bare
+    width: 100%
+    flex_grow: 1
+    layout: {{ type: flex, flex_flow: ROW, pad_column: 6, flex_align_cross: CENTER }}
+    widgets:
+    - label: {{ text: "{caption}", width: 78, text_color: ${{c_muted}} }}
+{indent(tiles, 4)}"""
 
 
 def bar(id_):
@@ -177,7 +226,7 @@ def header(location=True):
 {indent(body, 4)}"""
 
 
-def page(widgets, pad):
+def page(widgets, pad, gap=12):
     return f"""
 lvgl:
   default_font: ${{font_small}}
@@ -191,7 +240,7 @@ lvgl:
             width: 100%
             height: 100%
             pad_all: {pad}
-            layout: {{ type: flex, flex_flow: COLUMN, pad_row: 12 }}
+            layout: {{ type: flex, flex_flow: COLUMN, pad_row: {gap} }}
             widgets:
 {indent(widgets, 14)}"""
 
@@ -202,35 +251,79 @@ def full():
     BLINKERS.clear()
     out = [HEADER.format(title="Full cockpit, landscape: 7\" (1024x600). Design E.")]
     s = common_sensors() + location_sensors()
+
+    # Flight
     s.append(sub("speed", "state/speed", speed_text("lbl_speed")))
-    s.append(sub("qt_dest", "state/qt_dest", label("lbl_dest", f'return {DASH}x;')))
+    flight = title("FLIGHT") + text("lbl_speed", "font_big", "c_accent")
+    for f, cap, unit in [("alt", "ALT", "m"), ("radar_alt", "R-ALT", "m"), ("vsi", "VSI", "m/s"),
+                         ("heading", "HDG", "deg"), ("g_current", "G", "G")]:
+        s.append(value(f, f"lbl_{f}", unit))
+        flight += row_kv(cap, f"lbl_{f}")
+
+    # Quantum
+    s.append(value("qt_dest", "lbl_dest"))
+    s.append(value("qt_fuel", "lbl_qfuel", "%"))
     s.append(sub("qt_calib", "state/qt_calib", bar_update("bar_calib")))
+    quantum = (title("QUANTUM") + text("lbl_qt", "font_mid", "c_accent") + row_kv("DEST", "lbl_dest")
+               + text("lbl_eta", value="") + row_kv("Q FUEL", "lbl_qfuel")
+               + text(None, color="c_muted", value="CALIBRATION") + bar("bar_calib"))
+
+    # Pilot vitals, coloured by the catalog's limits
+    pilot = title("PILOT")
+    for f, cap, unit in [("health", "HEALTH", ""), ("oxygen", "OXYGEN", "%"), ("body_temp", "BODY TEMP", "C"),
+                         ("heart_rate", "HEART", "BPM"), ("hunger", "HUNGER", ""), ("thirst", "THIRST", "")]:
+        s.append(value(f, f"lbl_{f}", unit))
+        if f in ("health", "oxygen", "body_temp"):
+            s.append(alert(f, f"lbl_{f}"))
+        pilot += row_kv(cap, f"lbl_{f}")
+
+    shields = panel(title("SHIELDS") + shield_gauge() + row_kv("HULL", "lbl_hull") + bar("bar_hull"),
+                    grow=5, align="SPACE_BETWEEN", cross="CENTER")
+    main = box(shields + panel(flight, grow=4) + panel(quantum, grow=4) + panel(pilot, grow=4), grow=7)
+
+    # Toggle tiles: tap to toggle (long press for PWR ALL and CORE)
+    dep = dict(on_values=("DEPLOYED",), moving=("DEPLOYING", "RETRACTING"))
+    ifcs = (toggle(s, "ifcs_core", "CORE", "v_ifcs_core_toggle", long_press=True)
+            + toggle(s, "ifcs_stability", "STAB", "v_ifcs_stability_toggle")
+            + toggle(s, "ifcs_coupled", "DECOUPLE", "v_ifcs_vector_decoupling_toggle", on_values=("OFF",))
+            + toggle(s, "ifcs_esp", "ESP", "v_ifcs_toggle_esp")
+            + toggle(s, "ifcs_gravity_comp", "GRAV", "v_ifcs_gravity_compensation_toggle")
+            + toggle(s, "ifcs_g_safe", "G-SAFE", "v_ifcs_toggle_gforce_safety")
+            + toggle(s, "ifcs_speed_limiter", "SPD LIM", "v_ifcs_speed_limiter_toggle")
+            + toggle(s, "ifcs_prox_assist", "PROX", "v_ifcs_proximity_assist_toggle"))
+    systems = (toggle(s, "pwr_all", "PWR ALL", "v_power_toggle", long_press=True)
+               + toggle(s, "pwr_engines", "ENG", "v_power_toggle_thrusters")
+               + toggle(s, "pwr_weapons", "WPN", "v_power_toggle_weapons")
+               + toggle(s, "pwr_shields", "SHLD", "v_power_toggle_shields")
+               + toggle(s, "gear", "GEAR", "v_toggle_landing_system", **dep)
+               + toggle(s, "vtol", "VTOL", "v_vtol_toggle", **dep)
+               + toggle(s, "lights", "LIGHTS", "v_lights")
+               + toggle(s, "light_amp", "LAMP", "v_light_amplification_toggle"))
+
+    # Annunciators: outline nominal, amber minor, red major, dark no value
+    anns = ["pwr", "wpn", "thr", "shld", "cool", "qdrv", "radr", "prox", "hit", "misl"]
+    for a in anns:
+        s.append(sub(f"ann_{a}", f"state/ann_{a}", ann_paint(f"tile_{a}")))
+    warn = "".join(f"- obj: {{ id: tile_{a}, styles: tile, flex_grow: 1, height: 100%, "
+                   f"widgets: [label: {{ text: {a.upper()}, align: CENTER }}] }}\n" for a in anns)
+
+    # Commands
     s.append(sub("master_mode", "state/master_mode", label(
         "lbl_mode", 'if (x == "none") return std::string("MODE"); if (x == "NAVIGATION") return std::string("NAV"); return x;')))
     s.append(sub("doors_open", "state/doors_open", checked("btn_doors", 'x == "OPENED"')))
     s.append(sub("doors_lock", "state/doors_lock", checked("btn_locks", 'x == "LOCKED"')))
-    anns = ["pwr", "wpn", "thr", "shld", "cool", "qdrv", "radr", "prox", "hit", "misl"]
-    for a in anns:
-        s.append(sub(f"ann_{a}", f"state/ann_{a}", ann_paint(f"tile_{a}")))
-    out.append("text_sensor:\n" + "\n".join(s))
+    buttons = (button("btn_flight_ready", "FLIGHT READY", "v_flightready")
+               + button("btn_mode", "MODE", "v_master_mode_cycle", "lbl_mode")
+               + button("btn_quantum", "QUANTUM", "v_toggle_qdrive_engagement")
+               + button("btn_doors", "DOORS", "v_toggle_all_doors")
+               + button("btn_locks", "LOCKS", "v_toggle_all_doorlocks")
+               + button("btn_atc", "ATC", "v_atc_request"))
 
-    shields = panel(title("SHIELDS") + shield_gauge(), grow=5, align="START", cross="CENTER")
-    hull = panel(title("HULL / SPEED") + text("lbl_hull", "font_big") + bar("bar_hull")
-                 + text("lbl_speed", "font_big", "c_accent"), grow=3)
-    quantum = panel(title("QUANTUM") + text("lbl_qt", "font_mid", "c_accent") + row_kv("DEST", "lbl_dest")
-                    + text("lbl_eta", value="") + text(None, color="c_muted", value="CALIBRATION") + bar("bar_calib"), grow=4)
-    tiles = "".join(f"- obj: {{ id: tile_{a}, styles: tile, flex_grow: 1, height: 100%, "
-                    f"widgets: [label: {{ text: {a.upper()}, align: CENTER }}] }}\n" for a in anns)
-    buttons = (button("btn_gear", "GEAR", "v_toggle_landing_system") + button("btn_lights", "LIGHTS", "v_lights")
-               + button("btn_doors", "DOORS", "v_toggle_all_doors") + button("btn_locks", "LOCKS", "v_toggle_all_doorlocks")
-               + button("btn_mode", "MODE", "v_master_mode_cycle", "lbl_mode") + button("btn_atc", "ATC", "v_atc_request"))
-    widgets = (header()
-               + box(shields + hull + quantum, grow=5)
-               + "# Annunciators: outline nominal, amber minor, red major, dark no value\n"
-               + box(tiles, grow=1, gap=6)
-               + "# Commands: amber while on in the game, blinking while moving\n"
-               + box(buttons, grow=2))
-    out.append(page(widgets, 12))
+    out.append("text_sensor:\n" + "\n".join(s))
+    widgets = (header() + main
+               + tile_row("IFCS", ifcs) + tile_row("SYSTEMS", systems) + tile_row("WARN", warn)
+               + "# Commands: amber while on in the game\n" + box(buttons, grow=2))
+    out.append(page(widgets, 10, gap=8))
     out.append(blink_yaml())
     return "".join(out)
 
@@ -238,7 +331,7 @@ def full():
 def compact():
     BLINKERS.clear()
     out = [HEADER.format(title="Compact cockpit, portrait: 4.3\" (480x800). Design E: shields, hull, quantum, gear and lights.")]
-    out.append("text_sensor:\n" + "\n".join(common_sensors()))
+    out.append("text_sensor:\n" + "\n".join(common_sensors() + button_sensors()))
     shields = panel(title("SHIELDS") + shield_gauge() + row_kv("HULL", "lbl_hull") + bar("bar_hull"),
                     grow=5, size="width: 100%", cross="CENTER")
     quantum = panel(title("QUANTUM") + text("lbl_qt", "font_big", "c_accent") + text("lbl_eta", value=""),

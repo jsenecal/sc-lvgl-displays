@@ -34,10 +34,13 @@ also buttons that send the toggle action the SDK field catalog gives for that fi
 and IFCS CORE need a long press, so a stray touch can't turn the ship off. Vitals and
 environment values turn orange or red at the catalog's warning limits.
 
-**Full layout (7"):** vehicle, location, an armistice badge and the bridge status; the shield
-gauge; hull and speed; quantum state, destination, ETA and calibration; the ten annunciator
-tiles (outlined when nominal, amber minor, red major, dark without a value); six buttons: GEAR,
-LIGHTS, DOORS, LOCKS, MODE (shows the master mode), ATC.
+**Full layout (7"):** vehicle, location, an armistice badge and the bridge status; four
+panels: the shield gauge with hull, flight (speed, altitude, radar altitude, vertical speed,
+heading, G), quantum (state, destination, ETA, fuel, calibration) and the pilot's vitals
+(coloured at the catalog's limits); a row of IFCS tiles and a row of power and systems tiles
+that toggle their system when tapped (long press for PWR ALL and CORE; GEAR and VTOL blink
+while moving); the ten annunciators (outlined when nominal, amber minor, red major); six
+buttons: FLIGHT READY, MODE (shows the master mode), QUANTUM, DOORS, LOCKS, ATC.
 
 **Compact layout:** vehicle name and status, the shield gauge, hull, quantum state and ETA, and
 two buttons: GEAR and LIGHTS.
