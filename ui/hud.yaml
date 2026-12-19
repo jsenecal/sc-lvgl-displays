@@ -681,7 +681,7 @@ text_sensor:
               return lv_color_hex(${c_accent});
       - lvgl.label.update:
           id: fl_lbl_sf
-          text: !lambda 'return x == "none" ? std::string("F -") : "F " + x;'
+          text: !lambda 'return std::string("F ") + (x == "none" ? std::string("-") : x);'
       - lvgl.arc.update:
           id: dr_arc_sf
           value: !lambda 'return parse_number<float>(x).value_or(0);'
@@ -693,7 +693,7 @@ text_sensor:
               return lv_color_hex(${c_accent});
       - lvgl.label.update:
           id: dr_lbl_sf
-          text: !lambda 'return x == "none" ? std::string("F -") : "F " + x;'
+          text: !lambda 'return std::string("F ") + (x == "none" ? std::string("-") : x);'
 
   - platform: mqtt_subscribe
     id: t_state_shield_right
@@ -710,7 +710,7 @@ text_sensor:
               return lv_color_hex(${c_accent});
       - lvgl.label.update:
           id: fl_lbl_sr
-          text: !lambda 'return x == "none" ? std::string("R -") : "R " + x;'
+          text: !lambda 'return std::string("R\n") + (x == "none" ? std::string("-") : x);'
       - lvgl.arc.update:
           id: dr_arc_sr
           value: !lambda 'return parse_number<float>(x).value_or(0);'
@@ -722,7 +722,7 @@ text_sensor:
               return lv_color_hex(${c_accent});
       - lvgl.label.update:
           id: dr_lbl_sr
-          text: !lambda 'return x == "none" ? std::string("R -") : "R " + x;'
+          text: !lambda 'return std::string("R\n") + (x == "none" ? std::string("-") : x);'
 
   - platform: mqtt_subscribe
     id: t_state_shield_back
@@ -739,7 +739,7 @@ text_sensor:
               return lv_color_hex(${c_accent});
       - lvgl.label.update:
           id: fl_lbl_sb
-          text: !lambda 'return x == "none" ? std::string("B -") : "B " + x;'
+          text: !lambda 'return std::string("B ") + (x == "none" ? std::string("-") : x);'
       - lvgl.arc.update:
           id: dr_arc_sb
           value: !lambda 'return parse_number<float>(x).value_or(0);'
@@ -751,7 +751,7 @@ text_sensor:
               return lv_color_hex(${c_accent});
       - lvgl.label.update:
           id: dr_lbl_sb
-          text: !lambda 'return x == "none" ? std::string("B -") : "B " + x;'
+          text: !lambda 'return std::string("B ") + (x == "none" ? std::string("-") : x);'
 
   - platform: mqtt_subscribe
     id: t_state_shield_left
@@ -768,7 +768,7 @@ text_sensor:
               return lv_color_hex(${c_accent});
       - lvgl.label.update:
           id: fl_lbl_sl
-          text: !lambda 'return x == "none" ? std::string("L -") : "L " + x;'
+          text: !lambda 'return std::string("L\n") + (x == "none" ? std::string("-") : x);'
       - lvgl.arc.update:
           id: dr_arc_sl
           value: !lambda 'return parse_number<float>(x).value_or(0);'
@@ -780,7 +780,7 @@ text_sensor:
               return lv_color_hex(${c_accent});
       - lvgl.label.update:
           id: dr_lbl_sl
-          text: !lambda 'return x == "none" ? std::string("L -") : "L " + x;'
+          text: !lambda 'return std::string("L\n") + (x == "none" ? std::string("-") : x);'
 
   - platform: mqtt_subscribe
     id: t_state_hull
@@ -2620,115 +2620,123 @@ lvgl:
                               flex_grow: 1
                               widgets:
                                 - obj:
-                                    width: ${arc_size}
+                                    width: 100%
                                     height: ${arc_size}
-                                    align: CENTER
                                     bg_opa: TRANSP
                                     border_width: 0
                                     pad_all: 0
+                                    scrollable: false
                                     widgets:
-                                    - arc:
-                                        id: fl_arc_sf
+                                    - obj:
+                                        width: ${arc_size}
+                                        height: ${arc_size}
                                         align: CENTER
-                                        width: 100%
-                                        height: 100%
-                                        rotation: 227
-                                        start_angle: 0
-                                        end_angle: 86
-                                        min_value: 0
-                                        max_value: 100
-                                        value: 0
-                                        adjustable: false
-                                        clickable: false
                                         bg_opa: TRANSP
-                                        arc_width: 16
-                                        arc_color: ${c_dim}
-                                        arc_rounded: false
-                                        indicator:
-                                          arc_width: 16
-                                          arc_color: ${c_accent}
-                                          arc_rounded: false
-                                        knob:
-                                          bg_opa: TRANSP
-                                          pad_all: 0
-                                    - arc:
-                                        id: fl_arc_sr
-                                        align: CENTER
-                                        width: 100%
-                                        height: 100%
-                                        rotation: 317
-                                        start_angle: 0
-                                        end_angle: 86
-                                        min_value: 0
-                                        max_value: 100
-                                        value: 0
-                                        adjustable: false
-                                        clickable: false
-                                        bg_opa: TRANSP
-                                        arc_width: 16
-                                        arc_color: ${c_dim}
-                                        arc_rounded: false
-                                        indicator:
-                                          arc_width: 16
-                                          arc_color: ${c_accent}
-                                          arc_rounded: false
-                                        knob:
-                                          bg_opa: TRANSP
-                                          pad_all: 0
-                                    - arc:
-                                        id: fl_arc_sb
-                                        align: CENTER
-                                        width: 100%
-                                        height: 100%
-                                        rotation: 47
-                                        start_angle: 0
-                                        end_angle: 86
-                                        min_value: 0
-                                        max_value: 100
-                                        value: 0
-                                        adjustable: false
-                                        clickable: false
-                                        bg_opa: TRANSP
-                                        arc_width: 16
-                                        arc_color: ${c_dim}
-                                        arc_rounded: false
-                                        indicator:
-                                          arc_width: 16
-                                          arc_color: ${c_accent}
-                                          arc_rounded: false
-                                        knob:
-                                          bg_opa: TRANSP
-                                          pad_all: 0
-                                    - arc:
-                                        id: fl_arc_sl
-                                        align: CENTER
-                                        width: 100%
-                                        height: 100%
-                                        rotation: 137
-                                        start_angle: 0
-                                        end_angle: 86
-                                        min_value: 0
-                                        max_value: 100
-                                        value: 0
-                                        adjustable: false
-                                        clickable: false
-                                        bg_opa: TRANSP
-                                        arc_width: 16
-                                        arc_color: ${c_dim}
-                                        arc_rounded: false
-                                        indicator:
-                                          arc_width: 16
-                                          arc_color: ${c_accent}
-                                          arc_rounded: false
-                                        knob:
-                                          bg_opa: TRANSP
-                                          pad_all: 0
-                                    - label: { id: fl_lbl_shields, align: CENTER, y: -8, text: "-", text_font: "${font_big}", text_color: "${c_text}" }
-                                    - label: { align: CENTER, y: 24, text: SHIELDS, text_color: "${c_muted}" }
-                                    - label: { id: fl_lbl_sf, align: TOP_MID, y: 26, text: "F -", text_color: "${c_text}" }
-                                    - label: { id: fl_lbl_sb, align: BOTTOM_MID, y: -26, text: "B -", text_color: "${c_text}" }
-                                    - label: { id: fl_lbl_sl, align: LEFT_MID, x: 26, text: "L -", text_color: "${c_text}" }
-                                    - label: { id: fl_lbl_sr, align: RIGHT_MID, x: -26, text: "R -", text_color: "${c_text}" }
+                                        border_width: 0
+                                        pad_all: 0
+                                        scrollable: false
+                                        widgets:
+                                        - arc:
+                                            id: fl_arc_sf
+                                            align: CENTER
+                                            width: 100%
+                                            height: 100%
+                                            rotation: 227
+                                            start_angle: 0
+                                            end_angle: 86
+                                            min_value: 0
+                                            max_value: 100
+                                            value: 0
+                                            adjustable: false
+                                            clickable: false
+                                            bg_opa: TRANSP
+                                            arc_width: 16
+                                            arc_color: ${c_dim}
+                                            arc_rounded: false
+                                            indicator:
+                                              arc_width: 16
+                                              arc_color: ${c_accent}
+                                              arc_rounded: false
+                                            knob:
+                                              bg_opa: TRANSP
+                                              pad_all: 0
+                                        - arc:
+                                            id: fl_arc_sr
+                                            align: CENTER
+                                            width: 100%
+                                            height: 100%
+                                            rotation: 317
+                                            start_angle: 0
+                                            end_angle: 86
+                                            min_value: 0
+                                            max_value: 100
+                                            value: 0
+                                            adjustable: false
+                                            clickable: false
+                                            bg_opa: TRANSP
+                                            arc_width: 16
+                                            arc_color: ${c_dim}
+                                            arc_rounded: false
+                                            indicator:
+                                              arc_width: 16
+                                              arc_color: ${c_accent}
+                                              arc_rounded: false
+                                            knob:
+                                              bg_opa: TRANSP
+                                              pad_all: 0
+                                        - arc:
+                                            id: fl_arc_sb
+                                            align: CENTER
+                                            width: 100%
+                                            height: 100%
+                                            rotation: 47
+                                            start_angle: 0
+                                            end_angle: 86
+                                            min_value: 0
+                                            max_value: 100
+                                            value: 0
+                                            adjustable: false
+                                            clickable: false
+                                            bg_opa: TRANSP
+                                            arc_width: 16
+                                            arc_color: ${c_dim}
+                                            arc_rounded: false
+                                            indicator:
+                                              arc_width: 16
+                                              arc_color: ${c_accent}
+                                              arc_rounded: false
+                                            knob:
+                                              bg_opa: TRANSP
+                                              pad_all: 0
+                                        - arc:
+                                            id: fl_arc_sl
+                                            align: CENTER
+                                            width: 100%
+                                            height: 100%
+                                            rotation: 137
+                                            start_angle: 0
+                                            end_angle: 86
+                                            min_value: 0
+                                            max_value: 100
+                                            value: 0
+                                            adjustable: false
+                                            clickable: false
+                                            bg_opa: TRANSP
+                                            arc_width: 16
+                                            arc_color: ${c_dim}
+                                            arc_rounded: false
+                                            indicator:
+                                              arc_width: 16
+                                              arc_color: ${c_accent}
+                                              arc_rounded: false
+                                            knob:
+                                              bg_opa: TRANSP
+                                              pad_all: 0
+                                        - label: { id: fl_lbl_shields, align: CENTER, text: "-", text_font: "${font_mid}", text_color: "${c_text}" }
+                                        - label: { id: fl_lbl_sf, align: TOP_MID, y: 24, text: "F -", text_color: "${c_text}" }
+                                        - label: { id: fl_lbl_sb, align: BOTTOM_MID, y: -24, text: "B -", text_color: "${c_text}" }
+                                    - label: { id: fl_lbl_sl, align: LEFT_MID, text: "L\n-", text_align: CENTER, text_color: "${c_text}" }
+                                    - label: { id: fl_lbl_sr, align: RIGHT_MID, text: "R\n-", text_align: CENTER, text_color: "${c_text}" }
                           - obj:
                               styles: row
                               widgets:
@@ -3301,115 +3309,123 @@ lvgl:
                               flex_grow: 1
                               widgets:
                                 - obj:
-                                    width: ${arc_size}
+                                    width: 100%
                                     height: ${arc_size}
-                                    align: CENTER
                                     bg_opa: TRANSP
                                     border_width: 0
                                     pad_all: 0
+                                    scrollable: false
                                     widgets:
-                                    - arc:
-                                        id: dr_arc_sf
+                                    - obj:
+                                        width: ${arc_size}
+                                        height: ${arc_size}
                                         align: CENTER
-                                        width: 100%
-                                        height: 100%
-                                        rotation: 227
-                                        start_angle: 0
-                                        end_angle: 86
-                                        min_value: 0
-                                        max_value: 100
-                                        value: 0
-                                        adjustable: false
-                                        clickable: false
                                         bg_opa: TRANSP
-                                        arc_width: 16
-                                        arc_color: ${c_dim}
-                                        arc_rounded: false
-                                        indicator:
-                                          arc_width: 16
-                                          arc_color: ${c_accent}
-                                          arc_rounded: false
-                                        knob:
-                                          bg_opa: TRANSP
-                                          pad_all: 0
-                                    - arc:
-                                        id: dr_arc_sr
-                                        align: CENTER
-                                        width: 100%
-                                        height: 100%
-                                        rotation: 317
-                                        start_angle: 0
-                                        end_angle: 86
-                                        min_value: 0
-                                        max_value: 100
-                                        value: 0
-                                        adjustable: false
-                                        clickable: false
-                                        bg_opa: TRANSP
-                                        arc_width: 16
-                                        arc_color: ${c_dim}
-                                        arc_rounded: false
-                                        indicator:
-                                          arc_width: 16
-                                          arc_color: ${c_accent}
-                                          arc_rounded: false
-                                        knob:
-                                          bg_opa: TRANSP
-                                          pad_all: 0
-                                    - arc:
-                                        id: dr_arc_sb
-                                        align: CENTER
-                                        width: 100%
-                                        height: 100%
-                                        rotation: 47
-                                        start_angle: 0
-                                        end_angle: 86
-                                        min_value: 0
-                                        max_value: 100
-                                        value: 0
-                                        adjustable: false
-                                        clickable: false
-                                        bg_opa: TRANSP
-                                        arc_width: 16
-                                        arc_color: ${c_dim}
-                                        arc_rounded: false
-                                        indicator:
-                                          arc_width: 16
-                                          arc_color: ${c_accent}
-                                          arc_rounded: false
-                                        knob:
-                                          bg_opa: TRANSP
-                                          pad_all: 0
-                                    - arc:
-                                        id: dr_arc_sl
-                                        align: CENTER
-                                        width: 100%
-                                        height: 100%
-                                        rotation: 137
-                                        start_angle: 0
-                                        end_angle: 86
-                                        min_value: 0
-                                        max_value: 100
-                                        value: 0
-                                        adjustable: false
-                                        clickable: false
-                                        bg_opa: TRANSP
-                                        arc_width: 16
-                                        arc_color: ${c_dim}
-                                        arc_rounded: false
-                                        indicator:
-                                          arc_width: 16
-                                          arc_color: ${c_accent}
-                                          arc_rounded: false
-                                        knob:
-                                          bg_opa: TRANSP
-                                          pad_all: 0
-                                    - label: { id: dr_lbl_shields, align: CENTER, y: -8, text: "-", text_font: "${font_big}", text_color: "${c_text}" }
-                                    - label: { align: CENTER, y: 24, text: SHIELDS, text_color: "${c_muted}" }
-                                    - label: { id: dr_lbl_sf, align: TOP_MID, y: 26, text: "F -", text_color: "${c_text}" }
-                                    - label: { id: dr_lbl_sb, align: BOTTOM_MID, y: -26, text: "B -", text_color: "${c_text}" }
-                                    - label: { id: dr_lbl_sl, align: LEFT_MID, x: 26, text: "L -", text_color: "${c_text}" }
-                                    - label: { id: dr_lbl_sr, align: RIGHT_MID, x: -26, text: "R -", text_color: "${c_text}" }
+                                        border_width: 0
+                                        pad_all: 0
+                                        scrollable: false
+                                        widgets:
+                                        - arc:
+                                            id: dr_arc_sf
+                                            align: CENTER
+                                            width: 100%
+                                            height: 100%
+                                            rotation: 227
+                                            start_angle: 0
+                                            end_angle: 86
+                                            min_value: 0
+                                            max_value: 100
+                                            value: 0
+                                            adjustable: false
+                                            clickable: false
+                                            bg_opa: TRANSP
+                                            arc_width: 16
+                                            arc_color: ${c_dim}
+                                            arc_rounded: false
+                                            indicator:
+                                              arc_width: 16
+                                              arc_color: ${c_accent}
+                                              arc_rounded: false
+                                            knob:
+                                              bg_opa: TRANSP
+                                              pad_all: 0
+                                        - arc:
+                                            id: dr_arc_sr
+                                            align: CENTER
+                                            width: 100%
+                                            height: 100%
+                                            rotation: 317
+                                            start_angle: 0
+                                            end_angle: 86
+                                            min_value: 0
+                                            max_value: 100
+                                            value: 0
+                                            adjustable: false
+                                            clickable: false
+                                            bg_opa: TRANSP
+                                            arc_width: 16
+                                            arc_color: ${c_dim}
+                                            arc_rounded: false
+                                            indicator:
+                                              arc_width: 16
+                                              arc_color: ${c_accent}
+                                              arc_rounded: false
+                                            knob:
+                                              bg_opa: TRANSP
+                                              pad_all: 0
+                                        - arc:
+                                            id: dr_arc_sb
+                                            align: CENTER
+                                            width: 100%
+                                            height: 100%
+                                            rotation: 47
+                                            start_angle: 0
+                                            end_angle: 86
+                                            min_value: 0
+                                            max_value: 100
+                                            value: 0
+                                            adjustable: false
+                                            clickable: false
+                                            bg_opa: TRANSP
+                                            arc_width: 16
+                                            arc_color: ${c_dim}
+                                            arc_rounded: false
+                                            indicator:
+                                              arc_width: 16
+                                              arc_color: ${c_accent}
+                                              arc_rounded: false
+                                            knob:
+                                              bg_opa: TRANSP
+                                              pad_all: 0
+                                        - arc:
+                                            id: dr_arc_sl
+                                            align: CENTER
+                                            width: 100%
+                                            height: 100%
+                                            rotation: 137
+                                            start_angle: 0
+                                            end_angle: 86
+                                            min_value: 0
+                                            max_value: 100
+                                            value: 0
+                                            adjustable: false
+                                            clickable: false
+                                            bg_opa: TRANSP
+                                            arc_width: 16
+                                            arc_color: ${c_dim}
+                                            arc_rounded: false
+                                            indicator:
+                                              arc_width: 16
+                                              arc_color: ${c_accent}
+                                              arc_rounded: false
+                                            knob:
+                                              bg_opa: TRANSP
+                                              pad_all: 0
+                                        - label: { id: dr_lbl_shields, align: CENTER, text: "-", text_font: "${font_mid}", text_color: "${c_text}" }
+                                        - label: { id: dr_lbl_sf, align: TOP_MID, y: 24, text: "F -", text_color: "${c_text}" }
+                                        - label: { id: dr_lbl_sb, align: BOTTOM_MID, y: -24, text: "B -", text_color: "${c_text}" }
+                                    - label: { id: dr_lbl_sl, align: LEFT_MID, text: "L\n-", text_align: CENTER, text_color: "${c_text}" }
+                                    - label: { id: dr_lbl_sr, align: RIGHT_MID, text: "R\n-", text_align: CENTER, text_color: "${c_text}" }
                           - obj:
                               styles: row
                               widgets:

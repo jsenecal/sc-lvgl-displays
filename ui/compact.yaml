@@ -48,7 +48,7 @@ text_sensor:
               return lv_color_hex(${c_accent});
       - lvgl.label.update:
           id: lbl_sf
-          text: !lambda 'return x == "none" ? std::string("F -") : "F " + x;'
+          text: !lambda 'return std::string("F ") + (x == "none" ? std::string("-") : x);'
 
   - platform: mqtt_subscribe
     id: shield_right
@@ -65,7 +65,7 @@ text_sensor:
               return lv_color_hex(${c_accent});
       - lvgl.label.update:
           id: lbl_sr
-          text: !lambda 'return x == "none" ? std::string("R -") : "R " + x;'
+          text: !lambda 'return std::string("R\n") + (x == "none" ? std::string("-") : x);'
 
   - platform: mqtt_subscribe
     id: shield_back
@@ -82,7 +82,7 @@ text_sensor:
               return lv_color_hex(${c_accent});
       - lvgl.label.update:
           id: lbl_sb
-          text: !lambda 'return x == "none" ? std::string("B -") : "B " + x;'
+          text: !lambda 'return std::string("B ") + (x == "none" ? std::string("-") : x);'
 
   - platform: mqtt_subscribe
     id: shield_left
@@ -99,7 +99,7 @@ text_sensor:
               return lv_color_hex(${c_accent});
       - lvgl.label.update:
           id: lbl_sl
-          text: !lambda 'return x == "none" ? std::string("L -") : "L " + x;'
+          text: !lambda 'return std::string("L\n") + (x == "none" ? std::string("-") : x);'
 
   - platform: mqtt_subscribe
     id: hull
@@ -212,6 +212,7 @@ lvgl:
             styles: bare
             width: 100%
             height: 100%
+            scrollable: false
             pad_all: 16
             layout: { type: flex, flex_flow: COLUMN, pad_row: 12 }
             widgets:
@@ -219,6 +220,7 @@ lvgl:
                   styles: bare
                   width: 100%
                   height: SIZE_CONTENT
+                  scrollable: false
                   layout: { type: flex, flex_flow: ROW, flex_align_cross: CENTER }
                   widgets:
                   - label: { id: lbl_vehicle, text: "-", text_font: "${font_mid}", text_color: "${c_accent}" }
@@ -228,119 +230,128 @@ lvgl:
                   styles: panel
                   flex_grow: 5
                   width: 100%
+                  scrollable: false
                   layout: { type: flex, flex_flow: COLUMN, flex_align_main: SPACE_EVENLY, flex_align_cross: CENTER }
                   widgets:
                   - label: { text: "SHIELDS", text_color: "${c_accent}" }
                   - obj:
-                      width: ${arc_size}
+                      width: 100%
                       height: ${arc_size}
-                      align: CENTER
                       bg_opa: TRANSP
                       border_width: 0
                       pad_all: 0
+                      scrollable: false
                       widgets:
-                      - arc:
-                          id: arc_sf
+                      - obj:
+                          width: ${arc_size}
+                          height: ${arc_size}
                           align: CENTER
-                          width: 100%
-                          height: 100%
-                          rotation: 227
-                          start_angle: 0
-                          end_angle: 86
-                          min_value: 0
-                          max_value: 100
-                          value: 0
-                          adjustable: false
-                          clickable: false
                           bg_opa: TRANSP
-                          arc_width: 16
-                          arc_color: ${c_dim}
-                          arc_rounded: false
-                          indicator:
-                            arc_width: 16
-                            arc_color: ${c_accent}
-                            arc_rounded: false
-                          knob:
-                            bg_opa: TRANSP
-                            pad_all: 0
-                      - arc:
-                          id: arc_sr
-                          align: CENTER
-                          width: 100%
-                          height: 100%
-                          rotation: 317
-                          start_angle: 0
-                          end_angle: 86
-                          min_value: 0
-                          max_value: 100
-                          value: 0
-                          adjustable: false
-                          clickable: false
-                          bg_opa: TRANSP
-                          arc_width: 16
-                          arc_color: ${c_dim}
-                          arc_rounded: false
-                          indicator:
-                            arc_width: 16
-                            arc_color: ${c_accent}
-                            arc_rounded: false
-                          knob:
-                            bg_opa: TRANSP
-                            pad_all: 0
-                      - arc:
-                          id: arc_sb
-                          align: CENTER
-                          width: 100%
-                          height: 100%
-                          rotation: 47
-                          start_angle: 0
-                          end_angle: 86
-                          min_value: 0
-                          max_value: 100
-                          value: 0
-                          adjustable: false
-                          clickable: false
-                          bg_opa: TRANSP
-                          arc_width: 16
-                          arc_color: ${c_dim}
-                          arc_rounded: false
-                          indicator:
-                            arc_width: 16
-                            arc_color: ${c_accent}
-                            arc_rounded: false
-                          knob:
-                            bg_opa: TRANSP
-                            pad_all: 0
-                      - arc:
-                          id: arc_sl
-                          align: CENTER
-                          width: 100%
-                          height: 100%
-                          rotation: 137
-                          start_angle: 0
-                          end_angle: 86
-                          min_value: 0
-                          max_value: 100
-                          value: 0
-                          adjustable: false
-                          clickable: false
-                          bg_opa: TRANSP
-                          arc_width: 16
-                          arc_color: ${c_dim}
-                          arc_rounded: false
-                          indicator:
-                            arc_width: 16
-                            arc_color: ${c_accent}
-                            arc_rounded: false
-                          knob:
-                            bg_opa: TRANSP
-                            pad_all: 0
-                      - label: { id: lbl_shields, align: CENTER, y: -8, text: "-", text_font: "${font_big}", text_color: "${c_text}" }
-                      - label: { align: CENTER, y: 24, text: SHIELDS, text_color: "${c_muted}" }
-                      - label: { id: lbl_sf, align: TOP_MID, y: 26, text: "F -", text_color: "${c_text}" }
-                      - label: { id: lbl_sb, align: BOTTOM_MID, y: -26, text: "B -", text_color: "${c_text}" }
-                      - label: { id: lbl_sl, align: LEFT_MID, x: 26, text: "L -", text_color: "${c_text}" }
-                      - label: { id: lbl_sr, align: RIGHT_MID, x: -26, text: "R -", text_color: "${c_text}" }
+                          border_width: 0
+                          pad_all: 0
+                          scrollable: false
+                          widgets:
+                          - arc:
+                              id: arc_sf
+                              align: CENTER
+                              width: 100%
+                              height: 100%
+                              rotation: 227
+                              start_angle: 0
+                              end_angle: 86
+                              min_value: 0
+                              max_value: 100
+                              value: 0
+                              adjustable: false
+                              clickable: false
+                              bg_opa: TRANSP
+                              arc_width: 16
+                              arc_color: ${c_dim}
+                              arc_rounded: false
+                              indicator:
+                                arc_width: 16
+                                arc_color: ${c_accent}
+                                arc_rounded: false
+                              knob:
+                                bg_opa: TRANSP
+                                pad_all: 0
+                          - arc:
+                              id: arc_sr
+                              align: CENTER
+                              width: 100%
+                              height: 100%
+                              rotation: 317
+                              start_angle: 0
+                              end_angle: 86
+                              min_value: 0
+                              max_value: 100
+                              value: 0
+                              adjustable: false
+                              clickable: false
+                              bg_opa: TRANSP
+                              arc_width: 16
+                              arc_color: ${c_dim}
+                              arc_rounded: false
+                              indicator:
+                                arc_width: 16
+                                arc_color: ${c_accent}
+                                arc_rounded: false
+                              knob:
+                                bg_opa: TRANSP
+                                pad_all: 0
+                          - arc:
+                              id: arc_sb
+                              align: CENTER
+                              width: 100%
+                              height: 100%
+                              rotation: 47
+                              start_angle: 0
+                              end_angle: 86
+                              min_value: 0
+                              max_value: 100
+                              value: 0
+                              adjustable: false
+                              clickable: false
+                              bg_opa: TRANSP
+                              arc_width: 16
+                              arc_color: ${c_dim}
+                              arc_rounded: false
+                              indicator:
+                                arc_width: 16
+                                arc_color: ${c_accent}
+                                arc_rounded: false
+                              knob:
+                                bg_opa: TRANSP
+                                pad_all: 0
+                          - arc:
+                              id: arc_sl
+                              align: CENTER
+                              width: 100%
+                              height: 100%
+                              rotation: 137
+                              start_angle: 0
+                              end_angle: 86
+                              min_value: 0
+                              max_value: 100
+                              value: 0
+                              adjustable: false
+                              clickable: false
+                              bg_opa: TRANSP
+                              arc_width: 16
+                              arc_color: ${c_dim}
+                              arc_rounded: false
+                              indicator:
+                                arc_width: 16
+                                arc_color: ${c_accent}
+                                arc_rounded: false
+                              knob:
+                                bg_opa: TRANSP
+                                pad_all: 0
+                          - label: { id: lbl_shields, align: CENTER, text: "-", text_font: "${font_mid}", text_color: "${c_text}" }
+                          - label: { id: lbl_sf, align: TOP_MID, y: 24, text: "F -", text_color: "${c_text}" }
+                          - label: { id: lbl_sb, align: BOTTOM_MID, y: -24, text: "B -", text_color: "${c_text}" }
+                      - label: { id: lbl_sl, align: LEFT_MID, text: "L\n-", text_align: CENTER, text_color: "${c_text}" }
+                      - label: { id: lbl_sr, align: RIGHT_MID, text: "R\n-", text_align: CENTER, text_color: "${c_text}" }
                   - obj:
                       styles: bare
                       width: 100%
@@ -354,6 +365,7 @@ lvgl:
                   styles: panel
                   flex_grow: 2
                   width: 100%
+                  scrollable: false
                   layout: { type: flex, flex_flow: COLUMN, flex_align_main: SPACE_EVENLY, flex_align_cross: START }
                   widgets:
                   - label: { text: "QUANTUM", text_color: "${c_accent}" }
@@ -363,6 +375,7 @@ lvgl:
                   styles: bare
                   width: 100%
                   flex_grow: 1
+                  scrollable: false
                   layout: { type: flex, flex_flow: ROW, pad_column: 8 }
                   widgets:
                   - button:

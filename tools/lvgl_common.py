@@ -122,6 +122,7 @@ FACES = [("front", "f", 227), ("right", "r", 317), ("back", "b", 47), ("left", "
 
 def face_update(prefix, letter):
     """Actions for a shield face topic: fill its segment, colour it by level, update its label."""
+    sep = "\\n" if letter in "lr" else " "
     return f"""      - lvgl.arc.update:
           id: {prefix}arc_s{letter}
           value: !lambda 'return parse_number<float>(x).value_or(0);'
@@ -133,7 +134,7 @@ def face_update(prefix, letter):
               return lv_color_hex(${{c_accent}});
       - lvgl.label.update:
           id: {prefix}lbl_s{letter}
-          text: !lambda 'return x == "none" ? std::string("{letter.upper()} -") : "{letter.upper()} " + x;'
+          text: !lambda 'return std::string("{letter.upper()}{sep}") + (x == "none" ? std::string("-") : x);'
 """
 
 
@@ -164,21 +165,30 @@ def shield_gauge(prefix="", size="${arc_size}", width=16):
           bg_opa: TRANSP
           pad_all: 0
 """ for _, letter, rot in FACES)
-    inset = width + 10
+    inset = width + 8
+    # L and R sit outside the ring, at the sides, on two lines; F and B inside, top and bottom.
     return f"""- obj:
-    width: {size}
+    width: 100%
     height: {size}
-    align: CENTER
     bg_opa: TRANSP
     border_width: 0
     pad_all: 0
+    scrollable: false
     widgets:
-{arcs}    - label: {{ id: {prefix}lbl_shields, align: CENTER, y: -8, text: "-", text_font: ${{font_big}}, text_color: ${{c_text}} }}
-    - label: {{ align: CENTER, y: 24, text: SHIELDS, text_color: ${{c_muted}} }}
-    - label: {{ id: {prefix}lbl_sf, align: TOP_MID, y: {inset}, text: "F -", text_color: ${{c_text}} }}
-    - label: {{ id: {prefix}lbl_sb, align: BOTTOM_MID, y: -{inset}, text: "B -", text_color: ${{c_text}} }}
-    - label: {{ id: {prefix}lbl_sl, align: LEFT_MID, x: {inset}, text: "L -", text_color: ${{c_text}} }}
-    - label: {{ id: {prefix}lbl_sr, align: RIGHT_MID, x: -{inset}, text: "R -", text_color: ${{c_text}} }}
+    - obj:
+        width: {size}
+        height: {size}
+        align: CENTER
+        bg_opa: TRANSP
+        border_width: 0
+        pad_all: 0
+        scrollable: false
+        widgets:
+{indent_(arcs, 4)}        - label: {{ id: {prefix}lbl_shields, align: CENTER, text: "-", text_font: ${{font_mid}}, text_color: ${{c_text}} }}
+        - label: {{ id: {prefix}lbl_sf, align: TOP_MID, y: {inset}, text: "F -", text_color: ${{c_text}} }}
+        - label: {{ id: {prefix}lbl_sb, align: BOTTOM_MID, y: -{inset}, text: "B -", text_color: ${{c_text}} }}
+    - label: {{ id: {prefix}lbl_sl, align: LEFT_MID, text: "L\\n-", text_align: CENTER, text_color: ${{c_text}} }}
+    - label: {{ id: {prefix}lbl_sr, align: RIGHT_MID, text: "R\\n-", text_align: CENTER, text_color: ${{c_text}} }}
 """
 
 

@@ -160,9 +160,10 @@ def tile_row(caption, tiles):
     styles: bare
     width: 100%
     flex_grow: 1
+    scrollable: false
     layout: {{ type: flex, flex_flow: ROW, pad_column: 6, flex_align_cross: CENTER }}
     widgets:
-    - label: {{ text: "{caption}", width: 78, text_color: ${{c_muted}} }}
+    - label: {{ text: "{caption}", width: 100, long_mode: CLIP, text_color: ${{c_muted}} }}
 {indent(tiles, 4)}"""
 
 
@@ -176,6 +177,7 @@ def box(body, flow="ROW", grow=1, gap=8):
     styles: bare
     width: 100%
     flex_grow: {grow}
+    scrollable: false
     layout: {{ type: flex, flex_flow: {flow}, pad_column: {gap} }}
     widgets:
 {indent(body, 4)}"""
@@ -186,6 +188,7 @@ def panel(body, grow=1, size="height: 100%", align="SPACE_EVENLY", cross="START"
     styles: panel
     flex_grow: {grow}
     {size}
+    scrollable: false
     layout: {{ type: flex, flex_flow: COLUMN, flex_align_main: {align}, flex_align_cross: {cross} }}
     widgets:
 {indent(body, 4)}"""
@@ -221,6 +224,7 @@ def header(location=True):
     styles: bare
     width: 100%
     height: SIZE_CONTENT
+    scrollable: false
     layout: {{ type: flex, flex_flow: ROW, flex_align_cross: CENTER }}
     widgets:
 {indent(body, 4)}"""
@@ -239,6 +243,7 @@ lvgl:
             styles: bare
             width: 100%
             height: 100%
+            scrollable: false
             pad_all: {pad}
             layout: {{ type: flex, flex_flow: COLUMN, pad_row: {gap} }}
             widgets:
