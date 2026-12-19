@@ -137,10 +137,21 @@ text_sensor:
     id: gear
     topic: ${base}/state/gear
     on_value:
+      - lambda: 'id(mv_btn_gear) = (x == "DEPLOYING" || x == "RETRACTING");'
       - lvgl.widget.update:
           id: btn_gear
-          state:
-            checked: !lambda 'return x == "DEPLOYED";'
+          bg_color: !lambda |-
+            if (x == "DEPLOYED") return lv_color_hex(${c_accent});
+            if (x == "DEPLOYING" || x == "RETRACTING") return lv_color_hex(${c_move});
+            return lv_color_hex(${c_panel});
+          border_color: !lambda |-
+            if (x == "DEPLOYED") return lv_color_hex(${c_accent});
+            if (x == "DEPLOYING" || x == "RETRACTING") return lv_color_hex(${c_accent});
+            return lv_color_hex(${c_key});
+          text_color: !lambda |-
+            if (x == "DEPLOYED") return lv_color_hex(${c_ink});
+            if (x == "DEPLOYING" || x == "RETRACTING") return lv_color_hex(${c_text});
+            return lv_color_hex(${c_text});
 
   - platform: mqtt_subscribe
     id: lights
@@ -177,7 +188,12 @@ text_sensor:
     on_value:
       - lvgl.label.update:
           id: lbl_speed
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            auto v = parse_number<float>(x);
+            if (!v.has_value()) return std::string("-");
+            char buf[16];
+            snprintf(buf, sizeof(buf), "%.0f m/s", *v / 3.6f);
+            return std::string(buf);
 
   - platform: mqtt_subscribe
     id: qt_dest
@@ -638,7 +654,6 @@ lvgl:
                       - label: { id: lbl_hull, text: "-", text_font: "${font_big}", text_color: "${c_text}" }
                       - bar: { id: bar_hull, width: 100%, height: 8, min_value: 0, max_value: 100, value: 0, radius: 2, bg_color: "${c_dim}", bg_opa: COVER, indicator: { bg_color: "${c_accent}", radius: 2 } }
                       - label: { id: lbl_speed, text: "-", text_font: "${font_big}", text_color: "${c_accent}" }
-                      - label: { text: "km/h", text_font: "${font_small}", text_color: "${c_muted}" }
                   - obj:
                       styles: panel
                       flex_grow: 4
@@ -675,7 +690,7 @@ lvgl:
                   - obj: { id: tile_prox, styles: tile, flex_grow: 1, height: 100%, widgets: [label: { text: PROX, align: CENTER }] }
                   - obj: { id: tile_hit, styles: tile, flex_grow: 1, height: 100%, widgets: [label: { text: HIT, align: CENTER }] }
                   - obj: { id: tile_misl, styles: tile, flex_grow: 1, height: 100%, widgets: [label: { text: MISL, align: CENTER }] }
-              # Commands: amber while on in the game
+              # Commands: amber while on in the game, blinking while moving
               - obj:
                   styles: bare
                   width: 100%
@@ -742,3 +757,35 @@ lvgl:
                         - mqtt.publish:
                             topic: ${base}/cmd/trigger
                             payload: '{"action":"v_atc_request","source":"${source}/atc"}'
+
+globals:
+  - id: blink_phase
+    type: bool
+    initial_value: "false"
+  - id: mv_btn_gear
+    type: bool
+    initial_value: "false"
+
+interval:
+  - interval: 400ms
+    then:
+      - lambda: 'id(blink_phase) = !id(blink_phase);'
+      - if:
+          condition:
+            lambda: 'return id(mv_btn_gear);'
+          then:
+            - if:
+                condition:
+                  lambda: 'return id(blink_phase);'
+                then:
+                  - lvgl.widget.update:
+                      id: btn_gear
+                      bg_color: ${c_move}
+                      border_color: ${c_accent}
+                      text_color: ${c_text}
+                else:
+                  - lvgl.widget.update:
+                      id: btn_gear
+                      bg_color: ${c_panel}
+                      border_color: ${c_key}
+                      text_color: ${c_text}

@@ -6,7 +6,7 @@ import re
 from collections import defaultdict
 from pathlib import Path
 
-from lvgl_common import FACES, ann_paint, face_update, flag_paint, shield_gauge
+from lvgl_common import FACES, ann_paint, blink_yaml, face_update, flag_paint, shield_gauge, speed_text
 
 ACTIONS = defaultdict(list)   # topic -> list of YAML action blocks (6-space indented)
 ORDER = []
@@ -236,8 +236,8 @@ def page(pid, body):
 
 def flight_page():
     p = "fl"
-    text_value("speed", f"{p}_speed", "km/h")
-    flight = lbl(f"{p}_speed", text="- km/h", font="font_big")
+    on("state/speed", speed_text(f"{p}_speed"))
+    flight = lbl(f"{p}_speed", text="- m/s", font="font_big")
     for f, cap, unit in [("alt", "ALT", "m"), ("radar_alt", "R-ALT", "m"), ("vsi", "VSI", "m/s"), ("heading", "HDG", "deg"),
                          ("g_current", "G", "G"), ("g_max", "G MAX", "G"), ("atmo_density", "ATMO", "kg/m3"), ("master_mode", "MODE", "")]:
         text_value(f, f"{p}_{f}", unit); flight += row(cap, f"{p}_{f}")
@@ -286,8 +286,8 @@ def flight_page():
 
 def drive_page():
     p = "dr"
-    text_value("speed", f"{p}_speed", "km/h"); text_value("heading", f"{p}_heading", "deg")
-    vehicle = lbl(f"{p}_speed", text="- km/h", font="font_big") + row("HDG", f"{p}_heading")
+    on("state/speed", speed_text(f"{p}_speed")); text_value("heading", f"{p}_heading", "deg")
+    vehicle = lbl(f"{p}_speed", text="- m/s", font="font_big") + row("HDG", f"{p}_heading")
     for f, cap in [("h2_fuel", "FUEL"), ("boost_reserves", "BOOST")]:
         bar_value(f, f"{p}_bar_{f}"); vehicle += bar_row(cap, f"{p}_bar_{f}")
     main = hbox(panel("VEHICLE", vehicle, grow=2) + panel("SHIELDS", shields_block(p), grow=2)
@@ -431,6 +431,8 @@ lvgl:
 {pages}"""
 
 # Rows: caption left, value right.
+doc += blink_yaml()
+
 doc = doc.replace("    styles: row\n    widgets:", "    styles: row\n    layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN }\n    widgets:")
 
 out = []

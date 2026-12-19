@@ -9,6 +9,7 @@ common/base.yaml.
 STATES = {
     "on": ("c_accent", "c_accent", "c_ink"),
     "off": ("c_panel", "c_frame", "c_muted"),
+    "key": ("c_panel", "c_key", "c_text"),
     "moving": ("c_move", "c_accent", "c_text"),
     "na": ("c_void", "c_dim", "c_faint"),
     "nominal": ("c_panel", "c_frame", "c_text"),
@@ -36,6 +37,66 @@ def paint(widget_id, cases, default):
     return out
 
 
+# Blinking: a widget whose system is moving (gear deploying, VTOL retracting) alternates
+# between the moving colours and its resting colours. Each such widget keeps a flag that its
+# topic sets; one interval flips the phase and repaints the flagged widgets.
+MOVING = ("DEPLOYING", "RETRACTING")
+BLINKERS = []  # (widget_id, resting state)
+
+
+def _colours(widget_id, state):
+    return f"""          - lvgl.widget.update:
+              id: {widget_id}
+              bg_color: ${{{STATES[state][0]}}}
+              border_color: ${{{STATES[state][1]}}}
+              text_color: ${{{STATES[state][2]}}}
+"""
+
+
+def blink_paint(widget_id, cases, default, rest="off"):
+    """paint(), plus blinking while the value is DEPLOYING or RETRACTING (painted "moving")."""
+    BLINKERS.append((widget_id, rest))
+    cond = " || ".join(f'x == "{v}"' for v in MOVING)
+    return f"""      - lambda: 'id(mv_{widget_id}) = ({cond});'
+""" + paint(widget_id, cases + [(cond, "moving")], default)
+
+
+def blink_yaml(period="400ms"):
+    """The globals and the interval for every widget registered by blink_paint()."""
+    if not BLINKERS:
+        return ""
+    flags = "".join(f"""  - id: mv_{w}
+    type: bool
+    initial_value: "false"
+""" for w, _ in BLINKERS)
+    steps = "".join(f"""      - if:
+          condition:
+            lambda: 'return id(mv_{w});'
+          then:
+            - if:
+                condition:
+                  lambda: 'return id(blink_phase);'
+                then:
+{indent_(_colours(w, "moving"), 8)}                else:
+{indent_(_colours(w, rest), 8)}""" for w, rest in BLINKERS)
+    return f"""
+globals:
+  - id: blink_phase
+    type: bool
+    initial_value: "false"
+{flags}
+interval:
+  - interval: {period}
+    then:
+      - lambda: 'id(blink_phase) = !id(blink_phase);'
+{steps}"""
+
+
+def indent_(text, n):
+    pad = " " * n
+    return "".join(pad + line if line.strip() else line for line in text.splitlines(True))
+
+
 def ann_paint(tile_id):
     """Annunciator: outline when nominal, amber when minor, red when major."""
     return paint(
@@ -46,11 +107,11 @@ def ann_paint(tile_id):
 
 
 def flag_paint(tile_id, on_values=("ON",), moving=()):
-    """Status tile: amber when on, amber outline while moving, dark when not installed."""
-    cases = [(" || ".join(f'x == "{v}"' for v in on_values), "on")]
+    """Status tile: amber when on, blinking while moving, dark when not installed."""
+    cases = [(" || ".join(f'x == "{v}"' for v in on_values), "on"),
+             ('x == "NOT_INSTALLED" || x == "none"', "na")]
     if moving:
-        cases.append((" || ".join(f'x == "{v}"' for v in moving), "moving"))
-    cases.append(('x == "NOT_INSTALLED" || x == "none"', "na"))
+        return blink_paint(tile_id, cases, "off")
     return paint(tile_id, cases, "off")
 
 
@@ -162,6 +223,23 @@ STYLES = """  style_definitions:
         border_color: ${c_accent}
         text_color: ${c_ink}
 """
+
+
+# The bridge publishes speed in km/h (the SDK catalog's unit); the screens show m/s, as the
+# game's cockpit does.
+SPEED_MS = """auto v = parse_number<float>(x);
+if (!v.has_value()) return std::string("-");
+char buf[16];
+snprintf(buf, sizeof(buf), "%.0f m/s", *v / 3.6f);
+return std::string(buf);"""
+
+
+def speed_text(label_id):
+    body = "".join("            " + line + "\n" for line in SPEED_MS.splitlines())
+    return f"""      - lvgl.label.update:
+          id: {label_id}
+          text: !lambda |-
+{body}"""
 
 
 def title(text):

@@ -137,10 +137,21 @@ text_sensor:
     id: gear
     topic: ${base}/state/gear
     on_value:
+      - lambda: 'id(mv_btn_gear) = (x == "DEPLOYING" || x == "RETRACTING");'
       - lvgl.widget.update:
           id: btn_gear
-          state:
-            checked: !lambda 'return x == "DEPLOYED";'
+          bg_color: !lambda |-
+            if (x == "DEPLOYED") return lv_color_hex(${c_accent});
+            if (x == "DEPLOYING" || x == "RETRACTING") return lv_color_hex(${c_move});
+            return lv_color_hex(${c_panel});
+          border_color: !lambda |-
+            if (x == "DEPLOYED") return lv_color_hex(${c_accent});
+            if (x == "DEPLOYING" || x == "RETRACTING") return lv_color_hex(${c_accent});
+            return lv_color_hex(${c_key});
+          text_color: !lambda |-
+            if (x == "DEPLOYED") return lv_color_hex(${c_ink});
+            if (x == "DEPLOYING" || x == "RETRACTING") return lv_color_hex(${c_text});
+            return lv_color_hex(${c_text});
 
   - platform: mqtt_subscribe
     id: lights
@@ -374,3 +385,35 @@ lvgl:
                         - mqtt.publish:
                             topic: ${base}/cmd/trigger
                             payload: '{"action":"v_lights","source":"${source}/lights"}'
+
+globals:
+  - id: blink_phase
+    type: bool
+    initial_value: "false"
+  - id: mv_btn_gear
+    type: bool
+    initial_value: "false"
+
+interval:
+  - interval: 400ms
+    then:
+      - lambda: 'id(blink_phase) = !id(blink_phase);'
+      - if:
+          condition:
+            lambda: 'return id(mv_btn_gear);'
+          then:
+            - if:
+                condition:
+                  lambda: 'return id(blink_phase);'
+                then:
+                  - lvgl.widget.update:
+                      id: btn_gear
+                      bg_color: ${c_move}
+                      border_color: ${c_accent}
+                      text_color: ${c_text}
+                else:
+                  - lvgl.widget.update:
+                      id: btn_gear
+                      bg_color: ${c_panel}
+                      border_color: ${c_key}
+                      text_color: ${c_text}

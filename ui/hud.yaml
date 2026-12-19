@@ -490,10 +490,20 @@ text_sensor:
     on_value:
       - lvgl.label.update:
           id: fl_speed
-          text: !lambda 'return x == "none" ? std::string("-") : x + " km/h";'
+          text: !lambda |-
+            auto v = parse_number<float>(x);
+            if (!v.has_value()) return std::string("-");
+            char buf[16];
+            snprintf(buf, sizeof(buf), "%.0f m/s", *v / 3.6f);
+            return std::string(buf);
       - lvgl.label.update:
           id: dr_speed
-          text: !lambda 'return x == "none" ? std::string("-") : x + " km/h";'
+          text: !lambda |-
+            auto v = parse_number<float>(x);
+            if (!v.has_value()) return std::string("-");
+            char buf[16];
+            snprintf(buf, sizeof(buf), "%.0f m/s", *v / 3.6f);
+            return std::string(buf);
 
   - platform: mqtt_subscribe
     id: t_state_alt
@@ -1043,66 +1053,69 @@ text_sensor:
     id: t_state_gear
     topic: ${base}/state/gear
     on_value:
+      - lambda: 'id(mv_fl_tile_gear) = (x == "DEPLOYING" || x == "RETRACTING");'
       - lvgl.widget.update:
           id: fl_tile_gear
           bg_color: !lambda |-
             if (x == "DEPLOYED") return lv_color_hex(${c_accent});
-            if (x == "DEPLOYING" || x == "RETRACTING") return lv_color_hex(${c_move});
             if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_void});
+            if (x == "DEPLOYING" || x == "RETRACTING") return lv_color_hex(${c_move});
             return lv_color_hex(${c_panel});
           border_color: !lambda |-
             if (x == "DEPLOYED") return lv_color_hex(${c_accent});
-            if (x == "DEPLOYING" || x == "RETRACTING") return lv_color_hex(${c_accent});
             if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_dim});
+            if (x == "DEPLOYING" || x == "RETRACTING") return lv_color_hex(${c_accent});
             return lv_color_hex(${c_frame});
           text_color: !lambda |-
             if (x == "DEPLOYED") return lv_color_hex(${c_ink});
-            if (x == "DEPLOYING" || x == "RETRACTING") return lv_color_hex(${c_text});
             if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_faint});
+            if (x == "DEPLOYING" || x == "RETRACTING") return lv_color_hex(${c_text});
             return lv_color_hex(${c_muted});
 
   - platform: mqtt_subscribe
     id: t_state_vtol
     topic: ${base}/state/vtol
     on_value:
+      - lambda: 'id(mv_fl_tile_vtol) = (x == "DEPLOYING" || x == "RETRACTING");'
       - lvgl.widget.update:
           id: fl_tile_vtol
           bg_color: !lambda |-
             if (x == "DEPLOYED") return lv_color_hex(${c_accent});
-            if (x == "DEPLOYING" || x == "RETRACTING") return lv_color_hex(${c_move});
             if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_void});
+            if (x == "DEPLOYING" || x == "RETRACTING") return lv_color_hex(${c_move});
             return lv_color_hex(${c_panel});
           border_color: !lambda |-
             if (x == "DEPLOYED") return lv_color_hex(${c_accent});
-            if (x == "DEPLOYING" || x == "RETRACTING") return lv_color_hex(${c_accent});
             if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_dim});
+            if (x == "DEPLOYING" || x == "RETRACTING") return lv_color_hex(${c_accent});
             return lv_color_hex(${c_frame});
           text_color: !lambda |-
             if (x == "DEPLOYED") return lv_color_hex(${c_ink});
-            if (x == "DEPLOYING" || x == "RETRACTING") return lv_color_hex(${c_text});
             if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_faint});
+            if (x == "DEPLOYING" || x == "RETRACTING") return lv_color_hex(${c_text});
             return lv_color_hex(${c_muted});
 
   - platform: mqtt_subscribe
     id: t_state_transformation
     topic: ${base}/state/transformation
     on_value:
+      - lambda: 'id(mv_fl_tile_transformation) = (x == "DEPLOYING" || x == "RETRACTING");'
       - lvgl.widget.update:
           id: fl_tile_transformation
           bg_color: !lambda |-
             if (x == "DEPLOYED") return lv_color_hex(${c_accent});
-            if (x == "DEPLOYING" || x == "RETRACTING") return lv_color_hex(${c_move});
             if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_void});
+            if (x == "DEPLOYING" || x == "RETRACTING") return lv_color_hex(${c_move});
             return lv_color_hex(${c_panel});
           border_color: !lambda |-
             if (x == "DEPLOYED") return lv_color_hex(${c_accent});
-            if (x == "DEPLOYING" || x == "RETRACTING") return lv_color_hex(${c_accent});
             if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_dim});
+            if (x == "DEPLOYING" || x == "RETRACTING") return lv_color_hex(${c_accent});
             return lv_color_hex(${c_frame});
           text_color: !lambda |-
             if (x == "DEPLOYED") return lv_color_hex(${c_ink});
-            if (x == "DEPLOYING" || x == "RETRACTING") return lv_color_hex(${c_text});
             if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_faint});
+            if (x == "DEPLOYING" || x == "RETRACTING") return lv_color_hex(${c_text});
             return lv_color_hex(${c_muted});
 
   - platform: mqtt_subscribe
@@ -2551,7 +2564,7 @@ lvgl:
                         layout: { type: flex, flex_flow: COLUMN, flex_align_main: SPACE_EVENLY }
                         widgets:
                           - label: { text: "FLIGHT", text_color: "${c_accent}" }
-                          - label: { id: fl_speed, text: "- km/h", text_font: "${font_big}", text_color: "${c_text}" }
+                          - label: { id: fl_speed, text: "- m/s", text_font: "${font_big}", text_color: "${c_text}" }
                           - obj:
                               styles: row
                               widgets:
@@ -3265,7 +3278,7 @@ lvgl:
                         layout: { type: flex, flex_flow: COLUMN, flex_align_main: SPACE_EVENLY }
                         widgets:
                           - label: { text: "VEHICLE", text_color: "${c_accent}" }
-                          - label: { id: dr_speed, text: "- km/h", text_font: "${font_big}", text_color: "${c_text}" }
+                          - label: { id: dr_speed, text: "- m/s", text_font: "${font_big}", text_color: "${c_text}" }
                           - obj:
                               styles: row
                               widgets:
@@ -3654,3 +3667,79 @@ lvgl:
                     - obj: { id: dr_ann_prox, styles: tile, flex_grow: 1, height: 100%, widgets: [label: { text: PROX, align: CENTER }] }
                     - obj: { id: dr_ann_hit, styles: tile, flex_grow: 1, height: 100%, widgets: [label: { text: HIT, align: CENTER }] }
                     - obj: { id: dr_ann_misl, styles: tile, flex_grow: 1, height: 100%, widgets: [label: { text: MISL, align: CENTER }] }
+
+globals:
+  - id: blink_phase
+    type: bool
+    initial_value: "false"
+  - id: mv_fl_tile_gear
+    type: bool
+    initial_value: "false"
+  - id: mv_fl_tile_vtol
+    type: bool
+    initial_value: "false"
+  - id: mv_fl_tile_transformation
+    type: bool
+    initial_value: "false"
+
+interval:
+  - interval: 400ms
+    then:
+      - lambda: 'id(blink_phase) = !id(blink_phase);'
+      - if:
+          condition:
+            lambda: 'return id(mv_fl_tile_gear);'
+          then:
+            - if:
+                condition:
+                  lambda: 'return id(blink_phase);'
+                then:
+                  - lvgl.widget.update:
+                      id: fl_tile_gear
+                      bg_color: ${c_move}
+                      border_color: ${c_accent}
+                      text_color: ${c_text}
+                else:
+                  - lvgl.widget.update:
+                      id: fl_tile_gear
+                      bg_color: ${c_panel}
+                      border_color: ${c_frame}
+                      text_color: ${c_muted}
+      - if:
+          condition:
+            lambda: 'return id(mv_fl_tile_vtol);'
+          then:
+            - if:
+                condition:
+                  lambda: 'return id(blink_phase);'
+                then:
+                  - lvgl.widget.update:
+                      id: fl_tile_vtol
+                      bg_color: ${c_move}
+                      border_color: ${c_accent}
+                      text_color: ${c_text}
+                else:
+                  - lvgl.widget.update:
+                      id: fl_tile_vtol
+                      bg_color: ${c_panel}
+                      border_color: ${c_frame}
+                      text_color: ${c_muted}
+      - if:
+          condition:
+            lambda: 'return id(mv_fl_tile_transformation);'
+          then:
+            - if:
+                condition:
+                  lambda: 'return id(blink_phase);'
+                then:
+                  - lvgl.widget.update:
+                      id: fl_tile_transformation
+                      bg_color: ${c_move}
+                      border_color: ${c_accent}
+                      text_color: ${c_text}
+                else:
+                  - lvgl.widget.update:
+                      id: fl_tile_transformation
+                      bg_color: ${c_panel}
+                      border_color: ${c_frame}
+                      text_color: ${c_muted}

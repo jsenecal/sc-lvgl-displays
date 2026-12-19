@@ -5,7 +5,7 @@ Run from anywhere: python3 tools/gen_ui.py
 import re
 from pathlib import Path
 
-from lvgl_common import FACES, STYLES, ann_paint, face_update, shield_gauge, title
+from lvgl_common import BLINKERS, FACES, STYLES, ann_paint, blink_paint, blink_yaml, face_update, shield_gauge, speed_text, title
 
 UI = Path(__file__).resolve().parent.parent / "ui"
 DASH = 'x == "none" ? std::string("-") : '
@@ -80,7 +80,7 @@ def common_sensors():
             snprintf(buf, sizeof(buf), "ETA %02d:%02d", *s / 60, *s % 60);
             return std::string(buf);
 """),
-        sub("gear", "state/gear", checked("btn_gear", 'x == "DEPLOYED"')),
+        sub("gear", "state/gear", blink_paint("btn_gear", [('x == "DEPLOYED"', "on")], "key", rest="key")),
         sub("lights", "state/lights", checked("btn_lights", 'x == "ON"')),
     ]
     return s
@@ -199,9 +199,10 @@ lvgl:
 # ---- screens ---------------------------------------------------------------------------------
 
 def full():
+    BLINKERS.clear()
     out = [HEADER.format(title="Full cockpit, landscape: 7\" (1024x600). Design E.")]
     s = common_sensors() + location_sensors()
-    s.append(sub("speed", "state/speed", label("lbl_speed", f'return {DASH}x;')))
+    s.append(sub("speed", "state/speed", speed_text("lbl_speed")))
     s.append(sub("qt_dest", "state/qt_dest", label("lbl_dest", f'return {DASH}x;')))
     s.append(sub("qt_calib", "state/qt_calib", bar_update("bar_calib")))
     s.append(sub("master_mode", "state/master_mode", label(
@@ -215,7 +216,7 @@ def full():
 
     shields = panel(title("SHIELDS") + shield_gauge(), grow=5, align="START", cross="CENTER")
     hull = panel(title("HULL / SPEED") + text("lbl_hull", "font_big") + bar("bar_hull")
-                 + text("lbl_speed", "font_big", "c_accent") + text(None, color="c_muted", value="km/h"), grow=3)
+                 + text("lbl_speed", "font_big", "c_accent"), grow=3)
     quantum = panel(title("QUANTUM") + text("lbl_qt", "font_mid", "c_accent") + row_kv("DEST", "lbl_dest")
                     + text("lbl_eta", value="") + text(None, color="c_muted", value="CALIBRATION") + bar("bar_calib"), grow=4)
     tiles = "".join(f"- obj: {{ id: tile_{a}, styles: tile, flex_grow: 1, height: 100%, "
@@ -227,13 +228,15 @@ def full():
                + box(shields + hull + quantum, grow=5)
                + "# Annunciators: outline nominal, amber minor, red major, dark no value\n"
                + box(tiles, grow=1, gap=6)
-               + "# Commands: amber while on in the game\n"
+               + "# Commands: amber while on in the game, blinking while moving\n"
                + box(buttons, grow=2))
     out.append(page(widgets, 12))
+    out.append(blink_yaml())
     return "".join(out)
 
 
 def compact():
+    BLINKERS.clear()
     out = [HEADER.format(title="Compact cockpit, portrait: 4.3\" (480x800). Design E: shields, hull, quantum, gear and lights.")]
     out.append("text_sensor:\n" + "\n".join(common_sensors()))
     shields = panel(title("SHIELDS") + shield_gauge() + row_kv("HULL", "lbl_hull") + bar("bar_hull"),
@@ -242,6 +245,7 @@ def compact():
                     grow=2, size="width: 100%")
     buttons = box(button("btn_gear", "GEAR", "v_toggle_landing_system") + button("btn_lights", "LIGHTS", "v_lights"))
     out.append(page(header(location=False) + shields + quantum + buttons, 16))
+    out.append(blink_yaml())
     return "".join(out)
 
 
