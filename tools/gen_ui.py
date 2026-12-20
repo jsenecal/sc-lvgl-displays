@@ -330,6 +330,7 @@ def vitals(p, fields):
 
 VITALS = [("health", "HEALTH", ""), ("oxygen", "OXYGEN", "%"), ("body_temp", "BODY TEMP", "C"),
           ("heart_rate", "HEART", "BPM"), ("hunger", "HUNGER", ""), ("thirst", "THIRST", "")]
+DRUGS = [("intoxication", "DRUGS", "")]
 ENV = [("gravity", "GRAVITY", "G"), ("pressure", "PRESSURE", "hPa"), ("ext_temp", "EXT TEMP", "C"),
        ("ambient_radiation", "RADIATION", ""), ("breathable", "BREATHABLE", "")]
 
@@ -377,15 +378,28 @@ def flight_page():
     flight += "".join(value(p, f, cap, unit) for f, cap, unit in [
         ("alt", "ALT", "m"), ("radar_alt", "R-ALT", "m"), ("vsi", "VSI", "m/s"),
         ("heading", "HDG", "deg"), ("g_current", "G", "G")])
+    flight += bar_value(p, "boost_reserves", "BOOST")
 
     on("state/qt_state", label(f"{p}_qt", f'return {DASH}x;'))
-    eta(f"{p}_eta")
+    eta(f"{p}_eta", prefix="")
+    on("state/qt_dist", f"""      - lvgl.label.update:
+          id: {p}_qt_dist
+          text: !lambda |-
+            auto m = parse_number<double>(x);
+            if (!m.has_value() || *m <= 0) return std::string("-");
+            char buf[24];
+            if (*m >= 1e9) snprintf(buf, sizeof(buf), "%.1f Gm", *m / 1e9);
+            else if (*m >= 1e6) snprintf(buf, sizeof(buf), "%.1f Mm", *m / 1e6);
+            else snprintf(buf, sizeof(buf), "%.0f km", *m / 1e3);
+            return std::string(buf);
+""")
     quantum = (title("QUANTUM") + text(f"{p}_qt", "font_mid", "c_accent") + value(p, "qt_dest", "DEST")
-               + text(f"{p}_eta", value="") + value(p, "qt_fuel", "Q FUEL", "%")
-               + bar_value(p, "qt_calib", "CALIBRATION"))
+               + row_kv("DIST", f"{p}_qt_dist") + row_kv("ETA", f"{p}_eta", value="")
+               + value(p, "qt_fuel", "Q FUEL", "%")
+               + bar_value(p, "qt_spool", "SPOOL") + bar_value(p, "qt_calib", "CALIBRATION"))
 
     main = box(shields_panel(p) + panel(flight, grow=4) + panel(quantum, grow=4)
-               + panel(title("PILOT") + vitals(p, VITALS), grow=4), grow=7)
+               + panel(title("PILOT") + vitals(p, VITALS + DRUGS), grow=4), grow=7)
 
     # Toggle tiles: tap to toggle (long press for PWR ALL and CORE)
     ifcs = (toggle(p, "ifcs_core", "CORE", "v_ifcs_core_toggle", long_press=True)
@@ -425,8 +439,8 @@ def drive_page():
     p = "dr"
     on("state/speed", speed_text(f"{p}_speed"))
     vehicle = (title("VEHICLE") + text(f"{p}_speed", "font_big", "c_accent") + value(p, "heading", "HDG", "deg")
-               + bar_value(p, "h2_fuel", "FUEL") + bar_value(p, "boost_reserves", "BOOST"))
-    main = box(shields_panel(p) + panel(vehicle, grow=4) + panel(title("PILOT") + vitals(p, VITALS), grow=4)
+               + value(p, "g_current", "G", "G") + bar_value(p, "h2_fuel", "FUEL") + bar_value(p, "boost_reserves", "BOOST"))
+    main = box(shields_panel(p) + panel(vehicle, grow=4) + panel(title("PILOT") + vitals(p, VITALS + DRUGS), grow=4)
                + location_panel(p), grow=9)
     power = (key(p, "pwr_all", "PWR ALL", "v_power_toggle")
              + toggle(p, "pwr_engines", "ENG", "v_power_toggle_thrusters")
@@ -467,7 +481,7 @@ def foot_page():
     layout: {{ type: flex, flex_flow: ROW, flex_align_main: SPACE_AROUND }}
     widgets:
 {indent(stat("HEALTH", f"{p}_health_big") + stat("OXYGEN", f"{p}_oxygen_big"), 4)}"""
-    body = title("VITALS") + big + vitals(p, VITALS[2:] + [("intoxication", "DRUGS", "")])
+    body = title("VITALS") + big + vitals(p, VITALS[2:] + DRUGS)
     main = box(panel(body, grow=5) + panel(title("ENVIRONMENT") + vitals(p, ENV), grow=4)
                + location_panel(p, wallet=True), grow=9)
     buttons = (button(p, "helmet", "HELMET", "toggleEquipHelmet")
