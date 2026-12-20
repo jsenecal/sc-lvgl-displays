@@ -116,7 +116,7 @@ def value(p, field, caption, unit=""):
         on(f"state/{field}", number(f"{p}_{field}", f" {unit}" if unit else ""))
     if field in ALERTS:
         alert_colour(field, f"{p}_{field}")
-    return row_kv(caption, f"{p}_{field}")
+    return row_kv(caption, f"{p}_{field}", scroll=field in LONG)
 
 
 def eta(label_id, prefix="ETA "):
@@ -246,16 +246,22 @@ def panel(body, grow=1, size="height: 100%", align="SPACE_EVENLY", cross="START"
 {indent(body, 4)}"""
 
 
-def row_kv(caption, value_id, value="-"):
+# Values that can be long names: they scroll in the space left by the caption instead of running
+# over it.
+LONG = {"qt_dest", "location_system", "jurisdiction"}
+
+
+def row_kv(caption, value_id, value="-", scroll=False):
+    fit = ", flex_grow: 1, width: 10, long_mode: SCROLL_CIRCULAR, text_align: RIGHT" if scroll else ""
     return f"""- obj:
     styles: bare
     width: 100%
     height: SIZE_CONTENT
     scrollable: false
-    layout: {{ type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN }}
+    layout: {{ type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, pad_column: 10 }}
     widgets:
     - label: {{ text: "{caption}", text_color: ${{c_muted}} }}
-    - label: {{ id: {value_id}, text: "{value}", text_color: ${{c_text}} }}
+    - label: {{ id: {value_id}, text: "{value}", text_color: ${{c_text}}{fit} }}
 """
 
 

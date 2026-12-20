@@ -514,7 +514,7 @@ lvgl:
                       width: 100%
                       height: SIZE_CONTENT
                       scrollable: false
-                      layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN }
+                      layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, pad_column: 10 }
                       widgets:
                       - label: { text: "HULL", text_color: "${c_muted}" }
                       - label: { id: c_hull, text: "-", text_color: "${c_text}" }

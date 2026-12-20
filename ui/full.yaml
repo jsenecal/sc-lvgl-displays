@@ -2267,7 +2267,7 @@ lvgl:
                           width: 100%
                           height: SIZE_CONTENT
                           scrollable: false
-                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN }
+                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, pad_column: 10 }
                           widgets:
                           - label: { text: "HULL", text_color: "${c_muted}" }
                           - label: { id: fl_hull, text: "-", text_color: "${c_text}" }
@@ -2286,7 +2286,7 @@ lvgl:
                           width: 100%
                           height: SIZE_CONTENT
                           scrollable: false
-                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN }
+                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, pad_column: 10 }
                           widgets:
                           - label: { text: "ALT", text_color: "${c_muted}" }
                           - label: { id: fl_alt, text: "-", text_color: "${c_text}" }
@@ -2295,7 +2295,7 @@ lvgl:
                           width: 100%
                           height: SIZE_CONTENT
                           scrollable: false
-                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN }
+                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, pad_column: 10 }
                           widgets:
                           - label: { text: "R-ALT", text_color: "${c_muted}" }
                           - label: { id: fl_radar_alt, text: "-", text_color: "${c_text}" }
@@ -2304,7 +2304,7 @@ lvgl:
                           width: 100%
                           height: SIZE_CONTENT
                           scrollable: false
-                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN }
+                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, pad_column: 10 }
                           widgets:
                           - label: { text: "VSI", text_color: "${c_muted}" }
                           - label: { id: fl_vsi, text: "-", text_color: "${c_text}" }
@@ -2313,7 +2313,7 @@ lvgl:
                           width: 100%
                           height: SIZE_CONTENT
                           scrollable: false
-                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN }
+                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, pad_column: 10 }
                           widgets:
                           - label: { text: "HDG", text_color: "${c_muted}" }
                           - label: { id: fl_heading, text: "-", text_color: "${c_text}" }
@@ -2322,7 +2322,7 @@ lvgl:
                           width: 100%
                           height: SIZE_CONTENT
                           scrollable: false
-                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN }
+                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, pad_column: 10 }
                           widgets:
                           - label: { text: "G", text_color: "${c_muted}" }
                           - label: { id: fl_g_current, text: "-", text_color: "${c_text}" }
@@ -2340,17 +2340,17 @@ lvgl:
                           width: 100%
                           height: SIZE_CONTENT
                           scrollable: false
-                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN }
+                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, pad_column: 10 }
                           widgets:
                           - label: { text: "DEST", text_color: "${c_muted}" }
-                          - label: { id: fl_qt_dest, text: "-", text_color: "${c_text}" }
+                          - label: { id: fl_qt_dest, text: "-", text_color: "${c_text}", flex_grow: 1, width: 10, long_mode: SCROLL_CIRCULAR, text_align: RIGHT }
                       - label: { id: fl_eta, text: "", text_font: "${font_small}", text_color: "${c_text}" }
                       - obj:
                           styles: bare
                           width: 100%
                           height: SIZE_CONTENT
                           scrollable: false
-                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN }
+                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, pad_column: 10 }
                           widgets:
                           - label: { text: "Q FUEL", text_color: "${c_muted}" }
                           - label: { id: fl_qt_fuel, text: "-", text_color: "${c_text}" }
@@ -2369,7 +2369,7 @@ lvgl:
                           width: 100%
                           height: SIZE_CONTENT
                           scrollable: false
-                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN }
+                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, pad_column: 10 }
                           widgets:
                           - label: { text: "HEALTH", text_color: "${c_muted}" }
                           - label: { id: fl_health, text: "-", text_color: "${c_text}" }
@@ -2378,7 +2378,7 @@ lvgl:
                           width: 100%
                           height: SIZE_CONTENT
                           scrollable: false
-                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN }
+                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, pad_column: 10 }
                           widgets:
                           - label: { text: "OXYGEN", text_color: "${c_muted}" }
                           - label: { id: fl_oxygen, text: "-", text_color: "${c_text}" }
@@ -2387,7 +2387,7 @@ lvgl:
                           width: 100%
                           height: SIZE_CONTENT
                           scrollable: false
-                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN }
+                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, pad_column: 10 }
                           widgets:
                           - label: { text: "BODY TEMP", text_color: "${c_muted}" }
                           - label: { id: fl_body_temp, text: "-", text_color: "${c_text}" }
@@ -2396,7 +2396,7 @@ lvgl:
                           width: 100%
                           height: SIZE_CONTENT
                           scrollable: false
-                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN }
+                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, pad_column: 10 }
                           widgets:
                           - label: { text: "HEART", text_color: "${c_muted}" }
                           - label: { id: fl_heart_rate, text: "-", text_color: "${c_text}" }
@@ -2405,7 +2405,7 @@ lvgl:
                           width: 100%
                           height: SIZE_CONTENT
                           scrollable: false
-                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN }
+                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, pad_column: 10 }
                           widgets:
                           - label: { text: "HUNGER", text_color: "${c_muted}" }
                           - label: { id: fl_hunger, text: "-", text_color: "${c_text}" }
@@ -2414,7 +2414,7 @@ lvgl:
                           width: 100%
                           height: SIZE_CONTENT
                           scrollable: false
-                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN }
+                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, pad_column: 10 }
                           widgets:
                           - label: { text: "THIRST", text_color: "${c_muted}" }
                           - label: { id: fl_thirst, text: "-", text_color: "${c_text}" }
@@ -2844,7 +2844,7 @@ lvgl:
                           width: 100%
                           height: SIZE_CONTENT
                           scrollable: false
-                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN }
+                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, pad_column: 10 }
                           widgets:
                           - label: { text: "HULL", text_color: "${c_muted}" }
                           - label: { id: dr_hull, text: "-", text_color: "${c_text}" }
@@ -2863,7 +2863,7 @@ lvgl:
                           width: 100%
                           height: SIZE_CONTENT
                           scrollable: false
-                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN }
+                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, pad_column: 10 }
                           widgets:
                           - label: { text: "HDG", text_color: "${c_muted}" }
                           - label: { id: dr_heading, text: "-", text_color: "${c_text}" }
@@ -2884,7 +2884,7 @@ lvgl:
                           width: 100%
                           height: SIZE_CONTENT
                           scrollable: false
-                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN }
+                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, pad_column: 10 }
                           widgets:
                           - label: { text: "HEALTH", text_color: "${c_muted}" }
                           - label: { id: dr_health, text: "-", text_color: "${c_text}" }
@@ -2893,7 +2893,7 @@ lvgl:
                           width: 100%
                           height: SIZE_CONTENT
                           scrollable: false
-                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN }
+                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, pad_column: 10 }
                           widgets:
                           - label: { text: "OXYGEN", text_color: "${c_muted}" }
                           - label: { id: dr_oxygen, text: "-", text_color: "${c_text}" }
@@ -2902,7 +2902,7 @@ lvgl:
                           width: 100%
                           height: SIZE_CONTENT
                           scrollable: false
-                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN }
+                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, pad_column: 10 }
                           widgets:
                           - label: { text: "BODY TEMP", text_color: "${c_muted}" }
                           - label: { id: dr_body_temp, text: "-", text_color: "${c_text}" }
@@ -2911,7 +2911,7 @@ lvgl:
                           width: 100%
                           height: SIZE_CONTENT
                           scrollable: false
-                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN }
+                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, pad_column: 10 }
                           widgets:
                           - label: { text: "HEART", text_color: "${c_muted}" }
                           - label: { id: dr_heart_rate, text: "-", text_color: "${c_text}" }
@@ -2920,7 +2920,7 @@ lvgl:
                           width: 100%
                           height: SIZE_CONTENT
                           scrollable: false
-                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN }
+                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, pad_column: 10 }
                           widgets:
                           - label: { text: "HUNGER", text_color: "${c_muted}" }
                           - label: { id: dr_hunger, text: "-", text_color: "${c_text}" }
@@ -2929,7 +2929,7 @@ lvgl:
                           width: 100%
                           height: SIZE_CONTENT
                           scrollable: false
-                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN }
+                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, pad_column: 10 }
                           widgets:
                           - label: { text: "THIRST", text_color: "${c_muted}" }
                           - label: { id: dr_thirst, text: "-", text_color: "${c_text}" }
@@ -2947,25 +2947,25 @@ lvgl:
                           width: 100%
                           height: SIZE_CONTENT
                           scrollable: false
-                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN }
+                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, pad_column: 10 }
                           widgets:
                           - label: { text: "SYSTEM", text_color: "${c_muted}" }
-                          - label: { id: dr_location_system, text: "-", text_color: "${c_text}" }
+                          - label: { id: dr_location_system, text: "-", text_color: "${c_text}", flex_grow: 1, width: 10, long_mode: SCROLL_CIRCULAR, text_align: RIGHT }
                       - obj:
                           styles: bare
                           width: 100%
                           height: SIZE_CONTENT
                           scrollable: false
-                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN }
+                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, pad_column: 10 }
                           widgets:
                           - label: { text: "JURISDICTION", text_color: "${c_muted}" }
-                          - label: { id: dr_jurisdiction, text: "-", text_color: "${c_text}" }
+                          - label: { id: dr_jurisdiction, text: "-", text_color: "${c_text}", flex_grow: 1, width: 10, long_mode: SCROLL_CIRCULAR, text_align: RIGHT }
                       - obj:
                           styles: bare
                           width: 100%
                           height: SIZE_CONTENT
                           scrollable: false
-                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN }
+                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, pad_column: 10 }
                           widgets:
                           - label: { text: "CRIMESTAT", text_color: "${c_muted}" }
                           - label: { id: dr_crime_stat, text: "-", text_color: "${c_text}" }
@@ -3156,7 +3156,7 @@ lvgl:
                           width: 100%
                           height: SIZE_CONTENT
                           scrollable: false
-                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN }
+                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, pad_column: 10 }
                           widgets:
                           - label: { text: "BODY TEMP", text_color: "${c_muted}" }
                           - label: { id: ft_body_temp, text: "-", text_color: "${c_text}" }
@@ -3165,7 +3165,7 @@ lvgl:
                           width: 100%
                           height: SIZE_CONTENT
                           scrollable: false
-                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN }
+                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, pad_column: 10 }
                           widgets:
                           - label: { text: "HEART", text_color: "${c_muted}" }
                           - label: { id: ft_heart_rate, text: "-", text_color: "${c_text}" }
@@ -3174,7 +3174,7 @@ lvgl:
                           width: 100%
                           height: SIZE_CONTENT
                           scrollable: false
-                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN }
+                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, pad_column: 10 }
                           widgets:
                           - label: { text: "HUNGER", text_color: "${c_muted}" }
                           - label: { id: ft_hunger, text: "-", text_color: "${c_text}" }
@@ -3183,7 +3183,7 @@ lvgl:
                           width: 100%
                           height: SIZE_CONTENT
                           scrollable: false
-                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN }
+                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, pad_column: 10 }
                           widgets:
                           - label: { text: "THIRST", text_color: "${c_muted}" }
                           - label: { id: ft_thirst, text: "-", text_color: "${c_text}" }
@@ -3192,7 +3192,7 @@ lvgl:
                           width: 100%
                           height: SIZE_CONTENT
                           scrollable: false
-                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN }
+                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, pad_column: 10 }
                           widgets:
                           - label: { text: "DRUGS", text_color: "${c_muted}" }
                           - label: { id: ft_intoxication, text: "-", text_color: "${c_text}" }
@@ -3209,7 +3209,7 @@ lvgl:
                           width: 100%
                           height: SIZE_CONTENT
                           scrollable: false
-                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN }
+                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, pad_column: 10 }
                           widgets:
                           - label: { text: "GRAVITY", text_color: "${c_muted}" }
                           - label: { id: ft_gravity, text: "-", text_color: "${c_text}" }
@@ -3218,7 +3218,7 @@ lvgl:
                           width: 100%
                           height: SIZE_CONTENT
                           scrollable: false
-                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN }
+                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, pad_column: 10 }
                           widgets:
                           - label: { text: "PRESSURE", text_color: "${c_muted}" }
                           - label: { id: ft_pressure, text: "-", text_color: "${c_text}" }
@@ -3227,7 +3227,7 @@ lvgl:
                           width: 100%
                           height: SIZE_CONTENT
                           scrollable: false
-                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN }
+                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, pad_column: 10 }
                           widgets:
                           - label: { text: "EXT TEMP", text_color: "${c_muted}" }
                           - label: { id: ft_ext_temp, text: "-", text_color: "${c_text}" }
@@ -3236,7 +3236,7 @@ lvgl:
                           width: 100%
                           height: SIZE_CONTENT
                           scrollable: false
-                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN }
+                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, pad_column: 10 }
                           widgets:
                           - label: { text: "RADIATION", text_color: "${c_muted}" }
                           - label: { id: ft_ambient_radiation, text: "-", text_color: "${c_text}" }
@@ -3245,7 +3245,7 @@ lvgl:
                           width: 100%
                           height: SIZE_CONTENT
                           scrollable: false
-                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN }
+                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, pad_column: 10 }
                           widgets:
                           - label: { text: "BREATHABLE", text_color: "${c_muted}" }
                           - label: { id: ft_breathable, text: "-", text_color: "${c_text}" }
@@ -3263,25 +3263,25 @@ lvgl:
                           width: 100%
                           height: SIZE_CONTENT
                           scrollable: false
-                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN }
+                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, pad_column: 10 }
                           widgets:
                           - label: { text: "SYSTEM", text_color: "${c_muted}" }
-                          - label: { id: ft_location_system, text: "-", text_color: "${c_text}" }
+                          - label: { id: ft_location_system, text: "-", text_color: "${c_text}", flex_grow: 1, width: 10, long_mode: SCROLL_CIRCULAR, text_align: RIGHT }
                       - obj:
                           styles: bare
                           width: 100%
                           height: SIZE_CONTENT
                           scrollable: false
-                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN }
+                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, pad_column: 10 }
                           widgets:
                           - label: { text: "JURISDICTION", text_color: "${c_muted}" }
-                          - label: { id: ft_jurisdiction, text: "-", text_color: "${c_text}" }
+                          - label: { id: ft_jurisdiction, text: "-", text_color: "${c_text}", flex_grow: 1, width: 10, long_mode: SCROLL_CIRCULAR, text_align: RIGHT }
                       - obj:
                           styles: bare
                           width: 100%
                           height: SIZE_CONTENT
                           scrollable: false
-                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN }
+                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, pad_column: 10 }
                           widgets:
                           - label: { text: "CRIMESTAT", text_color: "${c_muted}" }
                           - label: { id: ft_crime_stat, text: "-", text_color: "${c_text}" }
@@ -3290,7 +3290,7 @@ lvgl:
                           width: 100%
                           height: SIZE_CONTENT
                           scrollable: false
-                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN }
+                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, pad_column: 10 }
                           widgets:
                           - label: { text: "WALLET", text_color: "${c_muted}" }
                           - label: { id: ft_uec, text: "-", text_color: "${c_text}" }
