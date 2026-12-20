@@ -5,7 +5,7 @@ Run from anywhere: python3 tools/gen_ui.py
 import re
 from pathlib import Path
 
-from lvgl_common import BLINKERS, FACES, STYLES, ann_paint, blink_paint, blink_yaml, face_update, flag_paint, shield_gauge, speed_text, title
+from lvgl_common import BLINKERS, FACES, STYLES, ann_paint, blink_paint, blink_yaml, face_update, flag_paint, shield_gauge, speed_text, title, total_update
 
 UI = Path(__file__).resolve().parent.parent / "ui"
 DASH = 'x == "none" ? std::string("-") : '
@@ -64,10 +64,11 @@ def common_sensors():
           text_color: !lambda 'return x == "online" ? lv_color_hex(${c_muted}) : lv_color_hex(${c_warn});'
 """),
         sub("veh_name", "state/veh_name", label("lbl_vehicle", f'return {DASH}x;')),
-        sub("shields", "state/shields", label("lbl_shields", f'return {DASH}x + "%";')),
+        sub("shields", "state/shields", label("lbl_shields", f'return {DASH}x + "%";')
+            + total_update("", {letter: f"shield_{face}" for face, letter, _ in FACES})),
     ]
     for face, letter, _ in FACES:
-        s.append(sub(f"shield_{face}", f"state/shield_{face}", face_update("", letter)))
+        s.append(sub(f"shield_{face}", f"state/shield_{face}", face_update("", letter, "shields")))
     s += [
         sub("hull", "state/hull", bar_update("bar_hull") + label("lbl_hull", f'return {DASH}x + " %";')),
         sub("qt_state", "state/qt_state", label("lbl_qt", f'return {DASH}x;')),

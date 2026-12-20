@@ -662,125 +662,341 @@ text_sensor:
       - lvgl.label.update:
           id: fl_lbl_shields
           text: !lambda 'return x == "none" ? std::string("-") : x + "%";'
+      - if:
+          condition:
+            lambda: 'return id(t_state_shield_front).state == "none" || id(t_state_shield_front).state.empty();'
+          then:
+            - lvgl.arc.update:
+                id: fl_arc_sf
+                value: !lambda 'return parse_number<float>(x).value_or(0);'
+                indicator:
+                  arc_color: !lambda |-
+                    float v = parse_number<float>(x).value_or(0);
+                    if (v < 25) return lv_color_hex(${c_bad});
+                    if (v < 50) return lv_color_hex(${c_warn});
+                    return lv_color_hex(${c_accent});
+      - if:
+          condition:
+            lambda: 'return id(t_state_shield_right).state == "none" || id(t_state_shield_right).state.empty();'
+          then:
+            - lvgl.arc.update:
+                id: fl_arc_sr
+                value: !lambda 'return parse_number<float>(x).value_or(0);'
+                indicator:
+                  arc_color: !lambda |-
+                    float v = parse_number<float>(x).value_or(0);
+                    if (v < 25) return lv_color_hex(${c_bad});
+                    if (v < 50) return lv_color_hex(${c_warn});
+                    return lv_color_hex(${c_accent});
+      - if:
+          condition:
+            lambda: 'return id(t_state_shield_back).state == "none" || id(t_state_shield_back).state.empty();'
+          then:
+            - lvgl.arc.update:
+                id: fl_arc_sb
+                value: !lambda 'return parse_number<float>(x).value_or(0);'
+                indicator:
+                  arc_color: !lambda |-
+                    float v = parse_number<float>(x).value_or(0);
+                    if (v < 25) return lv_color_hex(${c_bad});
+                    if (v < 50) return lv_color_hex(${c_warn});
+                    return lv_color_hex(${c_accent});
+      - if:
+          condition:
+            lambda: 'return id(t_state_shield_left).state == "none" || id(t_state_shield_left).state.empty();'
+          then:
+            - lvgl.arc.update:
+                id: fl_arc_sl
+                value: !lambda 'return parse_number<float>(x).value_or(0);'
+                indicator:
+                  arc_color: !lambda |-
+                    float v = parse_number<float>(x).value_or(0);
+                    if (v < 25) return lv_color_hex(${c_bad});
+                    if (v < 50) return lv_color_hex(${c_warn});
+                    return lv_color_hex(${c_accent});
       - lvgl.label.update:
           id: dr_lbl_shields
           text: !lambda 'return x == "none" ? std::string("-") : x + "%";'
+      - if:
+          condition:
+            lambda: 'return id(t_state_shield_front).state == "none" || id(t_state_shield_front).state.empty();'
+          then:
+            - lvgl.arc.update:
+                id: dr_arc_sf
+                value: !lambda 'return parse_number<float>(x).value_or(0);'
+                indicator:
+                  arc_color: !lambda |-
+                    float v = parse_number<float>(x).value_or(0);
+                    if (v < 25) return lv_color_hex(${c_bad});
+                    if (v < 50) return lv_color_hex(${c_warn});
+                    return lv_color_hex(${c_accent});
+      - if:
+          condition:
+            lambda: 'return id(t_state_shield_right).state == "none" || id(t_state_shield_right).state.empty();'
+          then:
+            - lvgl.arc.update:
+                id: dr_arc_sr
+                value: !lambda 'return parse_number<float>(x).value_or(0);'
+                indicator:
+                  arc_color: !lambda |-
+                    float v = parse_number<float>(x).value_or(0);
+                    if (v < 25) return lv_color_hex(${c_bad});
+                    if (v < 50) return lv_color_hex(${c_warn});
+                    return lv_color_hex(${c_accent});
+      - if:
+          condition:
+            lambda: 'return id(t_state_shield_back).state == "none" || id(t_state_shield_back).state.empty();'
+          then:
+            - lvgl.arc.update:
+                id: dr_arc_sb
+                value: !lambda 'return parse_number<float>(x).value_or(0);'
+                indicator:
+                  arc_color: !lambda |-
+                    float v = parse_number<float>(x).value_or(0);
+                    if (v < 25) return lv_color_hex(${c_bad});
+                    if (v < 50) return lv_color_hex(${c_warn});
+                    return lv_color_hex(${c_accent});
+      - if:
+          condition:
+            lambda: 'return id(t_state_shield_left).state == "none" || id(t_state_shield_left).state.empty();'
+          then:
+            - lvgl.arc.update:
+                id: dr_arc_sl
+                value: !lambda 'return parse_number<float>(x).value_or(0);'
+                indicator:
+                  arc_color: !lambda |-
+                    float v = parse_number<float>(x).value_or(0);
+                    if (v < 25) return lv_color_hex(${c_bad});
+                    if (v < 50) return lv_color_hex(${c_warn});
+                    return lv_color_hex(${c_accent});
 
   - platform: mqtt_subscribe
     id: t_state_shield_front
     topic: ${base}/state/shield_front
     on_value:
-      - lvgl.arc.update:
-          id: fl_arc_sf
-          value: !lambda 'return parse_number<float>(x).value_or(0);'
-          indicator:
-            arc_color: !lambda |-
-              float v = parse_number<float>(x).value_or(0);
-              if (v < 25) return lv_color_hex(${c_bad});
-              if (v < 50) return lv_color_hex(${c_warn});
-              return lv_color_hex(${c_accent});
+      - if:
+          condition:
+            lambda: 'return x == "none";'
+          then:
+            - lvgl.arc.update:
+                id: fl_arc_sf
+                value: !lambda 'return parse_number<float>(id(t_state_shields).state).value_or(0);'
+                indicator:
+                  arc_color: !lambda |-
+                    float v = parse_number<float>(id(t_state_shields).state).value_or(0);
+                    if (v < 25) return lv_color_hex(${c_bad});
+                    if (v < 50) return lv_color_hex(${c_warn});
+                    return lv_color_hex(${c_accent});
+          else:
+            - lvgl.arc.update:
+                id: fl_arc_sf
+                value: !lambda 'return parse_number<float>(x).value_or(0);'
+                indicator:
+                  arc_color: !lambda |-
+                    float v = parse_number<float>(x).value_or(0);
+                    if (v < 25) return lv_color_hex(${c_bad});
+                    if (v < 50) return lv_color_hex(${c_warn});
+                    return lv_color_hex(${c_accent});
       - lvgl.label.update:
           id: fl_lbl_sf
-          text: !lambda 'return std::string("F ") + (x == "none" ? std::string("-") : x);'
-      - lvgl.arc.update:
-          id: dr_arc_sf
-          value: !lambda 'return parse_number<float>(x).value_or(0);'
-          indicator:
-            arc_color: !lambda |-
-              float v = parse_number<float>(x).value_or(0);
-              if (v < 25) return lv_color_hex(${c_bad});
-              if (v < 50) return lv_color_hex(${c_warn});
-              return lv_color_hex(${c_accent});
+          text: !lambda 'return x == "none" ? std::string("") : std::string("F ") + x;'
+      - if:
+          condition:
+            lambda: 'return x == "none";'
+          then:
+            - lvgl.arc.update:
+                id: dr_arc_sf
+                value: !lambda 'return parse_number<float>(id(t_state_shields).state).value_or(0);'
+                indicator:
+                  arc_color: !lambda |-
+                    float v = parse_number<float>(id(t_state_shields).state).value_or(0);
+                    if (v < 25) return lv_color_hex(${c_bad});
+                    if (v < 50) return lv_color_hex(${c_warn});
+                    return lv_color_hex(${c_accent});
+          else:
+            - lvgl.arc.update:
+                id: dr_arc_sf
+                value: !lambda 'return parse_number<float>(x).value_or(0);'
+                indicator:
+                  arc_color: !lambda |-
+                    float v = parse_number<float>(x).value_or(0);
+                    if (v < 25) return lv_color_hex(${c_bad});
+                    if (v < 50) return lv_color_hex(${c_warn});
+                    return lv_color_hex(${c_accent});
       - lvgl.label.update:
           id: dr_lbl_sf
-          text: !lambda 'return std::string("F ") + (x == "none" ? std::string("-") : x);'
+          text: !lambda 'return x == "none" ? std::string("") : std::string("F ") + x;'
 
   - platform: mqtt_subscribe
     id: t_state_shield_right
     topic: ${base}/state/shield_right
     on_value:
-      - lvgl.arc.update:
-          id: fl_arc_sr
-          value: !lambda 'return parse_number<float>(x).value_or(0);'
-          indicator:
-            arc_color: !lambda |-
-              float v = parse_number<float>(x).value_or(0);
-              if (v < 25) return lv_color_hex(${c_bad});
-              if (v < 50) return lv_color_hex(${c_warn});
-              return lv_color_hex(${c_accent});
+      - if:
+          condition:
+            lambda: 'return x == "none";'
+          then:
+            - lvgl.arc.update:
+                id: fl_arc_sr
+                value: !lambda 'return parse_number<float>(id(t_state_shields).state).value_or(0);'
+                indicator:
+                  arc_color: !lambda |-
+                    float v = parse_number<float>(id(t_state_shields).state).value_or(0);
+                    if (v < 25) return lv_color_hex(${c_bad});
+                    if (v < 50) return lv_color_hex(${c_warn});
+                    return lv_color_hex(${c_accent});
+          else:
+            - lvgl.arc.update:
+                id: fl_arc_sr
+                value: !lambda 'return parse_number<float>(x).value_or(0);'
+                indicator:
+                  arc_color: !lambda |-
+                    float v = parse_number<float>(x).value_or(0);
+                    if (v < 25) return lv_color_hex(${c_bad});
+                    if (v < 50) return lv_color_hex(${c_warn});
+                    return lv_color_hex(${c_accent});
       - lvgl.label.update:
           id: fl_lbl_sr
-          text: !lambda 'return std::string("R\n") + (x == "none" ? std::string("-") : x);'
-      - lvgl.arc.update:
-          id: dr_arc_sr
-          value: !lambda 'return parse_number<float>(x).value_or(0);'
-          indicator:
-            arc_color: !lambda |-
-              float v = parse_number<float>(x).value_or(0);
-              if (v < 25) return lv_color_hex(${c_bad});
-              if (v < 50) return lv_color_hex(${c_warn});
-              return lv_color_hex(${c_accent});
+          text: !lambda 'return x == "none" ? std::string("") : std::string("R\n") + x;'
+      - if:
+          condition:
+            lambda: 'return x == "none";'
+          then:
+            - lvgl.arc.update:
+                id: dr_arc_sr
+                value: !lambda 'return parse_number<float>(id(t_state_shields).state).value_or(0);'
+                indicator:
+                  arc_color: !lambda |-
+                    float v = parse_number<float>(id(t_state_shields).state).value_or(0);
+                    if (v < 25) return lv_color_hex(${c_bad});
+                    if (v < 50) return lv_color_hex(${c_warn});
+                    return lv_color_hex(${c_accent});
+          else:
+            - lvgl.arc.update:
+                id: dr_arc_sr
+                value: !lambda 'return parse_number<float>(x).value_or(0);'
+                indicator:
+                  arc_color: !lambda |-
+                    float v = parse_number<float>(x).value_or(0);
+                    if (v < 25) return lv_color_hex(${c_bad});
+                    if (v < 50) return lv_color_hex(${c_warn});
+                    return lv_color_hex(${c_accent});
       - lvgl.label.update:
           id: dr_lbl_sr
-          text: !lambda 'return std::string("R\n") + (x == "none" ? std::string("-") : x);'
+          text: !lambda 'return x == "none" ? std::string("") : std::string("R\n") + x;'
 
   - platform: mqtt_subscribe
     id: t_state_shield_back
     topic: ${base}/state/shield_back
     on_value:
-      - lvgl.arc.update:
-          id: fl_arc_sb
-          value: !lambda 'return parse_number<float>(x).value_or(0);'
-          indicator:
-            arc_color: !lambda |-
-              float v = parse_number<float>(x).value_or(0);
-              if (v < 25) return lv_color_hex(${c_bad});
-              if (v < 50) return lv_color_hex(${c_warn});
-              return lv_color_hex(${c_accent});
+      - if:
+          condition:
+            lambda: 'return x == "none";'
+          then:
+            - lvgl.arc.update:
+                id: fl_arc_sb
+                value: !lambda 'return parse_number<float>(id(t_state_shields).state).value_or(0);'
+                indicator:
+                  arc_color: !lambda |-
+                    float v = parse_number<float>(id(t_state_shields).state).value_or(0);
+                    if (v < 25) return lv_color_hex(${c_bad});
+                    if (v < 50) return lv_color_hex(${c_warn});
+                    return lv_color_hex(${c_accent});
+          else:
+            - lvgl.arc.update:
+                id: fl_arc_sb
+                value: !lambda 'return parse_number<float>(x).value_or(0);'
+                indicator:
+                  arc_color: !lambda |-
+                    float v = parse_number<float>(x).value_or(0);
+                    if (v < 25) return lv_color_hex(${c_bad});
+                    if (v < 50) return lv_color_hex(${c_warn});
+                    return lv_color_hex(${c_accent});
       - lvgl.label.update:
           id: fl_lbl_sb
-          text: !lambda 'return std::string("B ") + (x == "none" ? std::string("-") : x);'
-      - lvgl.arc.update:
-          id: dr_arc_sb
-          value: !lambda 'return parse_number<float>(x).value_or(0);'
-          indicator:
-            arc_color: !lambda |-
-              float v = parse_number<float>(x).value_or(0);
-              if (v < 25) return lv_color_hex(${c_bad});
-              if (v < 50) return lv_color_hex(${c_warn});
-              return lv_color_hex(${c_accent});
+          text: !lambda 'return x == "none" ? std::string("") : std::string("B ") + x;'
+      - if:
+          condition:
+            lambda: 'return x == "none";'
+          then:
+            - lvgl.arc.update:
+                id: dr_arc_sb
+                value: !lambda 'return parse_number<float>(id(t_state_shields).state).value_or(0);'
+                indicator:
+                  arc_color: !lambda |-
+                    float v = parse_number<float>(id(t_state_shields).state).value_or(0);
+                    if (v < 25) return lv_color_hex(${c_bad});
+                    if (v < 50) return lv_color_hex(${c_warn});
+                    return lv_color_hex(${c_accent});
+          else:
+            - lvgl.arc.update:
+                id: dr_arc_sb
+                value: !lambda 'return parse_number<float>(x).value_or(0);'
+                indicator:
+                  arc_color: !lambda |-
+                    float v = parse_number<float>(x).value_or(0);
+                    if (v < 25) return lv_color_hex(${c_bad});
+                    if (v < 50) return lv_color_hex(${c_warn});
+                    return lv_color_hex(${c_accent});
       - lvgl.label.update:
           id: dr_lbl_sb
-          text: !lambda 'return std::string("B ") + (x == "none" ? std::string("-") : x);'
+          text: !lambda 'return x == "none" ? std::string("") : std::string("B ") + x;'
 
   - platform: mqtt_subscribe
     id: t_state_shield_left
     topic: ${base}/state/shield_left
     on_value:
-      - lvgl.arc.update:
-          id: fl_arc_sl
-          value: !lambda 'return parse_number<float>(x).value_or(0);'
-          indicator:
-            arc_color: !lambda |-
-              float v = parse_number<float>(x).value_or(0);
-              if (v < 25) return lv_color_hex(${c_bad});
-              if (v < 50) return lv_color_hex(${c_warn});
-              return lv_color_hex(${c_accent});
+      - if:
+          condition:
+            lambda: 'return x == "none";'
+          then:
+            - lvgl.arc.update:
+                id: fl_arc_sl
+                value: !lambda 'return parse_number<float>(id(t_state_shields).state).value_or(0);'
+                indicator:
+                  arc_color: !lambda |-
+                    float v = parse_number<float>(id(t_state_shields).state).value_or(0);
+                    if (v < 25) return lv_color_hex(${c_bad});
+                    if (v < 50) return lv_color_hex(${c_warn});
+                    return lv_color_hex(${c_accent});
+          else:
+            - lvgl.arc.update:
+                id: fl_arc_sl
+                value: !lambda 'return parse_number<float>(x).value_or(0);'
+                indicator:
+                  arc_color: !lambda |-
+                    float v = parse_number<float>(x).value_or(0);
+                    if (v < 25) return lv_color_hex(${c_bad});
+                    if (v < 50) return lv_color_hex(${c_warn});
+                    return lv_color_hex(${c_accent});
       - lvgl.label.update:
           id: fl_lbl_sl
-          text: !lambda 'return std::string("L\n") + (x == "none" ? std::string("-") : x);'
-      - lvgl.arc.update:
-          id: dr_arc_sl
-          value: !lambda 'return parse_number<float>(x).value_or(0);'
-          indicator:
-            arc_color: !lambda |-
-              float v = parse_number<float>(x).value_or(0);
-              if (v < 25) return lv_color_hex(${c_bad});
-              if (v < 50) return lv_color_hex(${c_warn});
-              return lv_color_hex(${c_accent});
+          text: !lambda 'return x == "none" ? std::string("") : std::string("L\n") + x;'
+      - if:
+          condition:
+            lambda: 'return x == "none";'
+          then:
+            - lvgl.arc.update:
+                id: dr_arc_sl
+                value: !lambda 'return parse_number<float>(id(t_state_shields).state).value_or(0);'
+                indicator:
+                  arc_color: !lambda |-
+                    float v = parse_number<float>(id(t_state_shields).state).value_or(0);
+                    if (v < 25) return lv_color_hex(${c_bad});
+                    if (v < 50) return lv_color_hex(${c_warn});
+                    return lv_color_hex(${c_accent});
+          else:
+            - lvgl.arc.update:
+                id: dr_arc_sl
+                value: !lambda 'return parse_number<float>(x).value_or(0);'
+                indicator:
+                  arc_color: !lambda |-
+                    float v = parse_number<float>(x).value_or(0);
+                    if (v < 25) return lv_color_hex(${c_bad});
+                    if (v < 50) return lv_color_hex(${c_warn});
+                    return lv_color_hex(${c_accent});
       - lvgl.label.update:
           id: dr_lbl_sl
-          text: !lambda 'return std::string("L\n") + (x == "none" ? std::string("-") : x);'
+          text: !lambda 'return x == "none" ? std::string("") : std::string("L\n") + x;'
 
   - platform: mqtt_subscribe
     id: t_state_hull

@@ -6,7 +6,7 @@ import re
 from collections import defaultdict
 from pathlib import Path
 
-from lvgl_common import FACES, ann_paint, blink_yaml, face_update, flag_paint, shield_gauge, speed_text
+from lvgl_common import FACES, ann_paint, blink_yaml, face_update, flag_paint, shield_gauge, speed_text, total_update
 
 ACTIONS = defaultdict(list)   # topic -> list of YAML action blocks (6-space indented)
 ORDER = []
@@ -162,8 +162,9 @@ def warnings(p):
 
 def shields_block(p, arc_size="arc_size"):
     on("state/shields", set_text(f"{p}_lbl_shields", 'return x == "none" ? std::string("-") : x + "%";'))
+    on("state/shields", total_update(f"{p}_", {letter: f"t_state_shield_{face}" for face, letter, _ in FACES}))
     for face, letter, _ in FACES:
-        on(f"state/shield_{face}", face_update(f"{p}_", letter))
+        on(f"state/shield_{face}", face_update(f"{p}_", letter, "t_state_shields"))
     text_value("hull", f"{p}_hull", "%"); bar_value("hull", f"{p}_bar_hull")
     return f"""- obj:
     styles: bare

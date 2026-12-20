@@ -120,22 +120,55 @@ def flag_paint(tile_id, on_values=("ON",), moving=()):
 FACES = [("front", "f", 227), ("right", "r", 317), ("back", "b", 47), ("left", "l", 137)]
 
 
-def face_update(prefix, letter):
-    """Actions for a shield face topic: fill its segment, colour it by level, update its label."""
-    sep = "\\n" if letter in "lr" else " "
-    return f"""      - lvgl.arc.update:
-          id: {prefix}arc_s{letter}
-          value: !lambda 'return parse_number<float>(x).value_or(0);'
-          indicator:
-            arc_color: !lambda |-
-              float v = parse_number<float>(x).value_or(0);
-              if (v < 25) return lv_color_hex(${{c_bad}});
-              if (v < 50) return lv_color_hex(${{c_warn}});
-              return lv_color_hex(${{c_accent}});
-      - lvgl.label.update:
-          id: {prefix}lbl_s{letter}
-          text: !lambda 'return std::string("{letter.upper()}{sep}") + (x == "none" ? std::string("-") : x);'
+def _segment(prefix, letter, value_expr):
+    """lvgl.arc.update filling a face's segment from the C++ expression `value_expr` (a string)."""
+    return f"""- lvgl.arc.update:
+    id: {prefix}arc_s{letter}
+    value: !lambda 'return parse_number<float>({value_expr}).value_or(0);'
+    indicator:
+      arc_color: !lambda |-
+        float v = parse_number<float>({value_expr}).value_or(0);
+        if (v < 25) return lv_color_hex(${{c_bad}});
+        if (v < 50) return lv_color_hex(${{c_warn}});
+        return lv_color_hex(${{c_accent}});
 """
+
+
+def _absent(sensor_id):
+    return f'id({sensor_id}).state == "none" || id({sensor_id}).state.empty()'
+
+
+def face_update(prefix, letter, total_id):
+    """Actions for a shield face topic. Ships report 1 face (bubble), 2 (front/back) or 4: a face
+    the ship doesn't have draws at the overall level (`total_id`, the shields text sensor) with no
+    label, so a bubble shield shows as a full ring."""
+    sep = "\\n" if letter in "lr" else " "
+    seg_face = indent_(_segment(prefix, letter, "x"), 12)
+    seg_total = indent_(_segment(prefix, letter, f"id({total_id}).state"), 12)
+    return f"""      - if:
+          condition:
+            lambda: 'return x == "none";'
+          then:
+{seg_total}          else:
+{seg_face}      - lvgl.label.update:
+          id: {prefix}lbl_s{letter}
+          text: !lambda 'return x == "none" ? std::string("") : std::string("{letter.upper()}{sep}") + x;'
+"""
+
+
+def total_update(prefix, face_ids):
+    """Actions for the overall shield topic: segments of absent faces follow it.
+
+    face_ids: letter -> the face's text sensor id.
+    """
+    out = ""
+    for _, letter, _ in FACES:
+        out += f"""      - if:
+          condition:
+            lambda: 'return {_absent(face_ids[letter])};'
+          then:
+{indent_(_segment(prefix, letter, "x"), 12)}"""
+    return out
 
 
 def shield_gauge(prefix="", size="${arc_size}", width=16):
