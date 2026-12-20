@@ -230,7 +230,14 @@ text_sensor:
           value: !lambda 'return parse_number<float>(x).value_or(0);'
       - lvgl.label.update:
           id: c_hull
-          text: !lambda 'return x == "none" ? std::string("-") : x + " %";'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v + " %";
 
   - platform: mqtt_subscribe
     id: qt_state

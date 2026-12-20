@@ -33,7 +33,14 @@ text_sensor:
     on_value:
       - lvgl.label.update:
           id: fl_alt
-          text: !lambda 'return x == "none" ? std::string("-") : x + " m";'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v + " m";
 
   - platform: mqtt_subscribe
     id: radar_alt
@@ -41,7 +48,14 @@ text_sensor:
     on_value:
       - lvgl.label.update:
           id: fl_radar_alt
-          text: !lambda 'return x == "none" ? std::string("-") : x + " m";'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v + " m";
 
   - platform: mqtt_subscribe
     id: vsi
@@ -49,7 +63,14 @@ text_sensor:
     on_value:
       - lvgl.label.update:
           id: fl_vsi
-          text: !lambda 'return x == "none" ? std::string("-") : x + " m/s";'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v + " m/s";
 
   - platform: mqtt_subscribe
     id: heading
@@ -57,10 +78,24 @@ text_sensor:
     on_value:
       - lvgl.label.update:
           id: fl_heading
-          text: !lambda 'return x == "none" ? std::string("-") : x + " deg";'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v + " deg";
       - lvgl.label.update:
           id: dr_heading
-          text: !lambda 'return x == "none" ? std::string("-") : x + " deg";'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v + " deg";
 
   - platform: mqtt_subscribe
     id: g_current
@@ -68,7 +103,14 @@ text_sensor:
     on_value:
       - lvgl.label.update:
           id: fl_g_current
-          text: !lambda 'return x == "none" ? std::string("-") : x + " G";'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v + " G";
 
   - platform: mqtt_subscribe
     id: qt_state
@@ -97,7 +139,14 @@ text_sensor:
     on_value:
       - lvgl.label.update:
           id: fl_qt_dest
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v;
 
   - platform: mqtt_subscribe
     id: qt_fuel
@@ -105,7 +154,14 @@ text_sensor:
     on_value:
       - lvgl.label.update:
           id: fl_qt_fuel
-          text: !lambda 'return x == "none" ? std::string("-") : x + " %";'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v + " %";
 
   - platform: mqtt_subscribe
     id: qt_calib
@@ -467,13 +523,27 @@ text_sensor:
           value: !lambda 'return parse_number<float>(x).value_or(0);'
       - lvgl.label.update:
           id: fl_hull
-          text: !lambda 'return x == "none" ? std::string("-") : x + " %";'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v + " %";
       - lvgl.bar.update:
           id: dr_bar_hull
           value: !lambda 'return parse_number<float>(x).value_or(0);'
       - lvgl.label.update:
           id: dr_hull
-          text: !lambda 'return x == "none" ? std::string("-") : x + " %";'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v + " %";
 
   - platform: mqtt_subscribe
     id: health
@@ -481,18 +551,34 @@ text_sensor:
     on_value:
       - lvgl.label.update:
           id: fl_health
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v;
       - lvgl.label.update:
           id: dr_health
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v;
       - lvgl.label.update:
           id: ft_health_big
           text: !lambda |-
-            auto v = parse_number<float>(x);
-            if (!v.has_value()) return std::string("-");
-            char buf[8];
-            snprintf(buf, sizeof(buf), "%.0f", *v);
-            return std::string(buf);
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v;
 
   - platform: mqtt_subscribe
     id: alert_health
@@ -523,13 +609,34 @@ text_sensor:
     on_value:
       - lvgl.label.update:
           id: fl_oxygen
-          text: !lambda 'return x == "none" ? std::string("-") : x + " %";'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v + " %";
       - lvgl.label.update:
           id: dr_oxygen
-          text: !lambda 'return x == "none" ? std::string("-") : x + " %";'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v + " %";
       - lvgl.label.update:
           id: ft_oxygen_big
-          text: !lambda 'return x == "none" ? std::string("-") : x + "%";'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v + "%";
 
   - platform: mqtt_subscribe
     id: alert_oxygen
@@ -560,13 +667,34 @@ text_sensor:
     on_value:
       - lvgl.label.update:
           id: fl_body_temp
-          text: !lambda 'return x == "none" ? std::string("-") : x + " C";'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v + " C";
       - lvgl.label.update:
           id: dr_body_temp
-          text: !lambda 'return x == "none" ? std::string("-") : x + " C";'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v + " C";
       - lvgl.label.update:
           id: ft_body_temp
-          text: !lambda 'return x == "none" ? std::string("-") : x + " C";'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v + " C";
 
   - platform: mqtt_subscribe
     id: alert_body_temp
@@ -597,13 +725,34 @@ text_sensor:
     on_value:
       - lvgl.label.update:
           id: fl_heart_rate
-          text: !lambda 'return x == "none" ? std::string("-") : x + " BPM";'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v + " BPM";
       - lvgl.label.update:
           id: dr_heart_rate
-          text: !lambda 'return x == "none" ? std::string("-") : x + " BPM";'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v + " BPM";
       - lvgl.label.update:
           id: ft_heart_rate
-          text: !lambda 'return x == "none" ? std::string("-") : x + " BPM";'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v + " BPM";
 
   - platform: mqtt_subscribe
     id: hunger
@@ -611,13 +760,34 @@ text_sensor:
     on_value:
       - lvgl.label.update:
           id: fl_hunger
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v;
       - lvgl.label.update:
           id: dr_hunger
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v;
       - lvgl.label.update:
           id: ft_hunger
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v;
 
   - platform: mqtt_subscribe
     id: thirst
@@ -625,13 +795,34 @@ text_sensor:
     on_value:
       - lvgl.label.update:
           id: fl_thirst
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v;
       - lvgl.label.update:
           id: dr_thirst
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v;
       - lvgl.label.update:
           id: ft_thirst
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v;
 
   - platform: mqtt_subscribe
     id: ifcs_core
@@ -772,39 +963,6 @@ text_sensor:
     on_value:
       - lvgl.widget.update:
           id: fl_tile_ifcs_prox_assist
-          bg_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_accent});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_void});
-            return lv_color_hex(${c_panel});
-          border_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_accent});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_dim});
-            return lv_color_hex(${c_frame});
-          text_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_ink});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_faint});
-            return lv_color_hex(${c_muted});
-
-  - platform: mqtt_subscribe
-    id: pwr_all
-    topic: ${base}/state/pwr_all
-    on_value:
-      - lvgl.widget.update:
-          id: fl_tile_pwr_all
-          bg_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_accent});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_void});
-            return lv_color_hex(${c_panel});
-          border_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_accent});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_dim});
-            return lv_color_hex(${c_frame});
-          text_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_ink});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_faint});
-            return lv_color_hex(${c_muted});
-      - lvgl.widget.update:
-          id: dr_tile_pwr_all
           bg_color: !lambda |-
             if (x == "ON") return lv_color_hex(${c_accent});
             if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_void});
@@ -1569,10 +1727,24 @@ text_sensor:
     on_value:
       - lvgl.label.update:
           id: dr_location_system
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v;
       - lvgl.label.update:
           id: ft_location_system
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v;
 
   - platform: mqtt_subscribe
     id: jurisdiction
@@ -1580,10 +1752,24 @@ text_sensor:
     on_value:
       - lvgl.label.update:
           id: dr_jurisdiction
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v;
       - lvgl.label.update:
           id: ft_jurisdiction
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v;
 
   - platform: mqtt_subscribe
     id: crime_stat
@@ -1591,10 +1777,24 @@ text_sensor:
     on_value:
       - lvgl.label.update:
           id: dr_crime_stat
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v;
       - lvgl.label.update:
           id: ft_crime_stat
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v;
 
   - platform: mqtt_subscribe
     id: boost_engaged
@@ -1621,7 +1821,14 @@ text_sensor:
     on_value:
       - lvgl.label.update:
           id: ft_intoxication
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v;
 
   - platform: mqtt_subscribe
     id: gravity
@@ -1629,7 +1836,14 @@ text_sensor:
     on_value:
       - lvgl.label.update:
           id: ft_gravity
-          text: !lambda 'return x == "none" ? std::string("-") : x + " G";'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v + " G";
 
   - platform: mqtt_subscribe
     id: pressure
@@ -1637,7 +1851,14 @@ text_sensor:
     on_value:
       - lvgl.label.update:
           id: ft_pressure
-          text: !lambda 'return x == "none" ? std::string("-") : x + " hPa";'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v + " hPa";
 
   - platform: mqtt_subscribe
     id: ext_temp
@@ -1645,7 +1866,14 @@ text_sensor:
     on_value:
       - lvgl.label.update:
           id: ft_ext_temp
-          text: !lambda 'return x == "none" ? std::string("-") : x + " C";'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v + " C";
 
   - platform: mqtt_subscribe
     id: alert_ext_temp
@@ -1664,7 +1892,14 @@ text_sensor:
     on_value:
       - lvgl.label.update:
           id: ft_ambient_radiation
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v;
 
   - platform: mqtt_subscribe
     id: alert_ambient_radiation
@@ -1683,7 +1918,14 @@ text_sensor:
     on_value:
       - lvgl.label.update:
           id: ft_breathable
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v;
 
   - platform: mqtt_subscribe
     id: uec
@@ -1691,7 +1933,14 @@ text_sensor:
     on_value:
       - lvgl.label.update:
           id: ft_uec
-          text: !lambda 'return x == "none" ? std::string("-") : x + " aUEC";'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v + " aUEC";
 
   - platform: mqtt_subscribe
     id: player_name
@@ -2189,10 +2438,13 @@ lvgl:
                   widgets:
                   - label: { text: "SYSTEMS", width: 100, long_mode: CLIP, text_color: "${c_muted}" }
                   - button:
-                      id: fl_tile_pwr_all
+                      id: fl_key_pwr_all
                       styles: tile
                       flex_grow: 1
                       height: 100%
+                      bg_color: ${c_panel}
+                      border_color: ${c_key}
+                      text_color: ${c_text}
                       widgets: [label: { text: "PWR ALL", align: CENTER }]
                       on_long_press:
                         - mqtt.publish:
@@ -2649,10 +2901,13 @@ lvgl:
                   widgets:
                   - label: { text: "POWER", width: 100, long_mode: CLIP, text_color: "${c_muted}" }
                   - button:
-                      id: dr_tile_pwr_all
+                      id: dr_key_pwr_all
                       styles: tile
                       flex_grow: 1
                       height: 100%
+                      bg_color: ${c_panel}
+                      border_color: ${c_key}
+                      text_color: ${c_text}
                       widgets: [label: { text: "PWR ALL", align: CENTER }]
                       on_long_press:
                         - mqtt.publish:

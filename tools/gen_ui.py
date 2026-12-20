@@ -86,10 +86,26 @@ def alert_colour(field, label_id):
 ALERTS = {"health", "oxygen", "body_temp", "ext_temp", "ambient_radiation"}
 
 
+def number(label_id, suffix=""):
+    """lvgl.label.update showing a value without a zero decimal part (100.0 -> 100, 1.00 -> 1,
+    36.5 stays), followed by `suffix`; "none" shows as "-". Text values pass through."""
+    tail = f' + "{suffix}"' if suffix else ""
+    return f"""      - lvgl.label.update:
+          id: {label_id}
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {{
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }}
+            return v{tail};
+"""
+
+
 def value(p, field, caption, unit=""):
     """A caption/value row, kept up to date from the field's topic."""
-    u = f' + " {unit}"' if unit else ""
-    on(f"state/{field}", label(f"{p}_{field}", f'return {DASH}x{u};'))
+    on(f"state/{field}", number(f"{p}_{field}", f" {unit}" if unit else ""))
     if field in ALERTS:
         alert_colour(field, f"{p}_{field}")
     return row_kv(caption, f"{p}_{field}")
@@ -140,6 +156,26 @@ def toggle(p, field, text_, action=None, long_press=False, on_values=("ON",), mo
     height: 100%
     widgets: [label: {{ text: "{text_}", align: CENTER }}]
     {ev}:
+      - mqtt.publish:
+          topic: ${{base}}/cmd/trigger
+          payload: '{{"action":"{action}","source":"${{source}}/{field}"}}'
+"""
+
+
+def key(p, field, text_, action):
+    """A tile-sized key that only sends its action on a long press and shows no state. For PWR
+    ALL: players use it to power everything up, and its telemetry state reads off while single
+    systems are on, which looked wrong as a lit/unlit tile."""
+    return f"""- button:
+    id: {p}_key_{field}
+    styles: tile
+    flex_grow: 1
+    height: 100%
+    bg_color: ${{c_panel}}
+    border_color: ${{c_key}}
+    text_color: ${{c_text}}
+    widgets: [label: {{ text: "{text_}", align: CENTER }}]
+    on_long_press:
       - mqtt.publish:
           topic: ${{base}}/cmd/trigger
           payload: '{{"action":"{action}","source":"${{source}}/{field}"}}'
@@ -266,7 +302,7 @@ def shields_panel(p, grow=5, size="height: 100%"):
        + total_update(f"{p}_", {letter: f"shield_{face}" for face, letter, _ in FACES}))
     for face, letter, _ in FACES:
         on(f"state/shield_{face}", face_update(f"{p}_", letter, "shields"))
-    on("state/hull", bar_update(f"{p}_bar_hull") + label(f"{p}_hull", f'return {DASH}x + " %";'))
+    on("state/hull", bar_update(f"{p}_bar_hull") + number(f"{p}_hull", " %"))
     return panel(title("SHIELDS") + shield_gauge(f"{p}_") + row_kv("HULL", f"{p}_hull") + bar(f"{p}_bar_hull"),
                  grow=grow, size=size, align="SPACE_BETWEEN", cross="CENTER")
 
@@ -343,7 +379,7 @@ def flight_page():
             + toggle(p, "ifcs_g_safe", "G-SAFE", "v_ifcs_toggle_gforce_safety")
             + toggle(p, "ifcs_speed_limiter", "SPD LIM", "v_ifcs_speed_limiter_toggle")
             + toggle(p, "ifcs_prox_assist", "PROX", "v_ifcs_proximity_assist_toggle"))
-    systems = (toggle(p, "pwr_all", "PWR ALL", "v_power_toggle", long_press=True)
+    systems = (key(p, "pwr_all", "PWR ALL", "v_power_toggle")
                + toggle(p, "pwr_engines", "ENG", "v_power_toggle_thrusters")
                + toggle(p, "pwr_weapons", "WPN", "v_power_toggle_weapons")
                + toggle(p, "pwr_shields", "SHLD", "v_power_toggle_shields")
@@ -375,7 +411,7 @@ def drive_page():
                + bar_value(p, "h2_fuel", "FUEL") + bar_value(p, "boost_reserves", "BOOST"))
     main = box(shields_panel(p) + panel(vehicle, grow=4) + panel(title("PILOT") + vitals(p, VITALS), grow=4)
                + location_panel(p), grow=9)
-    power = (toggle(p, "pwr_all", "PWR ALL", "v_power_toggle", long_press=True)
+    power = (key(p, "pwr_all", "PWR ALL", "v_power_toggle")
              + toggle(p, "pwr_engines", "ENG", "v_power_toggle_thrusters")
              + toggle(p, "pwr_weapons", "WPN", "v_power_toggle_weapons")
              + toggle(p, "pwr_shields", "SHLD", "v_power_toggle_shields"))
@@ -390,18 +426,10 @@ def drive_page():
 
 def foot_page():
     p = "ft"
-    # Large health and oxygen: caption above value, whole numbers, so both fit side by side.
-    on("state/health", f"""      - lvgl.label.update:
-          id: {p}_health_big
-          text: !lambda |-
-            auto v = parse_number<float>(x);
-            if (!v.has_value()) return std::string("-");
-            char buf[8];
-            snprintf(buf, sizeof(buf), "%.0f", *v);
-            return std::string(buf);
-""")
+    # Large health and oxygen: caption above value, so both fit side by side.
+    on("state/health", number(f"{p}_health_big"))
     alert_colour("health", f"{p}_health_big")
-    on("state/oxygen", label(f"{p}_oxygen_big", f'return {DASH}x + "%";'))
+    on("state/oxygen", number(f"{p}_oxygen_big", "%"))
     alert_colour("oxygen", f"{p}_oxygen_big")
 
     def stat(caption, id_):
