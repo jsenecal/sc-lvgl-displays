@@ -385,7 +385,7 @@ def flight_page():
     on("state/qt_dist", f"""      - lvgl.label.update:
           id: {p}_qt_dist
           text: !lambda |-
-            auto m = parse_number<double>(x);
+            auto m = parse_number<float>(x);
             if (!m.has_value() || *m <= 0) return std::string("-");
             char buf[24];
             if (*m >= 1e9) snprintf(buf, sizeof(buf), "%.1f Gm", *m / 1e9);
