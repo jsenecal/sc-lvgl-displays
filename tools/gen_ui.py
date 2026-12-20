@@ -108,10 +108,28 @@ YES_NO = {"breathable"}
 YES_NO_EXPR = 'if (x == "ON") return std::string("YES"); if (x == "OFF") return std::string("NO"); return x == "none" ? std::string("-") : x;'
 
 
+def clean_text(label_id):
+    """A name, with non-breaking spaces made plain and anything but printable ASCII trimmed
+    from both ends: the game's strings can carry a symbol the font lacks, drawn as a box."""
+    return f"""      - lvgl.label.update:
+          id: {label_id}
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            for (size_t i; (i = v.find("\\xC2\\xA0")) != std::string::npos;) v.replace(i, 2, " ");
+            auto bad = [](char c) {{ return (unsigned char) c <= 0x20 || (unsigned char) c >= 0x7F; }};
+            while (!v.empty() && bad(v.front())) v.erase(0, 1);
+            while (!v.empty() && bad(v.back())) v.pop_back();
+            return v.empty() ? std::string("-") : v;
+"""
+
+
 def value(p, field, caption, unit=""):
     """A caption/value row, kept up to date from the field's topic."""
     if field in YES_NO:
         on(f"state/{field}", label(f"{p}_{field}", YES_NO_EXPR))
+    elif field in LONG:
+        on(f"state/{field}", clean_text(f"{p}_{field}"))
     else:
         on(f"state/{field}", number(f"{p}_{field}", f" {unit}" if unit else ""))
     if field in ALERTS:
@@ -220,8 +238,18 @@ def bar(id_):
 
 
 def bar_value(p, field, caption):
+    """A bar on the same row as its caption."""
     on(f"state/{field}", bar_update(f"{p}_bar_{field}"))
-    return text(None, color="c_muted", value=caption) + bar(f"{p}_bar_{field}")
+    bar_ = bar(f"{p}_bar_{field}").replace("width: 100%", "flex_grow: 1")
+    return f"""- obj:
+    styles: bare
+    width: 100%
+    height: SIZE_CONTENT
+    scrollable: false
+    layout: {{ type: flex, flex_flow: ROW, flex_align_cross: CENTER, pad_column: 10 }}
+    widgets:
+    - label: {{ text: "{caption}", text_color: ${{c_muted}} }}
+{indent(bar_, 4)}"""
 
 
 def box(body, flow="ROW", grow=1, gap=8):
@@ -275,7 +303,7 @@ def text(id_, font="font_small", color="c_text", value="-", extra=""):
 
 def wrapped(id_, field, font="font_small"):
     """A long value (a place name) on up to two lines across the panel."""
-    on(f"state/{field}", label(id_, f'return {DASH}x;'))
+    on(f"state/{field}", clean_text(id_))
     return text(id_, font, extra=", width: 100%, long_mode: WRAP")
 
 

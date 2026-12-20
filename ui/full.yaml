@@ -189,11 +189,11 @@ text_sensor:
           text: !lambda |-
             if (x == "none") return std::string("-");
             std::string v = x;
-            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
-              while (v.back() == '0') v.pop_back();
-              if (v.back() == '.') v.pop_back();
-            }
-            return v;
+            for (size_t i; (i = v.find("\xC2\xA0")) != std::string::npos;) v.replace(i, 2, " ");
+            auto bad = [](char c) { return (unsigned char) c <= 0x20 || (unsigned char) c >= 0x7F; };
+            while (!v.empty() && bad(v.front())) v.erase(0, 1);
+            while (!v.empty() && bad(v.back())) v.pop_back();
+            return v.empty() ? std::string("-") : v;
 
   - platform: mqtt_subscribe
     id: qt_fuel
@@ -1443,10 +1443,24 @@ text_sensor:
           text: !lambda 'return x == "none" ? std::string("") : x;'
       - lvgl.label.update:
           id: dr_location
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            for (size_t i; (i = v.find("\xC2\xA0")) != std::string::npos;) v.replace(i, 2, " ");
+            auto bad = [](char c) { return (unsigned char) c <= 0x20 || (unsigned char) c >= 0x7F; };
+            while (!v.empty() && bad(v.front())) v.erase(0, 1);
+            while (!v.empty() && bad(v.back())) v.pop_back();
+            return v.empty() ? std::string("-") : v;
       - lvgl.label.update:
           id: ft_location
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            for (size_t i; (i = v.find("\xC2\xA0")) != std::string::npos;) v.replace(i, 2, " ");
+            auto bad = [](char c) { return (unsigned char) c <= 0x20 || (unsigned char) c >= 0x7F; };
+            while (!v.empty() && bad(v.front())) v.erase(0, 1);
+            while (!v.empty() && bad(v.back())) v.pop_back();
+            return v.empty() ? std::string("-") : v;
 
   - platform: mqtt_subscribe
     id: ann_pwr
@@ -1867,21 +1881,21 @@ text_sensor:
           text: !lambda |-
             if (x == "none") return std::string("-");
             std::string v = x;
-            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
-              while (v.back() == '0') v.pop_back();
-              if (v.back() == '.') v.pop_back();
-            }
-            return v;
+            for (size_t i; (i = v.find("\xC2\xA0")) != std::string::npos;) v.replace(i, 2, " ");
+            auto bad = [](char c) { return (unsigned char) c <= 0x20 || (unsigned char) c >= 0x7F; };
+            while (!v.empty() && bad(v.front())) v.erase(0, 1);
+            while (!v.empty() && bad(v.back())) v.pop_back();
+            return v.empty() ? std::string("-") : v;
       - lvgl.label.update:
           id: ft_location_system
           text: !lambda |-
             if (x == "none") return std::string("-");
             std::string v = x;
-            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
-              while (v.back() == '0') v.pop_back();
-              if (v.back() == '.') v.pop_back();
-            }
-            return v;
+            for (size_t i; (i = v.find("\xC2\xA0")) != std::string::npos;) v.replace(i, 2, " ");
+            auto bad = [](char c) { return (unsigned char) c <= 0x20 || (unsigned char) c >= 0x7F; };
+            while (!v.empty() && bad(v.front())) v.erase(0, 1);
+            while (!v.empty() && bad(v.back())) v.pop_back();
+            return v.empty() ? std::string("-") : v;
 
   - platform: mqtt_subscribe
     id: jurisdiction
@@ -1893,21 +1907,21 @@ text_sensor:
           text: !lambda |-
             if (x == "none") return std::string("-");
             std::string v = x;
-            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
-              while (v.back() == '0') v.pop_back();
-              if (v.back() == '.') v.pop_back();
-            }
-            return v;
+            for (size_t i; (i = v.find("\xC2\xA0")) != std::string::npos;) v.replace(i, 2, " ");
+            auto bad = [](char c) { return (unsigned char) c <= 0x20 || (unsigned char) c >= 0x7F; };
+            while (!v.empty() && bad(v.front())) v.erase(0, 1);
+            while (!v.empty() && bad(v.back())) v.pop_back();
+            return v.empty() ? std::string("-") : v;
       - lvgl.label.update:
           id: ft_jurisdiction
           text: !lambda |-
             if (x == "none") return std::string("-");
             std::string v = x;
-            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
-              while (v.back() == '0') v.pop_back();
-              if (v.back() == '.') v.pop_back();
-            }
-            return v;
+            for (size_t i; (i = v.find("\xC2\xA0")) != std::string::npos;) v.replace(i, 2, " ");
+            auto bad = [](char c) { return (unsigned char) c <= 0x20 || (unsigned char) c >= 0x7F; };
+            while (!v.empty() && bad(v.front())) v.erase(0, 1);
+            while (!v.empty() && bad(v.back())) v.pop_back();
+            return v.empty() ? std::string("-") : v;
 
   - platform: mqtt_subscribe
     id: crime_stat
@@ -2398,8 +2412,15 @@ lvgl:
                               widgets:
                               - label: { text: "G", text_color: "${c_muted}" }
                               - label: { id: fl_g_current, text: "-", text_color: "${c_text}" }
-                          - label: { text: "BOOST", text_font: "${font_small}", text_color: "${c_muted}" }
-                          - bar: { id: fl_bar_boost_reserves, width: 100%, height: 8, min_value: 0, max_value: 100, value: 0, radius: 2, bg_color: "${c_dim}", bg_opa: COVER, indicator: { bg_color: "${c_accent}", radius: 2 } }
+                          - obj:
+                              styles: bare
+                              width: 100%
+                              height: SIZE_CONTENT
+                              scrollable: false
+                              layout: { type: flex, flex_flow: ROW, flex_align_cross: CENTER, pad_column: 10 }
+                              widgets:
+                              - label: { text: "BOOST", text_color: "${c_muted}" }
+                              - bar: { id: fl_bar_boost_reserves, flex_grow: 1, height: 8, min_value: 0, max_value: 100, value: 0, radius: 2, bg_color: "${c_dim}", bg_opa: COVER, indicator: { bg_color: "${c_accent}", radius: 2 } }
                       - label: { text: "FLIGHT", text_color: "${c_accent}", floating: true, align: TOP_LEFT, x: 10, y: "${legend_y}", pad_left: 6, pad_right: 6, pad_top: 0, pad_bottom: 0, bg_opa: COVER, bg_color: "${c_bg}", bg_grad_color: "${c_panel}", bg_grad_dir: VER, bg_main_stop: 128, bg_grad_stop: 128 }
                   - obj:
                       styles: bare
@@ -2452,10 +2473,24 @@ lvgl:
                               widgets:
                               - label: { text: "Q FUEL", text_color: "${c_muted}" }
                               - label: { id: fl_qt_fuel, text: "-", text_color: "${c_text}" }
-                          - label: { text: "SPOOL", text_font: "${font_small}", text_color: "${c_muted}" }
-                          - bar: { id: fl_bar_qt_spool, width: 100%, height: 8, min_value: 0, max_value: 100, value: 0, radius: 2, bg_color: "${c_dim}", bg_opa: COVER, indicator: { bg_color: "${c_accent}", radius: 2 } }
-                          - label: { text: "CALIBRATION", text_font: "${font_small}", text_color: "${c_muted}" }
-                          - bar: { id: fl_bar_qt_calib, width: 100%, height: 8, min_value: 0, max_value: 100, value: 0, radius: 2, bg_color: "${c_dim}", bg_opa: COVER, indicator: { bg_color: "${c_accent}", radius: 2 } }
+                          - obj:
+                              styles: bare
+                              width: 100%
+                              height: SIZE_CONTENT
+                              scrollable: false
+                              layout: { type: flex, flex_flow: ROW, flex_align_cross: CENTER, pad_column: 10 }
+                              widgets:
+                              - label: { text: "SPOOL", text_color: "${c_muted}" }
+                              - bar: { id: fl_bar_qt_spool, flex_grow: 1, height: 8, min_value: 0, max_value: 100, value: 0, radius: 2, bg_color: "${c_dim}", bg_opa: COVER, indicator: { bg_color: "${c_accent}", radius: 2 } }
+                          - obj:
+                              styles: bare
+                              width: 100%
+                              height: SIZE_CONTENT
+                              scrollable: false
+                              layout: { type: flex, flex_flow: ROW, flex_align_cross: CENTER, pad_column: 10 }
+                              widgets:
+                              - label: { text: "CALIBRATION", text_color: "${c_muted}" }
+                              - bar: { id: fl_bar_qt_calib, flex_grow: 1, height: 8, min_value: 0, max_value: 100, value: 0, radius: 2, bg_color: "${c_dim}", bg_opa: COVER, indicator: { bg_color: "${c_accent}", radius: 2 } }
                       - label: { text: "QUANTUM", text_color: "${c_accent}", floating: true, align: TOP_LEFT, x: 10, y: "${legend_y}", pad_left: 6, pad_right: 6, pad_top: 0, pad_bottom: 0, bg_opa: COVER, bg_color: "${c_bg}", bg_grad_color: "${c_panel}", bg_grad_dir: VER, bg_main_stop: 128, bg_grad_stop: 128 }
                   - obj:
                       styles: bare
@@ -3006,10 +3041,24 @@ lvgl:
                               widgets:
                               - label: { text: "G", text_color: "${c_muted}" }
                               - label: { id: dr_g_current, text: "-", text_color: "${c_text}" }
-                          - label: { text: "FUEL", text_font: "${font_small}", text_color: "${c_muted}" }
-                          - bar: { id: dr_bar_h2_fuel, width: 100%, height: 8, min_value: 0, max_value: 100, value: 0, radius: 2, bg_color: "${c_dim}", bg_opa: COVER, indicator: { bg_color: "${c_accent}", radius: 2 } }
-                          - label: { text: "BOOST", text_font: "${font_small}", text_color: "${c_muted}" }
-                          - bar: { id: dr_bar_boost_reserves, width: 100%, height: 8, min_value: 0, max_value: 100, value: 0, radius: 2, bg_color: "${c_dim}", bg_opa: COVER, indicator: { bg_color: "${c_accent}", radius: 2 } }
+                          - obj:
+                              styles: bare
+                              width: 100%
+                              height: SIZE_CONTENT
+                              scrollable: false
+                              layout: { type: flex, flex_flow: ROW, flex_align_cross: CENTER, pad_column: 10 }
+                              widgets:
+                              - label: { text: "FUEL", text_color: "${c_muted}" }
+                              - bar: { id: dr_bar_h2_fuel, flex_grow: 1, height: 8, min_value: 0, max_value: 100, value: 0, radius: 2, bg_color: "${c_dim}", bg_opa: COVER, indicator: { bg_color: "${c_accent}", radius: 2 } }
+                          - obj:
+                              styles: bare
+                              width: 100%
+                              height: SIZE_CONTENT
+                              scrollable: false
+                              layout: { type: flex, flex_flow: ROW, flex_align_cross: CENTER, pad_column: 10 }
+                              widgets:
+                              - label: { text: "BOOST", text_color: "${c_muted}" }
+                              - bar: { id: dr_bar_boost_reserves, flex_grow: 1, height: 8, min_value: 0, max_value: 100, value: 0, radius: 2, bg_color: "${c_dim}", bg_opa: COVER, indicator: { bg_color: "${c_accent}", radius: 2 } }
                       - label: { text: "VEHICLE", text_color: "${c_accent}", floating: true, align: TOP_LEFT, x: 10, y: "${legend_y}", pad_left: 6, pad_right: 6, pad_top: 0, pad_bottom: 0, bg_opa: COVER, bg_color: "${c_bg}", bg_grad_color: "${c_panel}", bg_grad_dir: VER, bg_main_stop: 128, bg_grad_stop: 128 }
                   - obj:
                       styles: bare
