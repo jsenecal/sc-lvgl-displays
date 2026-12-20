@@ -282,7 +282,7 @@ def flight_page():
                tile(p, "transformation", "XFORM", **DEP), tile(p, "lights", "LIGHTS", "v_lights"),
                tile(p, "doors_open", "DOORS", "v_toggle_all_doors", on_values=("OPENED",)),
                tile(p, "doors_lock", "LOCKS", "v_toggle_all_doorlocks", on_values=("LOCKED",)),
-               tile(p, "light_amp", "LAMP", "v_light_amplification_toggle"), tile(p, "is_landed", "LANDED"),
+               tile(p, "light_amp", "L-AMP", "v_light_amplification_toggle"), tile(p, "is_landed", "LANDED"),
                tile(p, "master_spooled", "SPOOLED"), tile(p, "boost_engaged", "BOOST")]
     actions = [("FLIGHT READY", "v_flightready", "flight_ready"), ("MODE", "v_master_mode_cycle", "mode"),
                ("QUANTUM", "v_toggle_qdrive_engagement", "quantum"), ("ATC", "v_atc_request", "atc"),
@@ -301,7 +301,7 @@ def drive_page():
     systems = [tile(p, "lights", "LIGHTS", "v_lights"),
                tile(p, "doors_open", "DOORS", "v_toggle_all_doors", on_values=("OPENED",)),
                tile(p, "doors_lock", "LOCKS", "v_toggle_all_doorlocks", on_values=("LOCKED",)),
-               tile(p, "light_amp", "LAMP", "v_light_amplification_toggle"), tile(p, "boost_engaged", "BOOST")]
+               tile(p, "light_amp", "L-AMP", "v_light_amplification_toggle"), tile(p, "boost_engaged", "BOOST")]
     return page("drive", header(p) + main + tile_row("POWER", power_tiles(p, full=False))
                 + tile_row("SYSTEMS", systems) + weapons_row(p) + warnings(p))
 

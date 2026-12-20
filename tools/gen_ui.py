@@ -445,7 +445,7 @@ def flight_page():
                + toggle(p, "gear", "GEAR", "v_toggle_landing_system", **DEP)
                + toggle(p, "vtol", "VTOL", "v_vtol_toggle", **DEP)
                + toggle(p, "lights", "LIGHTS", "v_lights")
-               + toggle(p, "light_amp", "LAMP", "v_light_amplification_toggle"))
+               + toggle(p, "light_amp", "L-AMP", "v_light_amplification_toggle"))
 
     # Commands: amber while on in the game
     on("state/master_mode", label(f"{p}_mode", 'if (x == "none") return std::string("MODE"); '
@@ -477,7 +477,7 @@ def drive_page():
     systems = (toggle(p, "lights", "LIGHTS", "v_lights")
                + toggle(p, "doors_open", "DOORS", "v_toggle_all_doors", on_values=("OPENED",))
                + toggle(p, "doors_lock", "LOCKS", "v_toggle_all_doorlocks", on_values=("LOCKED",))
-               + toggle(p, "light_amp", "LAMP", "v_light_amplification_toggle")
+               + toggle(p, "light_amp", "L-AMP", "v_light_amplification_toggle")
                + toggle(p, "boost_engaged", "BOOST"))
     return ("page_drive", header(p, location=False) + main + tile_row("POWER", power)
             + tile_row("SYSTEMS", systems) + warn_row(p))

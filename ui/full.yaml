@@ -2744,7 +2744,7 @@ lvgl:
                       styles: tile
                       flex_grow: 1
                       height: 100%
-                      widgets: [label: { text: "LAMP", align: CENTER }]
+                      widgets: [label: { text: "L-AMP", align: CENTER }]
                       on_click:
                         - mqtt.publish:
                             topic: ${base}/cmd/trigger
@@ -3275,7 +3275,7 @@ lvgl:
                       styles: tile
                       flex_grow: 1
                       height: 100%
-                      widgets: [label: { text: "LAMP", align: CENTER }]
+                      widgets: [label: { text: "L-AMP", align: CENTER }]
                       on_click:
                         - mqtt.publish:
                             topic: ${base}/cmd/trigger
