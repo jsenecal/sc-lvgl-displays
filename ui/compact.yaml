@@ -7,37 +7,49 @@
 
 text_sensor:
   - platform: mqtt_subscribe
-    id: bridge_status
-    topic: ${base}/bridge/status
-    on_value:
-      - lvgl.label.update:
-          id: lbl_status
-          text: !lambda 'return x == "online" ? std::string("LINK OK") : x;'
-      - lvgl.label.update:
-          id: lbl_status
-          text_color: !lambda 'return x == "online" ? lv_color_hex(${c_muted}) : lv_color_hex(${c_warn});'
-
-  - platform: mqtt_subscribe
     id: veh_name
     topic: ${base}/state/veh_name
     on_value:
       - lvgl.label.update:
-          id: lbl_vehicle
+          id: c_name
           text: !lambda 'return x == "none" ? std::string("-") : x;'
+
+  - platform: mqtt_subscribe
+    id: bridge_status
+    topic: ${base}/bridge/status
+    on_value:
+      - lvgl.label.update:
+          id: c_status
+          text: !lambda 'return x == "online" ? std::string("LINK OK") : x;'
+      - lvgl.label.update:
+          id: c_status
+          text_color: !lambda 'return x == "online" ? lv_color_hex(${c_muted}) : lv_color_hex(${c_warn});'
+
+  - platform: mqtt_subscribe
+    id: armistice_zone
+    topic: ${base}/state/armistice_zone
+    on_value:
+      - if:
+          condition:
+            lambda: 'return x == "ON";'
+          then:
+            - lvgl.widget.show: c_armistice
+          else:
+            - lvgl.widget.hide: c_armistice
 
   - platform: mqtt_subscribe
     id: shields
     topic: ${base}/state/shields
     on_value:
       - lvgl.label.update:
-          id: lbl_shields
+          id: c_lbl_shields
           text: !lambda 'return x == "none" ? std::string("-") : x + "%";'
       - if:
           condition:
             lambda: 'return id(shield_front).state == "none" || id(shield_front).state.empty();'
           then:
             - lvgl.arc.update:
-                id: arc_sf
+                id: c_arc_sf
                 value: !lambda 'return parse_number<float>(x).value_or(0);'
                 indicator:
                   arc_color: !lambda |-
@@ -50,7 +62,7 @@ text_sensor:
             lambda: 'return id(shield_right).state == "none" || id(shield_right).state.empty();'
           then:
             - lvgl.arc.update:
-                id: arc_sr
+                id: c_arc_sr
                 value: !lambda 'return parse_number<float>(x).value_or(0);'
                 indicator:
                   arc_color: !lambda |-
@@ -63,7 +75,7 @@ text_sensor:
             lambda: 'return id(shield_back).state == "none" || id(shield_back).state.empty();'
           then:
             - lvgl.arc.update:
-                id: arc_sb
+                id: c_arc_sb
                 value: !lambda 'return parse_number<float>(x).value_or(0);'
                 indicator:
                   arc_color: !lambda |-
@@ -76,7 +88,7 @@ text_sensor:
             lambda: 'return id(shield_left).state == "none" || id(shield_left).state.empty();'
           then:
             - lvgl.arc.update:
-                id: arc_sl
+                id: c_arc_sl
                 value: !lambda 'return parse_number<float>(x).value_or(0);'
                 indicator:
                   arc_color: !lambda |-
@@ -94,7 +106,7 @@ text_sensor:
             lambda: 'return x == "none";'
           then:
             - lvgl.arc.update:
-                id: arc_sf
+                id: c_arc_sf
                 value: !lambda 'return parse_number<float>(id(shields).state).value_or(0);'
                 indicator:
                   arc_color: !lambda |-
@@ -104,7 +116,7 @@ text_sensor:
                     return lv_color_hex(${c_accent});
           else:
             - lvgl.arc.update:
-                id: arc_sf
+                id: c_arc_sf
                 value: !lambda 'return parse_number<float>(x).value_or(0);'
                 indicator:
                   arc_color: !lambda |-
@@ -113,7 +125,7 @@ text_sensor:
                     if (v < 50) return lv_color_hex(${c_warn});
                     return lv_color_hex(${c_accent});
       - lvgl.label.update:
-          id: lbl_sf
+          id: c_lbl_sf
           text: !lambda 'return x == "none" ? std::string("") : std::string("F ") + x;'
 
   - platform: mqtt_subscribe
@@ -125,7 +137,7 @@ text_sensor:
             lambda: 'return x == "none";'
           then:
             - lvgl.arc.update:
-                id: arc_sr
+                id: c_arc_sr
                 value: !lambda 'return parse_number<float>(id(shields).state).value_or(0);'
                 indicator:
                   arc_color: !lambda |-
@@ -135,7 +147,7 @@ text_sensor:
                     return lv_color_hex(${c_accent});
           else:
             - lvgl.arc.update:
-                id: arc_sr
+                id: c_arc_sr
                 value: !lambda 'return parse_number<float>(x).value_or(0);'
                 indicator:
                   arc_color: !lambda |-
@@ -144,7 +156,7 @@ text_sensor:
                     if (v < 50) return lv_color_hex(${c_warn});
                     return lv_color_hex(${c_accent});
       - lvgl.label.update:
-          id: lbl_sr
+          id: c_lbl_sr
           text: !lambda 'return x == "none" ? std::string("") : std::string("R\n") + x;'
 
   - platform: mqtt_subscribe
@@ -156,7 +168,7 @@ text_sensor:
             lambda: 'return x == "none";'
           then:
             - lvgl.arc.update:
-                id: arc_sb
+                id: c_arc_sb
                 value: !lambda 'return parse_number<float>(id(shields).state).value_or(0);'
                 indicator:
                   arc_color: !lambda |-
@@ -166,7 +178,7 @@ text_sensor:
                     return lv_color_hex(${c_accent});
           else:
             - lvgl.arc.update:
-                id: arc_sb
+                id: c_arc_sb
                 value: !lambda 'return parse_number<float>(x).value_or(0);'
                 indicator:
                   arc_color: !lambda |-
@@ -175,7 +187,7 @@ text_sensor:
                     if (v < 50) return lv_color_hex(${c_warn});
                     return lv_color_hex(${c_accent});
       - lvgl.label.update:
-          id: lbl_sb
+          id: c_lbl_sb
           text: !lambda 'return x == "none" ? std::string("") : std::string("B ") + x;'
 
   - platform: mqtt_subscribe
@@ -187,7 +199,7 @@ text_sensor:
             lambda: 'return x == "none";'
           then:
             - lvgl.arc.update:
-                id: arc_sl
+                id: c_arc_sl
                 value: !lambda 'return parse_number<float>(id(shields).state).value_or(0);'
                 indicator:
                   arc_color: !lambda |-
@@ -197,7 +209,7 @@ text_sensor:
                     return lv_color_hex(${c_accent});
           else:
             - lvgl.arc.update:
-                id: arc_sl
+                id: c_arc_sl
                 value: !lambda 'return parse_number<float>(x).value_or(0);'
                 indicator:
                   arc_color: !lambda |-
@@ -206,7 +218,7 @@ text_sensor:
                     if (v < 50) return lv_color_hex(${c_warn});
                     return lv_color_hex(${c_accent});
       - lvgl.label.update:
-          id: lbl_sl
+          id: c_lbl_sl
           text: !lambda 'return x == "none" ? std::string("") : std::string("L\n") + x;'
 
   - platform: mqtt_subscribe
@@ -214,10 +226,10 @@ text_sensor:
     topic: ${base}/state/hull
     on_value:
       - lvgl.bar.update:
-          id: bar_hull
+          id: c_bar_hull
           value: !lambda 'return parse_number<float>(x).value_or(0);'
       - lvgl.label.update:
-          id: lbl_hull
+          id: c_hull
           text: !lambda 'return x == "none" ? std::string("-") : x + " %";'
 
   - platform: mqtt_subscribe
@@ -225,7 +237,7 @@ text_sensor:
     topic: ${base}/state/qt_state
     on_value:
       - lvgl.label.update:
-          id: lbl_qt
+          id: c_qt
           text: !lambda 'return x == "none" ? std::string("-") : x;'
 
   - platform: mqtt_subscribe
@@ -233,7 +245,7 @@ text_sensor:
     topic: ${base}/state/qt_eta
     on_value:
       - lvgl.label.update:
-          id: lbl_eta
+          id: c_eta
           text: !lambda |-
             auto s = parse_number<int>(x);
             if (!s.has_value() || *s <= 0) return std::string("");
@@ -245,9 +257,9 @@ text_sensor:
     id: gear
     topic: ${base}/state/gear
     on_value:
-      - lambda: 'id(mv_btn_gear) = (x == "DEPLOYING" || x == "RETRACTING");'
+      - lambda: 'id(mv_c_btn_gear) = (x == "DEPLOYING" || x == "RETRACTING");'
       - lvgl.widget.update:
-          id: btn_gear
+          id: c_btn_gear
           bg_color: !lambda |-
             if (x == "DEPLOYED") return lv_color_hex(${c_accent});
             if (x == "DEPLOYING" || x == "RETRACTING") return lv_color_hex(${c_move});
@@ -266,7 +278,7 @@ text_sensor:
     topic: ${base}/state/lights
     on_value:
       - lvgl.widget.update:
-          id: btn_lights
+          id: c_btn_lights
           state:
             checked: !lambda 'return x == "ON";'
 
@@ -315,6 +327,7 @@ lvgl:
     - id: cockpit
       bg_color: ${c_bg}
       pad_all: 0
+      scrollable: false
       widgets:
         - obj:
             styles: bare
@@ -329,17 +342,18 @@ lvgl:
                   width: 100%
                   height: SIZE_CONTENT
                   scrollable: false
-                  layout: { type: flex, flex_flow: ROW, flex_align_cross: CENTER }
+                  layout: { type: flex, flex_flow: ROW, flex_align_cross: CENTER, pad_column: 12 }
                   widgets:
-                  - label: { id: lbl_vehicle, text: "-", text_font: "${font_mid}", text_color: "${c_accent}" }
+                  - label: { id: c_name, text: "-", text_font: "${font_mid}", text_color: "${c_accent}" }
                   - obj: { styles: bare, flex_grow: 1, height: 1 }
-                  - label: { id: lbl_status, text: "offline", text_font: "${font_small}", text_color: "${c_warn}" }
+                  - label: { id: c_armistice, text: "ARMISTICE", hidden: true, bg_color: "${c_accent}", bg_opa: COVER, text_color: "${c_ink}", radius: 3, pad_left: 8, pad_right: 8, pad_top: 2, pad_bottom: 2 }
+                  - label: { id: c_status, text: "offline", text_font: "${font_small}", text_color: "${c_warn}" }
               - obj:
                   styles: panel
                   flex_grow: 5
                   width: 100%
                   scrollable: false
-                  layout: { type: flex, flex_flow: COLUMN, flex_align_main: SPACE_EVENLY, flex_align_cross: CENTER }
+                  layout: { type: flex, flex_flow: COLUMN, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER }
                   widgets:
                   - label: { text: "SHIELDS", text_color: "${c_accent}" }
                   - obj:
@@ -360,7 +374,7 @@ lvgl:
                           scrollable: false
                           widgets:
                           - arc:
-                              id: arc_sf
+                              id: c_arc_sf
                               align: CENTER
                               width: 100%
                               height: 100%
@@ -384,7 +398,7 @@ lvgl:
                                 bg_opa: TRANSP
                                 pad_all: 0
                           - arc:
-                              id: arc_sr
+                              id: c_arc_sr
                               align: CENTER
                               width: 100%
                               height: 100%
@@ -408,7 +422,7 @@ lvgl:
                                 bg_opa: TRANSP
                                 pad_all: 0
                           - arc:
-                              id: arc_sb
+                              id: c_arc_sb
                               align: CENTER
                               width: 100%
                               height: 100%
@@ -432,7 +446,7 @@ lvgl:
                                 bg_opa: TRANSP
                                 pad_all: 0
                           - arc:
-                              id: arc_sl
+                              id: c_arc_sl
                               align: CENTER
                               width: 100%
                               height: 100%
@@ -455,20 +469,21 @@ lvgl:
                               knob:
                                 bg_opa: TRANSP
                                 pad_all: 0
-                          - label: { id: lbl_shields, align: CENTER, text: "-", text_font: "${font_mid}", text_color: "${c_text}" }
-                          - label: { id: lbl_sf, align: TOP_MID, y: 24, text: "F -", text_color: "${c_text}" }
-                          - label: { id: lbl_sb, align: BOTTOM_MID, y: -24, text: "B -", text_color: "${c_text}" }
-                      - label: { id: lbl_sl, align: LEFT_MID, text: "L\n-", text_align: CENTER, text_color: "${c_text}" }
-                      - label: { id: lbl_sr, align: RIGHT_MID, text: "R\n-", text_align: CENTER, text_color: "${c_text}" }
+                          - label: { id: c_lbl_shields, align: CENTER, text: "-", text_font: "${font_mid}", text_color: "${c_text}" }
+                          - label: { id: c_lbl_sf, align: TOP_MID, y: 24, text: "F -", text_color: "${c_text}" }
+                          - label: { id: c_lbl_sb, align: BOTTOM_MID, y: -24, text: "B -", text_color: "${c_text}" }
+                      - label: { id: c_lbl_sl, align: LEFT_MID, text: "L\n-", text_align: CENTER, text_color: "${c_text}" }
+                      - label: { id: c_lbl_sr, align: RIGHT_MID, text: "R\n-", text_align: CENTER, text_color: "${c_text}" }
                   - obj:
                       styles: bare
                       width: 100%
                       height: SIZE_CONTENT
+                      scrollable: false
                       layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN }
                       widgets:
                       - label: { text: "HULL", text_color: "${c_muted}" }
-                      - label: { id: lbl_hull, text: "-", text_color: "${c_text}" }
-                  - bar: { id: bar_hull, width: 100%, height: 8, min_value: 0, max_value: 100, value: 0, radius: 2, bg_color: "${c_dim}", bg_opa: COVER, indicator: { bg_color: "${c_accent}", radius: 2 } }
+                      - label: { id: c_hull, text: "-", text_color: "${c_text}" }
+                  - bar: { id: c_bar_hull, width: 100%, height: 8, min_value: 0, max_value: 100, value: 0, radius: 2, bg_color: "${c_dim}", bg_opa: COVER, indicator: { bg_color: "${c_accent}", radius: 2 } }
               - obj:
                   styles: panel
                   flex_grow: 2
@@ -477,8 +492,8 @@ lvgl:
                   layout: { type: flex, flex_flow: COLUMN, flex_align_main: SPACE_EVENLY, flex_align_cross: START }
                   widgets:
                   - label: { text: "QUANTUM", text_color: "${c_accent}" }
-                  - label: { id: lbl_qt, text: "-", text_font: "${font_big}", text_color: "${c_accent}" }
-                  - label: { id: lbl_eta, text: "", text_font: "${font_small}", text_color: "${c_text}" }
+                  - label: { id: c_qt, text: "-", text_font: "${font_big}", text_color: "${c_accent}" }
+                  - label: { id: c_eta, text: "", text_font: "${font_small}", text_color: "${c_text}" }
               - obj:
                   styles: bare
                   width: 100%
@@ -487,7 +502,7 @@ lvgl:
                   layout: { type: flex, flex_flow: ROW, pad_column: 8 }
                   widgets:
                   - button:
-                      id: btn_gear
+                      id: c_btn_gear
                       styles: cmd_button
                       flex_grow: 1
                       height: 100%
@@ -497,7 +512,7 @@ lvgl:
                             topic: ${base}/cmd/trigger
                             payload: '{"action":"v_toggle_landing_system","source":"${source}/gear"}'
                   - button:
-                      id: btn_lights
+                      id: c_btn_lights
                       styles: cmd_button
                       flex_grow: 1
                       height: 100%
@@ -511,7 +526,7 @@ globals:
   - id: blink_phase
     type: bool
     initial_value: "false"
-  - id: mv_btn_gear
+  - id: mv_c_btn_gear
     type: bool
     initial_value: "false"
 
@@ -521,20 +536,20 @@ interval:
       - lambda: 'id(blink_phase) = !id(blink_phase);'
       - if:
           condition:
-            lambda: 'return id(mv_btn_gear);'
+            lambda: 'return id(mv_c_btn_gear);'
           then:
             - if:
                 condition:
                   lambda: 'return id(blink_phase);'
                 then:
                   - lvgl.widget.update:
-                      id: btn_gear
+                      id: c_btn_gear
                       bg_color: ${c_move}
                       border_color: ${c_accent}
                       text_color: ${c_text}
                 else:
                   - lvgl.widget.update:
-                      id: btn_gear
+                      id: c_btn_gear
                       bg_color: ${c_panel}
                       border_color: ${c_key}
                       text_color: ${c_text}

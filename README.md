@@ -10,7 +10,7 @@ manages the display itself (backlight, co-processor firmware) through the ESPHom
 
 | Device file | Board | Screen | Layout |
 |---|---|---|---|
-| `sc-cockpit-7in.yaml` | JC1060P470 | 7", 1024x600 | full, landscape |
+| `sc-cockpit-7in.yaml` | JC1060P470 | 7", 1024x600 | full, landscape, three pages |
 | `sc-cockpit-10in.yaml` | JC8012P4A1 | 10.1", 1280x800 (panel turned to landscape) | complete HUD, three pages |
 | `sc-cockpit-4in.yaml` | JC4880P443 | 4.3", 480x800 | compact, portrait |
 
@@ -34,13 +34,21 @@ also buttons that send the toggle action the SDK field catalog gives for that fi
 and IFCS CORE need a long press, so a stray touch can't turn the ship off. Vitals and
 environment values turn orange or red at the catalog's warning limits.
 
-**Full layout (7"):** vehicle, location, an armistice badge and the bridge status; four
-panels: the shield gauge with hull, flight (speed, altitude, radar altitude, vertical speed,
-heading, G), quantum (state, destination, ETA, fuel, calibration) and the pilot's vitals
-(coloured at the catalog's limits); a row of IFCS tiles and a row of power and systems tiles
-that toggle their system when tapped (long press for PWR ALL and CORE; GEAR and VTOL blink
-while moving); the ten annunciators (outlined when nominal, amber minor, red major); six
-buttons: FLIGHT READY, MODE (shows the master mode), QUANTUM, DOORS, LOCKS, ATC.
+**Full layout (7"):** the same three pages as the 10.1", chosen the same way, with less on each.
+Every page has a header with the vehicle (or the player on foot), an armistice badge and the
+bridge status.
+
+- **Flight:** four panels: the shield gauge with hull, flight (speed, altitude, radar altitude,
+  vertical speed, heading, G), quantum (state, destination, ETA, fuel, calibration) and the
+  pilot's vitals (coloured at the catalog's limits); a row of IFCS tiles and a row of power and
+  systems tiles that toggle their system when tapped (long press for PWR ALL and CORE; GEAR and
+  VTOL blink while moving); the ten annunciators (outlined when nominal, amber minor, red
+  major); six buttons: FLIGHT READY, MODE (shows the master mode), QUANTUM, DOORS, LOCKS, ATC.
+- **Driving:** the shield gauge with hull, the vehicle (speed, heading, fuel, boost), vitals and
+  location (system, jurisdiction, CrimeStat); power tiles, systems tiles (lights, doors, locks,
+  light amplification, boost) and the annunciators.
+- **On foot:** large health and oxygen with the other vitals, the environment, and location
+  with CrimeStat and wallet; HELMET, FLASHLIGHT, VISOR WIPE, MOBIGLAS and STARMAP buttons.
 
 **Compact layout:** vehicle name and status, the shield gauge, hull, quantum state and ETA, and
 two buttons: GEAR and LIGHTS.
