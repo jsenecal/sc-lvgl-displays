@@ -95,71 +95,82 @@ interval:
 
 lvgl:
   pages:
+    # The page carries no layout itself: a full-size container does, centring its column. The
+    # labels span the width with centred text, so a headline that changes stays centred.
     - id: page_offline
       bg_color: ${c_bg}
-      pad_all: 16
+      pad_all: 0
       scrollable: false
-      layout:
-        type: flex
-        flex_flow: COLUMN
-        flex_align_main: CENTER
-        flex_align_cross: CENTER
-        pad_row: 20
       widgets:
-        - label: { text: "SC COCKPIT", text_font: "${font_small}", text_color: "${c_accent}" }
-        - label: { id: off_headline, text: "STARTING", text_font: "${font_big}", text_color: "${c_accent}", text_align: CENTER }
         - obj:
-            width: ${offline_width}
-            height: SIZE_CONTENT
+            width: 100%
+            height: 100%
+            bg_opa: TRANSP
+            border_width: 0
+            pad_all: 16
             scrollable: false
-            bg_color: ${c_panel}
-            bg_opa: COVER
-            border_color: ${c_frame}
-            border_width: 1
-            radius: 6
-            pad_all: 12
-            layout: { type: flex, flex_flow: COLUMN, pad_row: 8 }
+            layout:
+              type: flex
+              flex_flow: COLUMN
+              flex_align_main: CENTER
+              flex_align_cross: CENTER
+              flex_align_track: CENTER
+              pad_row: 20
             widgets:
-              - obj: &row
-                  width: 100%
-                  height: SIZE_CONTENT
-                  bg_opa: TRANSP
-                  border_width: 0
-                  pad_all: 0
-                  scrollable: false
-                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN }
-                  widgets:
-                    - label: { text: "WI-FI", text_font: "${font_small}", text_color: "${c_muted}" }
-                    - label: { id: off_wifi, text: "-", text_font: "${font_small}", text_color: "${c_text}" }
-              - obj:
-                  <<: *row
-                  widgets:
-                    - label: { text: "BROKER", text_font: "${font_small}", text_color: "${c_muted}" }
-                    - label: { id: off_broker, text: "-", text_font: "${font_small}", text_color: "${c_text}" }
-              - obj:
-                  <<: *row
-                  widgets:
-                    - label: { text: "BRIDGE", text_font: "${font_small}", text_color: "${c_muted}" }
-                    - label: { id: off_bridge, text: "-", text_font: "${font_small}", text_color: "${c_text}" }
-              - obj:
-                  <<: *row
-                  widgets:
-                    - label: { text: "LAST DATA", text_font: "${font_small}", text_color: "${c_muted}" }
-                    - label: { id: off_last, text: "-", text_font: "${font_small}", text_color: "${c_text}" }
-              - obj:
-                  <<: *row
-                  widgets:
-                    - label: { text: "LAST VEHICLE", text_font: "${font_small}", text_color: "${c_muted}" }
-                    - label: { id: off_vehicle, text: "-", text_font: "${font_small}", text_color: "${c_text}" }
-              - obj:
-                  <<: *row
-                  widgets:
-                    - label: { text: "UPTIME", text_font: "${font_small}", text_color: "${c_muted}" }
-                    - label: { id: off_uptime, text: "-", text_font: "${font_small}", text_color: "${c_text}" }
-        - label:
-            text: "Start Star Citizen with telemetry on, and the bridge."
-            text_font: ${font_small}
-            text_color: ${c_muted}
-            width: ${offline_width}
-            long_mode: WRAP
-            text_align: CENTER
+            - label: { text: "SC COCKPIT", width: 100%, text_align: CENTER, text_font: "${font_small}", text_color: "${c_accent}" }
+            - label: { id: off_headline, text: "STARTING", width: 100%, text_align: CENTER, text_font: "${font_big}", text_color: "${c_accent}" }
+            - obj:
+                width: ${offline_width}
+                height: SIZE_CONTENT
+                scrollable: false
+                bg_color: ${c_panel}
+                bg_opa: COVER
+                border_color: ${c_frame}
+                border_width: 1
+                radius: 6
+                pad_all: 12
+                layout: { type: flex, flex_flow: COLUMN, pad_row: 8 }
+                widgets:
+                  - obj: &row
+                      width: 100%
+                      height: SIZE_CONTENT
+                      bg_opa: TRANSP
+                      border_width: 0
+                      pad_all: 0
+                      scrollable: false
+                      layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN }
+                      widgets:
+                        - label: { text: "WI-FI", text_font: "${font_small}", text_color: "${c_muted}" }
+                        - label: { id: off_wifi, text: "-", text_font: "${font_small}", text_color: "${c_text}" }
+                  - obj:
+                      <<: *row
+                      widgets:
+                        - label: { text: "BROKER", text_font: "${font_small}", text_color: "${c_muted}" }
+                        - label: { id: off_broker, text: "-", text_font: "${font_small}", text_color: "${c_text}" }
+                  - obj:
+                      <<: *row
+                      widgets:
+                        - label: { text: "BRIDGE", text_font: "${font_small}", text_color: "${c_muted}" }
+                        - label: { id: off_bridge, text: "-", text_font: "${font_small}", text_color: "${c_text}" }
+                  - obj:
+                      <<: *row
+                      widgets:
+                        - label: { text: "LAST DATA", text_font: "${font_small}", text_color: "${c_muted}" }
+                        - label: { id: off_last, text: "-", text_font: "${font_small}", text_color: "${c_text}" }
+                  - obj:
+                      <<: *row
+                      widgets:
+                        - label: { text: "LAST VEHICLE", text_font: "${font_small}", text_color: "${c_muted}" }
+                        - label: { id: off_vehicle, text: "-", text_font: "${font_small}", text_color: "${c_text}" }
+                  - obj:
+                      <<: *row
+                      widgets:
+                        - label: { text: "UPTIME", text_font: "${font_small}", text_color: "${c_muted}" }
+                        - label: { id: off_uptime, text: "-", text_font: "${font_small}", text_color: "${c_text}" }
+            - label:
+                text: "Start Star Citizen with telemetry on, and the bridge."
+                text_font: ${font_small}
+                text_color: ${c_muted}
+                width: ${offline_width}
+                long_mode: WRAP
+                text_align: CENTER
