@@ -14,13 +14,17 @@ packages:
   ui: !include ui/full.yaml
 
 # Design E: Rajdhani for labels, Share Tech Mono for the big numbers (downloaded at build time).
+# bpp 4 smooths the edges; ESPHome's default of 1 draws them jagged.
 font:
   - file: { type: gfonts, family: Rajdhani, weight: 700 }
     id: f_label
     size: 22
+    bpp: 4
   - file: { type: gfonts, family: Rajdhani, weight: 700 }
     id: f_mid
     size: 30
+    bpp: 4
   - file: "gfonts://Share Tech Mono"
     id: f_num
     size: 44
+    bpp: 4
