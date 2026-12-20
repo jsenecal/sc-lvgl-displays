@@ -2693,130 +2693,147 @@ lvgl:
                   styles: bare
                   width: 100%
                   flex_grow: 9
-                  pad_top: ${legend_gap}
                   layout: { type: flex, flex_flow: ROW, flex_align_cross: CENTER }
                   widgets:
                     - obj:
-                        styles: panel
+                        styles: bare
                         flex_grow: 3
                         height: 100%
-                        overflow_visible: true
-                        layout: { type: flex, flex_flow: COLUMN, flex_align_main: SPACE_EVENLY }
+                        scrollable: false
+                        pad_top: ${legend_gap}
                         widgets:
-                          - label: { text: "VITALS", text_color: "${c_accent}", floating: true, align: TOP_LEFT, x: 2, y: "${legend_y}", pad_left: 6, pad_right: 6, pad_top: 0, pad_bottom: 0, bg_opa: COVER, bg_color: "${c_bg}", bg_grad_color: "${c_panel}", bg_grad_dir: VER, bg_main_stop: 128, bg_grad_stop: 128 }
-                          - label: { id: ft_pilot, text: "-", text_font: "${font_mid}", text_color: "${c_text}" }
-                          - obj:
-                              styles: bare
-                              width: 100%
-                              height: SIZE_CONTENT
-                              layout: { type: flex, flex_flow: ROW, flex_align_cross: CENTER, flex_align_main: SPACE_AROUND }
-                              widgets:
-                                - label: { text: "HEALTH", text_color: "${c_muted}" }
-                                - label: { id: ft_health_big, text: "-", text_font: "${font_big}", text_color: "${c_text}" }
-                                - label: { text: "OXYGEN", text_color: "${c_muted}" }
-                                - label: { id: ft_oxygen_big, text: "-", text_font: "${font_big}", text_color: "${c_text}" }
-                          - obj:
-                              styles: row
-                              widgets:
-                                - label: { text: "HEALTH", text_color: "${c_muted}" }
-                                - label: { id: ft_health, text: "-", text_color: "${c_text}" }
-                          - obj:
-                              styles: row
-                              widgets:
-                                - label: { text: "OXYGEN", text_color: "${c_muted}" }
-                                - label: { id: ft_oxygen, text: "-", text_color: "${c_text}" }
-                          - obj:
-                              styles: row
-                              widgets:
-                                - label: { text: "BODY TEMP", text_color: "${c_muted}" }
-                                - label: { id: ft_body_temp, text: "-", text_color: "${c_text}" }
-                          - obj:
-                              styles: row
-                              widgets:
-                                - label: { text: "HEART", text_color: "${c_muted}" }
-                                - label: { id: ft_heart_rate, text: "-", text_color: "${c_text}" }
-                          - obj:
-                              styles: row
-                              widgets:
-                                - label: { text: "HUNGER", text_color: "${c_muted}" }
-                                - label: { id: ft_hunger, text: "-", text_color: "${c_text}" }
-                          - obj:
-                              styles: row
-                              widgets:
-                                - label: { text: "THIRST", text_color: "${c_muted}" }
-                                - label: { id: ft_thirst, text: "-", text_color: "${c_text}" }
-                          - obj:
-                              styles: row
-                              widgets:
-                                - label: { text: "DRUGS", text_color: "${c_muted}" }
-                                - label: { id: ft_intoxication, text: "-", text_color: "${c_text}" }
+                        - obj:
+                            styles: panel
+                            width: 100%
+                            height: 100%
+                            layout: { type: flex, flex_flow: COLUMN, flex_align_main: SPACE_EVENLY }
+                            widgets:
+                              - label: { id: ft_pilot, text: "-", text_font: "${font_mid}", text_color: "${c_text}" }
+                              - obj:
+                                  styles: bare
+                                  width: 100%
+                                  height: SIZE_CONTENT
+                                  layout: { type: flex, flex_flow: ROW, flex_align_cross: CENTER, flex_align_main: SPACE_AROUND }
+                                  widgets:
+                                    - label: { text: "HEALTH", text_color: "${c_muted}" }
+                                    - label: { id: ft_health_big, text: "-", text_font: "${font_big}", text_color: "${c_text}" }
+                                    - label: { text: "OXYGEN", text_color: "${c_muted}" }
+                                    - label: { id: ft_oxygen_big, text: "-", text_font: "${font_big}", text_color: "${c_text}" }
+                              - obj:
+                                  styles: row
+                                  widgets:
+                                    - label: { text: "HEALTH", text_color: "${c_muted}" }
+                                    - label: { id: ft_health, text: "-", text_color: "${c_text}" }
+                              - obj:
+                                  styles: row
+                                  widgets:
+                                    - label: { text: "OXYGEN", text_color: "${c_muted}" }
+                                    - label: { id: ft_oxygen, text: "-", text_color: "${c_text}" }
+                              - obj:
+                                  styles: row
+                                  widgets:
+                                    - label: { text: "BODY TEMP", text_color: "${c_muted}" }
+                                    - label: { id: ft_body_temp, text: "-", text_color: "${c_text}" }
+                              - obj:
+                                  styles: row
+                                  widgets:
+                                    - label: { text: "HEART", text_color: "${c_muted}" }
+                                    - label: { id: ft_heart_rate, text: "-", text_color: "${c_text}" }
+                              - obj:
+                                  styles: row
+                                  widgets:
+                                    - label: { text: "HUNGER", text_color: "${c_muted}" }
+                                    - label: { id: ft_hunger, text: "-", text_color: "${c_text}" }
+                              - obj:
+                                  styles: row
+                                  widgets:
+                                    - label: { text: "THIRST", text_color: "${c_muted}" }
+                                    - label: { id: ft_thirst, text: "-", text_color: "${c_text}" }
+                              - obj:
+                                  styles: row
+                                  widgets:
+                                    - label: { text: "DRUGS", text_color: "${c_muted}" }
+                                    - label: { id: ft_intoxication, text: "-", text_color: "${c_text}" }
+                        - label: { text: "VITALS", text_color: "${c_accent}", floating: true, align: TOP_LEFT, x: 10, y: "${legend_y}", pad_left: 6, pad_right: 6, pad_top: 0, pad_bottom: 0, bg_opa: COVER, bg_color: "${c_bg}", bg_grad_color: "${c_panel}", bg_grad_dir: VER, bg_main_stop: 128, bg_grad_stop: 128 }
                     - obj:
-                        styles: panel
+                        styles: bare
                         flex_grow: 2
                         height: 100%
-                        overflow_visible: true
-                        layout: { type: flex, flex_flow: COLUMN, flex_align_main: SPACE_EVENLY }
+                        scrollable: false
+                        pad_top: ${legend_gap}
                         widgets:
-                          - label: { text: "ENVIRONMENT", text_color: "${c_accent}", floating: true, align: TOP_LEFT, x: 2, y: "${legend_y}", pad_left: 6, pad_right: 6, pad_top: 0, pad_bottom: 0, bg_opa: COVER, bg_color: "${c_bg}", bg_grad_color: "${c_panel}", bg_grad_dir: VER, bg_main_stop: 128, bg_grad_stop: 128 }
-                          - obj:
-                              styles: row
-                              widgets:
-                                - label: { text: "GRAVITY", text_color: "${c_muted}" }
-                                - label: { id: ft_gravity, text: "-", text_color: "${c_text}" }
-                          - obj:
-                              styles: row
-                              widgets:
-                                - label: { text: "PRESSURE", text_color: "${c_muted}" }
-                                - label: { id: ft_pressure, text: "-", text_color: "${c_text}" }
-                          - obj:
-                              styles: row
-                              widgets:
-                                - label: { text: "EXT TEMP", text_color: "${c_muted}" }
-                                - label: { id: ft_ext_temp, text: "-", text_color: "${c_text}" }
-                          - obj:
-                              styles: row
-                              widgets:
-                                - label: { text: "RADIATION", text_color: "${c_muted}" }
-                                - label: { id: ft_ambient_radiation, text: "-", text_color: "${c_text}" }
-                          - obj:
-                              styles: row
-                              widgets:
-                                - label: { text: "BREATHABLE", text_color: "${c_muted}" }
-                                - label: { id: ft_breathable, text: "-", text_color: "${c_text}" }
+                        - obj:
+                            styles: panel
+                            width: 100%
+                            height: 100%
+                            layout: { type: flex, flex_flow: COLUMN, flex_align_main: SPACE_EVENLY }
+                            widgets:
+                              - obj:
+                                  styles: row
+                                  widgets:
+                                    - label: { text: "GRAVITY", text_color: "${c_muted}" }
+                                    - label: { id: ft_gravity, text: "-", text_color: "${c_text}" }
+                              - obj:
+                                  styles: row
+                                  widgets:
+                                    - label: { text: "PRESSURE", text_color: "${c_muted}" }
+                                    - label: { id: ft_pressure, text: "-", text_color: "${c_text}" }
+                              - obj:
+                                  styles: row
+                                  widgets:
+                                    - label: { text: "EXT TEMP", text_color: "${c_muted}" }
+                                    - label: { id: ft_ext_temp, text: "-", text_color: "${c_text}" }
+                              - obj:
+                                  styles: row
+                                  widgets:
+                                    - label: { text: "RADIATION", text_color: "${c_muted}" }
+                                    - label: { id: ft_ambient_radiation, text: "-", text_color: "${c_text}" }
+                              - obj:
+                                  styles: row
+                                  widgets:
+                                    - label: { text: "BREATHABLE", text_color: "${c_muted}" }
+                                    - label: { id: ft_breathable, text: "-", text_color: "${c_text}" }
+                        - label: { text: "ENVIRONMENT", text_color: "${c_accent}", floating: true, align: TOP_LEFT, x: 10, y: "${legend_y}", pad_left: 6, pad_right: 6, pad_top: 0, pad_bottom: 0, bg_opa: COVER, bg_color: "${c_bg}", bg_grad_color: "${c_panel}", bg_grad_dir: VER, bg_main_stop: 128, bg_grad_stop: 128 }
                     - obj:
-                        styles: panel
+                        styles: bare
                         flex_grow: 2
                         height: 100%
-                        overflow_visible: true
-                        layout: { type: flex, flex_flow: COLUMN, flex_align_main: SPACE_EVENLY }
+                        scrollable: false
+                        pad_top: ${legend_gap}
                         widgets:
-                          - label: { text: "LOCATION", text_color: "${c_accent}", floating: true, align: TOP_LEFT, x: 2, y: "${legend_y}", pad_left: 6, pad_right: 6, pad_top: 0, pad_bottom: 0, bg_opa: COVER, bg_color: "${c_bg}", bg_grad_color: "${c_panel}", bg_grad_dir: VER, bg_main_stop: 128, bg_grad_stop: 128 }
-                          - label: { id: ft_where, text: "-", text_font: "${font_mid}", text_color: "${c_text}" }
-                          - obj:
-                              styles: row
-                              widgets:
-                                - label: { text: "SYSTEM", text_color: "${c_muted}" }
-                                - label: { id: ft_where_system, text: "-", text_color: "${c_text}" }
-                          - obj:
-                              styles: row
-                              widgets:
-                                - label: { text: "JURISDICTION", text_color: "${c_muted}" }
-                                - label: { id: ft_where_law, text: "-", text_color: "${c_text}" }
-                          - obj:
-                              styles: row
-                              widgets:
-                                - label: { text: "CRIMESTAT", text_color: "${c_muted}" }
-                                - label: { id: ft_where_cs, text: "-", text_color: "${c_text}" }
-                          - obj:
-                              styles: row
-                              widgets:
-                                - label: { text: "WALLET", text_color: "${c_muted}" }
-                                - label: { id: ft_where_uec, text: "-", text_color: "${c_text}" }
-                          - obj:
-                              styles: row
-                              widgets:
-                                - label: { text: "MOVING", text_color: "${c_muted}" }
-                                - label: { id: ft_locomotion, text: "-", text_color: "${c_text}" }
+                        - obj:
+                            styles: panel
+                            width: 100%
+                            height: 100%
+                            layout: { type: flex, flex_flow: COLUMN, flex_align_main: SPACE_EVENLY }
+                            widgets:
+                              - label: { id: ft_where, text: "-", text_font: "${font_mid}", text_color: "${c_text}" }
+                              - obj:
+                                  styles: row
+                                  widgets:
+                                    - label: { text: "SYSTEM", text_color: "${c_muted}" }
+                                    - label: { id: ft_where_system, text: "-", text_color: "${c_text}" }
+                              - obj:
+                                  styles: row
+                                  widgets:
+                                    - label: { text: "JURISDICTION", text_color: "${c_muted}" }
+                                    - label: { id: ft_where_law, text: "-", text_color: "${c_text}" }
+                              - obj:
+                                  styles: row
+                                  widgets:
+                                    - label: { text: "CRIMESTAT", text_color: "${c_muted}" }
+                                    - label: { id: ft_where_cs, text: "-", text_color: "${c_text}" }
+                              - obj:
+                                  styles: row
+                                  widgets:
+                                    - label: { text: "WALLET", text_color: "${c_muted}" }
+                                    - label: { id: ft_where_uec, text: "-", text_color: "${c_text}" }
+                              - obj:
+                                  styles: row
+                                  widgets:
+                                    - label: { text: "MOVING", text_color: "${c_muted}" }
+                                    - label: { id: ft_locomotion, text: "-", text_color: "${c_text}" }
+                        - label: { text: "LOCATION", text_color: "${c_accent}", floating: true, align: TOP_LEFT, x: 10, y: "${legend_y}", pad_left: 6, pad_right: 6, pad_top: 0, pad_bottom: 0, bg_opa: COVER, bg_color: "${c_bg}", bg_grad_color: "${c_panel}", bg_grad_dir: VER, bg_main_stop: 128, bg_grad_stop: 128 }
               - obj:
                   styles: bare
                   width: 100%
@@ -2897,308 +2914,331 @@ lvgl:
                   styles: bare
                   width: 100%
                   flex_grow: 9
-                  pad_top: ${legend_gap}
                   layout: { type: flex, flex_flow: ROW, flex_align_cross: CENTER }
                   widgets:
                     - obj:
-                        styles: panel
+                        styles: bare
                         flex_grow: 1
                         height: 100%
-                        overflow_visible: true
-                        layout: { type: flex, flex_flow: COLUMN, flex_align_main: SPACE_EVENLY }
+                        scrollable: false
+                        pad_top: ${legend_gap}
                         widgets:
-                          - label: { text: "FLIGHT", text_color: "${c_accent}", floating: true, align: TOP_LEFT, x: 2, y: "${legend_y}", pad_left: 6, pad_right: 6, pad_top: 0, pad_bottom: 0, bg_opa: COVER, bg_color: "${c_bg}", bg_grad_color: "${c_panel}", bg_grad_dir: VER, bg_main_stop: 128, bg_grad_stop: 128 }
-                          - label: { id: fl_speed, text: "- m/s", text_font: "${font_big}", text_color: "${c_text}" }
-                          - obj:
-                              styles: row
-                              widgets:
-                                - label: { text: "ALT", text_color: "${c_muted}" }
-                                - label: { id: fl_alt, text: "-", text_color: "${c_text}" }
-                          - obj:
-                              styles: row
-                              widgets:
-                                - label: { text: "R-ALT", text_color: "${c_muted}" }
-                                - label: { id: fl_radar_alt, text: "-", text_color: "${c_text}" }
-                          - obj:
-                              styles: row
-                              widgets:
-                                - label: { text: "VSI", text_color: "${c_muted}" }
-                                - label: { id: fl_vsi, text: "-", text_color: "${c_text}" }
-                          - obj:
-                              styles: row
-                              widgets:
-                                - label: { text: "HDG", text_color: "${c_muted}" }
-                                - label: { id: fl_heading, text: "-", text_color: "${c_text}" }
-                          - obj:
-                              styles: row
-                              widgets:
-                                - label: { text: "G", text_color: "${c_muted}" }
-                                - label: { id: fl_g_current, text: "-", text_color: "${c_text}" }
-                          - obj:
-                              styles: row
-                              widgets:
-                                - label: { text: "G MAX", text_color: "${c_muted}" }
-                                - label: { id: fl_g_max, text: "-", text_color: "${c_text}" }
-                          - obj:
-                              styles: row
-                              widgets:
-                                - label: { text: "ATMO", text_color: "${c_muted}" }
-                                - label: { id: fl_atmo_density, text: "-", text_color: "${c_text}" }
-                          - obj:
-                              styles: row
-                              widgets:
-                                - label: { text: "MODE", text_color: "${c_muted}" }
-                                - label: { id: fl_master_mode, text: "-", text_color: "${c_text}" }
-                          - label: { text: "BOOST", text_color: "${c_muted}" }
-                          - bar: { id: fl_bar_boost, width: 100%, height: 10, min_value: 0, max_value: 100, value: 0 }
+                        - obj:
+                            styles: panel
+                            width: 100%
+                            height: 100%
+                            layout: { type: flex, flex_flow: COLUMN, flex_align_main: SPACE_EVENLY }
+                            widgets:
+                              - label: { id: fl_speed, text: "- m/s", text_font: "${font_big}", text_color: "${c_text}" }
+                              - obj:
+                                  styles: row
+                                  widgets:
+                                    - label: { text: "ALT", text_color: "${c_muted}" }
+                                    - label: { id: fl_alt, text: "-", text_color: "${c_text}" }
+                              - obj:
+                                  styles: row
+                                  widgets:
+                                    - label: { text: "R-ALT", text_color: "${c_muted}" }
+                                    - label: { id: fl_radar_alt, text: "-", text_color: "${c_text}" }
+                              - obj:
+                                  styles: row
+                                  widgets:
+                                    - label: { text: "VSI", text_color: "${c_muted}" }
+                                    - label: { id: fl_vsi, text: "-", text_color: "${c_text}" }
+                              - obj:
+                                  styles: row
+                                  widgets:
+                                    - label: { text: "HDG", text_color: "${c_muted}" }
+                                    - label: { id: fl_heading, text: "-", text_color: "${c_text}" }
+                              - obj:
+                                  styles: row
+                                  widgets:
+                                    - label: { text: "G", text_color: "${c_muted}" }
+                                    - label: { id: fl_g_current, text: "-", text_color: "${c_text}" }
+                              - obj:
+                                  styles: row
+                                  widgets:
+                                    - label: { text: "G MAX", text_color: "${c_muted}" }
+                                    - label: { id: fl_g_max, text: "-", text_color: "${c_text}" }
+                              - obj:
+                                  styles: row
+                                  widgets:
+                                    - label: { text: "ATMO", text_color: "${c_muted}" }
+                                    - label: { id: fl_atmo_density, text: "-", text_color: "${c_text}" }
+                              - obj:
+                                  styles: row
+                                  widgets:
+                                    - label: { text: "MODE", text_color: "${c_muted}" }
+                                    - label: { id: fl_master_mode, text: "-", text_color: "${c_text}" }
+                              - label: { text: "BOOST", text_color: "${c_muted}" }
+                              - bar: { id: fl_bar_boost, width: 100%, height: 10, min_value: 0, max_value: 100, value: 0 }
+                        - label: { text: "FLIGHT", text_color: "${c_accent}", floating: true, align: TOP_LEFT, x: 10, y: "${legend_y}", pad_left: 6, pad_right: 6, pad_top: 0, pad_bottom: 0, bg_opa: COVER, bg_color: "${c_bg}", bg_grad_color: "${c_panel}", bg_grad_dir: VER, bg_main_stop: 128, bg_grad_stop: 128 }
                     - obj:
-                        styles: panel
+                        styles: bare
                         flex_grow: 1
                         height: 100%
-                        overflow_visible: true
-                        layout: { type: flex, flex_flow: COLUMN, flex_align_main: SPACE_EVENLY }
+                        scrollable: false
+                        pad_top: ${legend_gap}
                         widgets:
-                          - label: { text: "SHIELDS", text_color: "${c_accent}", floating: true, align: TOP_LEFT, x: 2, y: "${legend_y}", pad_left: 6, pad_right: 6, pad_top: 0, pad_bottom: 0, bg_opa: COVER, bg_color: "${c_bg}", bg_grad_color: "${c_panel}", bg_grad_dir: VER, bg_main_stop: 128, bg_grad_stop: 128 }
-                          - obj:
-                              styles: bare
-                              width: 100%
-                              flex_grow: 1
-                              widgets:
-                                - obj:
-                                    width: 100%
-                                    height: ${arc_size}
-                                    bg_opa: TRANSP
-                                    border_width: 0
-                                    pad_all: 0
-                                    scrollable: false
-                                    widgets:
+                        - obj:
+                            styles: panel
+                            width: 100%
+                            height: 100%
+                            layout: { type: flex, flex_flow: COLUMN, flex_align_main: SPACE_EVENLY }
+                            widgets:
+                              - obj:
+                                  styles: bare
+                                  width: 100%
+                                  flex_grow: 1
+                                  widgets:
                                     - obj:
-                                        width: ${arc_size}
+                                        width: 100%
                                         height: ${arc_size}
-                                        align: CENTER
                                         bg_opa: TRANSP
                                         border_width: 0
                                         pad_all: 0
                                         scrollable: false
                                         widgets:
-                                        - arc:
-                                            id: fl_arc_sf
+                                        - obj:
+                                            width: ${arc_size}
+                                            height: ${arc_size}
                                             align: CENTER
-                                            width: 100%
-                                            height: 100%
-                                            rotation: 227
-                                            start_angle: 0
-                                            end_angle: 86
-                                            min_value: 0
-                                            max_value: 100
-                                            value: 0
-                                            adjustable: false
-                                            clickable: false
                                             bg_opa: TRANSP
-                                            arc_width: 16
-                                            arc_color: ${c_dim}
-                                            arc_rounded: false
-                                            indicator:
-                                              arc_width: 16
-                                              arc_color: ${c_accent}
-                                              arc_rounded: false
-                                            knob:
-                                              bg_opa: TRANSP
-                                              pad_all: 0
-                                        - arc:
-                                            id: fl_arc_sr
-                                            align: CENTER
-                                            width: 100%
-                                            height: 100%
-                                            rotation: 317
-                                            start_angle: 0
-                                            end_angle: 86
-                                            min_value: 0
-                                            max_value: 100
-                                            value: 0
-                                            adjustable: false
-                                            clickable: false
-                                            bg_opa: TRANSP
-                                            arc_width: 16
-                                            arc_color: ${c_dim}
-                                            arc_rounded: false
-                                            indicator:
-                                              arc_width: 16
-                                              arc_color: ${c_accent}
-                                              arc_rounded: false
-                                            knob:
-                                              bg_opa: TRANSP
-                                              pad_all: 0
-                                        - arc:
-                                            id: fl_arc_sb
-                                            align: CENTER
-                                            width: 100%
-                                            height: 100%
-                                            rotation: 47
-                                            start_angle: 0
-                                            end_angle: 86
-                                            min_value: 0
-                                            max_value: 100
-                                            value: 0
-                                            adjustable: false
-                                            clickable: false
-                                            bg_opa: TRANSP
-                                            arc_width: 16
-                                            arc_color: ${c_dim}
-                                            arc_rounded: false
-                                            indicator:
-                                              arc_width: 16
-                                              arc_color: ${c_accent}
-                                              arc_rounded: false
-                                            knob:
-                                              bg_opa: TRANSP
-                                              pad_all: 0
-                                        - arc:
-                                            id: fl_arc_sl
-                                            align: CENTER
-                                            width: 100%
-                                            height: 100%
-                                            rotation: 137
-                                            start_angle: 0
-                                            end_angle: 86
-                                            min_value: 0
-                                            max_value: 100
-                                            value: 0
-                                            adjustable: false
-                                            clickable: false
-                                            bg_opa: TRANSP
-                                            arc_width: 16
-                                            arc_color: ${c_dim}
-                                            arc_rounded: false
-                                            indicator:
-                                              arc_width: 16
-                                              arc_color: ${c_accent}
-                                              arc_rounded: false
-                                            knob:
-                                              bg_opa: TRANSP
-                                              pad_all: 0
-                                        - label: { id: fl_lbl_shields, align: CENTER, text: "-", text_font: "${font_mid}", text_color: "${c_text}" }
-                                        - label: { id: fl_lbl_sf, align: TOP_MID, y: 24, text: "F -", text_color: "${c_text}" }
-                                        - label: { id: fl_lbl_sb, align: BOTTOM_MID, y: -24, text: "B -", text_color: "${c_text}" }
-                                    - label: { id: fl_lbl_sl, align: LEFT_MID, text: "L\n-", text_align: CENTER, text_color: "${c_text}" }
-                                    - label: { id: fl_lbl_sr, align: RIGHT_MID, text: "R\n-", text_align: CENTER, text_color: "${c_text}" }
-                          - obj:
-                              styles: row
-                              widgets:
-                                - label: { text: "HULL", text_color: "${c_muted}" }
-                                - label: { id: fl_hull, text: "-", text_color: "${c_text}" }
-                          - bar: { id: fl_bar_hull, width: 100%, height: 8, min_value: 0, max_value: 100, value: 0, radius: 2, bg_color: "${c_dim}", bg_opa: COVER, indicator: { bg_color: "${c_accent}", radius: 2 } }
+                                            border_width: 0
+                                            pad_all: 0
+                                            scrollable: false
+                                            widgets:
+                                            - arc:
+                                                id: fl_arc_sf
+                                                align: CENTER
+                                                width: 100%
+                                                height: 100%
+                                                rotation: 227
+                                                start_angle: 0
+                                                end_angle: 86
+                                                min_value: 0
+                                                max_value: 100
+                                                value: 0
+                                                adjustable: false
+                                                clickable: false
+                                                bg_opa: TRANSP
+                                                arc_width: 16
+                                                arc_color: ${c_dim}
+                                                arc_rounded: false
+                                                indicator:
+                                                  arc_width: 16
+                                                  arc_color: ${c_accent}
+                                                  arc_rounded: false
+                                                knob:
+                                                  bg_opa: TRANSP
+                                                  pad_all: 0
+                                            - arc:
+                                                id: fl_arc_sr
+                                                align: CENTER
+                                                width: 100%
+                                                height: 100%
+                                                rotation: 317
+                                                start_angle: 0
+                                                end_angle: 86
+                                                min_value: 0
+                                                max_value: 100
+                                                value: 0
+                                                adjustable: false
+                                                clickable: false
+                                                bg_opa: TRANSP
+                                                arc_width: 16
+                                                arc_color: ${c_dim}
+                                                arc_rounded: false
+                                                indicator:
+                                                  arc_width: 16
+                                                  arc_color: ${c_accent}
+                                                  arc_rounded: false
+                                                knob:
+                                                  bg_opa: TRANSP
+                                                  pad_all: 0
+                                            - arc:
+                                                id: fl_arc_sb
+                                                align: CENTER
+                                                width: 100%
+                                                height: 100%
+                                                rotation: 47
+                                                start_angle: 0
+                                                end_angle: 86
+                                                min_value: 0
+                                                max_value: 100
+                                                value: 0
+                                                adjustable: false
+                                                clickable: false
+                                                bg_opa: TRANSP
+                                                arc_width: 16
+                                                arc_color: ${c_dim}
+                                                arc_rounded: false
+                                                indicator:
+                                                  arc_width: 16
+                                                  arc_color: ${c_accent}
+                                                  arc_rounded: false
+                                                knob:
+                                                  bg_opa: TRANSP
+                                                  pad_all: 0
+                                            - arc:
+                                                id: fl_arc_sl
+                                                align: CENTER
+                                                width: 100%
+                                                height: 100%
+                                                rotation: 137
+                                                start_angle: 0
+                                                end_angle: 86
+                                                min_value: 0
+                                                max_value: 100
+                                                value: 0
+                                                adjustable: false
+                                                clickable: false
+                                                bg_opa: TRANSP
+                                                arc_width: 16
+                                                arc_color: ${c_dim}
+                                                arc_rounded: false
+                                                indicator:
+                                                  arc_width: 16
+                                                  arc_color: ${c_accent}
+                                                  arc_rounded: false
+                                                knob:
+                                                  bg_opa: TRANSP
+                                                  pad_all: 0
+                                            - label: { id: fl_lbl_shields, align: CENTER, text: "-", text_font: "${font_mid}", text_color: "${c_text}" }
+                                            - label: { id: fl_lbl_sf, align: TOP_MID, y: 24, text: "F -", text_color: "${c_text}" }
+                                            - label: { id: fl_lbl_sb, align: BOTTOM_MID, y: -24, text: "B -", text_color: "${c_text}" }
+                                        - label: { id: fl_lbl_sl, align: LEFT_MID, text: "L\n-", text_align: CENTER, text_color: "${c_text}" }
+                                        - label: { id: fl_lbl_sr, align: RIGHT_MID, text: "R\n-", text_align: CENTER, text_color: "${c_text}" }
+                              - obj:
+                                  styles: row
+                                  widgets:
+                                    - label: { text: "HULL", text_color: "${c_muted}" }
+                                    - label: { id: fl_hull, text: "-", text_color: "${c_text}" }
+                              - bar: { id: fl_bar_hull, width: 100%, height: 8, min_value: 0, max_value: 100, value: 0, radius: 2, bg_color: "${c_dim}", bg_opa: COVER, indicator: { bg_color: "${c_accent}", radius: 2 } }
+                        - label: { text: "SHIELDS", text_color: "${c_accent}", floating: true, align: TOP_LEFT, x: 10, y: "${legend_y}", pad_left: 6, pad_right: 6, pad_top: 0, pad_bottom: 0, bg_opa: COVER, bg_color: "${c_bg}", bg_grad_color: "${c_panel}", bg_grad_dir: VER, bg_main_stop: 128, bg_grad_stop: 128 }
                     - obj:
-                        styles: panel
+                        styles: bare
                         flex_grow: 1
                         height: 100%
-                        overflow_visible: true
-                        layout: { type: flex, flex_flow: COLUMN, flex_align_main: SPACE_EVENLY }
+                        scrollable: false
+                        pad_top: ${legend_gap}
                         widgets:
-                          - label: { text: "QUANTUM", text_color: "${c_accent}", floating: true, align: TOP_LEFT, x: 2, y: "${legend_y}", pad_left: 6, pad_right: 6, pad_top: 0, pad_bottom: 0, bg_opa: COVER, bg_color: "${c_bg}", bg_grad_color: "${c_panel}", bg_grad_dir: VER, bg_main_stop: 128, bg_grad_stop: 128 }
-                          - label: { id: fl_qt, text: "-", text_font: "${font_big}", text_color: "${c_text}" }
-                          - obj:
-                              styles: row
-                              widgets:
-                                - label: { text: "DEST", text_color: "${c_muted}" }
-                                - label: { id: fl_qt_dest, text: "-", text_color: "${c_text}" }
-                          - obj:
-                              styles: row
-                              widgets:
-                                - label: { text: "DIST", text_color: "${c_muted}" }
-                                - label: { id: fl_qt_dist, text: "-", text_color: "${c_text}" }
-                          - obj:
-                              styles: row
-                              widgets:
-                                - label: { text: "ETA", text_color: "${c_muted}" }
-                                - label: { id: fl_qt_eta, text: "-", text_color: "${c_text}" }
-                          - label: { text: "SPOOL", text_color: "${c_muted}" }
-                          - bar: { id: fl_bar_qt_spool, width: 100%, height: 10, min_value: 0, max_value: 100, value: 0 }
-                          - label: { text: "CALIBRATION", text_color: "${c_muted}" }
-                          - bar: { id: fl_bar_qt_calib, width: 100%, height: 10, min_value: 0, max_value: 100, value: 0 }
-                          - label: { text: "Q FUEL", text_color: "${c_muted}" }
-                          - bar: { id: fl_bar_qt_fuel, width: 100%, height: 10, min_value: 0, max_value: 100, value: 0 }
-                          - label: { text: "H2 FUEL", text_color: "${c_muted}" }
-                          - bar: { id: fl_bar_h2_fuel, width: 100%, height: 10, min_value: 0, max_value: 100, value: 0 }
+                        - obj:
+                            styles: panel
+                            width: 100%
+                            height: 100%
+                            layout: { type: flex, flex_flow: COLUMN, flex_align_main: SPACE_EVENLY }
+                            widgets:
+                              - label: { id: fl_qt, text: "-", text_font: "${font_big}", text_color: "${c_text}" }
+                              - obj:
+                                  styles: row
+                                  widgets:
+                                    - label: { text: "DEST", text_color: "${c_muted}" }
+                                    - label: { id: fl_qt_dest, text: "-", text_color: "${c_text}" }
+                              - obj:
+                                  styles: row
+                                  widgets:
+                                    - label: { text: "DIST", text_color: "${c_muted}" }
+                                    - label: { id: fl_qt_dist, text: "-", text_color: "${c_text}" }
+                              - obj:
+                                  styles: row
+                                  widgets:
+                                    - label: { text: "ETA", text_color: "${c_muted}" }
+                                    - label: { id: fl_qt_eta, text: "-", text_color: "${c_text}" }
+                              - label: { text: "SPOOL", text_color: "${c_muted}" }
+                              - bar: { id: fl_bar_qt_spool, width: 100%, height: 10, min_value: 0, max_value: 100, value: 0 }
+                              - label: { text: "CALIBRATION", text_color: "${c_muted}" }
+                              - bar: { id: fl_bar_qt_calib, width: 100%, height: 10, min_value: 0, max_value: 100, value: 0 }
+                              - label: { text: "Q FUEL", text_color: "${c_muted}" }
+                              - bar: { id: fl_bar_qt_fuel, width: 100%, height: 10, min_value: 0, max_value: 100, value: 0 }
+                              - label: { text: "H2 FUEL", text_color: "${c_muted}" }
+                              - bar: { id: fl_bar_h2_fuel, width: 100%, height: 10, min_value: 0, max_value: 100, value: 0 }
+                        - label: { text: "QUANTUM", text_color: "${c_accent}", floating: true, align: TOP_LEFT, x: 10, y: "${legend_y}", pad_left: 6, pad_right: 6, pad_top: 0, pad_bottom: 0, bg_opa: COVER, bg_color: "${c_bg}", bg_grad_color: "${c_panel}", bg_grad_dir: VER, bg_main_stop: 128, bg_grad_stop: 128 }
                     - obj:
-                        styles: panel
+                        styles: bare
                         flex_grow: 1
                         height: 100%
-                        overflow_visible: true
-                        layout: { type: flex, flex_flow: COLUMN, flex_align_main: SPACE_EVENLY }
+                        scrollable: false
+                        pad_top: ${legend_gap}
                         widgets:
-                          - label: { text: "PILOT", text_color: "${c_accent}", floating: true, align: TOP_LEFT, x: 2, y: "${legend_y}", pad_left: 6, pad_right: 6, pad_top: 0, pad_bottom: 0, bg_opa: COVER, bg_color: "${c_bg}", bg_grad_color: "${c_panel}", bg_grad_dir: VER, bg_main_stop: 128, bg_grad_stop: 128 }
-                          - label: { id: fl_pilot, text: "-", text_font: "${font_mid}", text_color: "${c_text}" }
-                          - obj:
-                              styles: row
-                              widgets:
-                                - label: { text: "ROLE", text_color: "${c_muted}" }
-                                - label: { id: fl_role, text: "-", text_color: "${c_text}" }
-                          - obj:
-                              styles: row
-                              widgets:
-                                - label: { text: "SEAT", text_color: "${c_muted}" }
-                                - label: { id: fl_seat, text: "-", text_color: "${c_text}" }
-                          - obj:
-                              styles: row
-                              widgets:
-                                - label: { text: "HEALTH", text_color: "${c_muted}" }
-                                - label: { id: fl_health, text: "-", text_color: "${c_text}" }
-                          - obj:
-                              styles: row
-                              widgets:
-                                - label: { text: "OXYGEN", text_color: "${c_muted}" }
-                                - label: { id: fl_oxygen, text: "-", text_color: "${c_text}" }
-                          - obj:
-                              styles: row
-                              widgets:
-                                - label: { text: "BODY TEMP", text_color: "${c_muted}" }
-                                - label: { id: fl_body_temp, text: "-", text_color: "${c_text}" }
-                          - obj:
-                              styles: row
-                              widgets:
-                                - label: { text: "HEART", text_color: "${c_muted}" }
-                                - label: { id: fl_heart_rate, text: "-", text_color: "${c_text}" }
-                          - obj:
-                              styles: row
-                              widgets:
-                                - label: { text: "HUNGER", text_color: "${c_muted}" }
-                                - label: { id: fl_hunger, text: "-", text_color: "${c_text}" }
-                          - obj:
-                              styles: row
-                              widgets:
-                                - label: { text: "THIRST", text_color: "${c_muted}" }
-                                - label: { id: fl_thirst, text: "-", text_color: "${c_text}" }
-                          - obj:
-                              styles: row
-                              widgets:
-                                - label: { text: "DRUGS", text_color: "${c_muted}" }
-                                - label: { id: fl_intoxication, text: "-", text_color: "${c_text}" }
-                          - obj:
-                              styles: row
-                              widgets:
-                                - label: { text: "GRAVITY", text_color: "${c_muted}" }
-                                - label: { id: fl_gravity, text: "-", text_color: "${c_text}" }
-                          - obj:
-                              styles: row
-                              widgets:
-                                - label: { text: "PRESSURE", text_color: "${c_muted}" }
-                                - label: { id: fl_pressure, text: "-", text_color: "${c_text}" }
-                          - obj:
-                              styles: row
-                              widgets:
-                                - label: { text: "EXT TEMP", text_color: "${c_muted}" }
-                                - label: { id: fl_ext_temp, text: "-", text_color: "${c_text}" }
-                          - obj:
-                              styles: row
-                              widgets:
-                                - label: { text: "RADIATION", text_color: "${c_muted}" }
-                                - label: { id: fl_ambient_radiation, text: "-", text_color: "${c_text}" }
-                          - obj:
-                              styles: row
-                              widgets:
-                                - label: { text: "BREATHABLE", text_color: "${c_muted}" }
-                                - label: { id: fl_breathable, text: "-", text_color: "${c_text}" }
+                        - obj:
+                            styles: panel
+                            width: 100%
+                            height: 100%
+                            layout: { type: flex, flex_flow: COLUMN, flex_align_main: SPACE_EVENLY }
+                            widgets:
+                              - label: { id: fl_pilot, text: "-", text_font: "${font_mid}", text_color: "${c_text}" }
+                              - obj:
+                                  styles: row
+                                  widgets:
+                                    - label: { text: "ROLE", text_color: "${c_muted}" }
+                                    - label: { id: fl_role, text: "-", text_color: "${c_text}" }
+                              - obj:
+                                  styles: row
+                                  widgets:
+                                    - label: { text: "SEAT", text_color: "${c_muted}" }
+                                    - label: { id: fl_seat, text: "-", text_color: "${c_text}" }
+                              - obj:
+                                  styles: row
+                                  widgets:
+                                    - label: { text: "HEALTH", text_color: "${c_muted}" }
+                                    - label: { id: fl_health, text: "-", text_color: "${c_text}" }
+                              - obj:
+                                  styles: row
+                                  widgets:
+                                    - label: { text: "OXYGEN", text_color: "${c_muted}" }
+                                    - label: { id: fl_oxygen, text: "-", text_color: "${c_text}" }
+                              - obj:
+                                  styles: row
+                                  widgets:
+                                    - label: { text: "BODY TEMP", text_color: "${c_muted}" }
+                                    - label: { id: fl_body_temp, text: "-", text_color: "${c_text}" }
+                              - obj:
+                                  styles: row
+                                  widgets:
+                                    - label: { text: "HEART", text_color: "${c_muted}" }
+                                    - label: { id: fl_heart_rate, text: "-", text_color: "${c_text}" }
+                              - obj:
+                                  styles: row
+                                  widgets:
+                                    - label: { text: "HUNGER", text_color: "${c_muted}" }
+                                    - label: { id: fl_hunger, text: "-", text_color: "${c_text}" }
+                              - obj:
+                                  styles: row
+                                  widgets:
+                                    - label: { text: "THIRST", text_color: "${c_muted}" }
+                                    - label: { id: fl_thirst, text: "-", text_color: "${c_text}" }
+                              - obj:
+                                  styles: row
+                                  widgets:
+                                    - label: { text: "DRUGS", text_color: "${c_muted}" }
+                                    - label: { id: fl_intoxication, text: "-", text_color: "${c_text}" }
+                              - obj:
+                                  styles: row
+                                  widgets:
+                                    - label: { text: "GRAVITY", text_color: "${c_muted}" }
+                                    - label: { id: fl_gravity, text: "-", text_color: "${c_text}" }
+                              - obj:
+                                  styles: row
+                                  widgets:
+                                    - label: { text: "PRESSURE", text_color: "${c_muted}" }
+                                    - label: { id: fl_pressure, text: "-", text_color: "${c_text}" }
+                              - obj:
+                                  styles: row
+                                  widgets:
+                                    - label: { text: "EXT TEMP", text_color: "${c_muted}" }
+                                    - label: { id: fl_ext_temp, text: "-", text_color: "${c_text}" }
+                              - obj:
+                                  styles: row
+                                  widgets:
+                                    - label: { text: "RADIATION", text_color: "${c_muted}" }
+                                    - label: { id: fl_ambient_radiation, text: "-", text_color: "${c_text}" }
+                              - obj:
+                                  styles: row
+                                  widgets:
+                                    - label: { text: "BREATHABLE", text_color: "${c_muted}" }
+                                    - label: { id: fl_breathable, text: "-", text_color: "${c_text}" }
+                        - label: { text: "PILOT", text_color: "${c_accent}", floating: true, align: TOP_LEFT, x: 10, y: "${legend_y}", pad_left: 6, pad_right: 6, pad_top: 0, pad_bottom: 0, bg_opa: COVER, bg_color: "${c_bg}", bg_grad_color: "${c_panel}", bg_grad_dir: VER, bg_main_stop: 128, bg_grad_stop: 128 }
               - obj:
                   styles: bare
                   width: 100%
@@ -3624,218 +3664,235 @@ lvgl:
                   styles: bare
                   width: 100%
                   flex_grow: 9
-                  pad_top: ${legend_gap}
                   layout: { type: flex, flex_flow: ROW, flex_align_cross: CENTER }
                   widgets:
                     - obj:
-                        styles: panel
+                        styles: bare
                         flex_grow: 2
                         height: 100%
-                        overflow_visible: true
-                        layout: { type: flex, flex_flow: COLUMN, flex_align_main: SPACE_EVENLY }
+                        scrollable: false
+                        pad_top: ${legend_gap}
                         widgets:
-                          - label: { text: "VEHICLE", text_color: "${c_accent}", floating: true, align: TOP_LEFT, x: 2, y: "${legend_y}", pad_left: 6, pad_right: 6, pad_top: 0, pad_bottom: 0, bg_opa: COVER, bg_color: "${c_bg}", bg_grad_color: "${c_panel}", bg_grad_dir: VER, bg_main_stop: 128, bg_grad_stop: 128 }
-                          - label: { id: dr_speed, text: "- m/s", text_font: "${font_big}", text_color: "${c_text}" }
-                          - obj:
-                              styles: row
-                              widgets:
-                                - label: { text: "HDG", text_color: "${c_muted}" }
-                                - label: { id: dr_heading, text: "-", text_color: "${c_text}" }
-                          - label: { text: "FUEL", text_color: "${c_muted}" }
-                          - bar: { id: dr_bar_h2_fuel, width: 100%, height: 10, min_value: 0, max_value: 100, value: 0 }
-                          - label: { text: "BOOST", text_color: "${c_muted}" }
-                          - bar: { id: dr_bar_boost_reserves, width: 100%, height: 10, min_value: 0, max_value: 100, value: 0 }
+                        - obj:
+                            styles: panel
+                            width: 100%
+                            height: 100%
+                            layout: { type: flex, flex_flow: COLUMN, flex_align_main: SPACE_EVENLY }
+                            widgets:
+                              - label: { id: dr_speed, text: "- m/s", text_font: "${font_big}", text_color: "${c_text}" }
+                              - obj:
+                                  styles: row
+                                  widgets:
+                                    - label: { text: "HDG", text_color: "${c_muted}" }
+                                    - label: { id: dr_heading, text: "-", text_color: "${c_text}" }
+                              - label: { text: "FUEL", text_color: "${c_muted}" }
+                              - bar: { id: dr_bar_h2_fuel, width: 100%, height: 10, min_value: 0, max_value: 100, value: 0 }
+                              - label: { text: "BOOST", text_color: "${c_muted}" }
+                              - bar: { id: dr_bar_boost_reserves, width: 100%, height: 10, min_value: 0, max_value: 100, value: 0 }
+                        - label: { text: "VEHICLE", text_color: "${c_accent}", floating: true, align: TOP_LEFT, x: 10, y: "${legend_y}", pad_left: 6, pad_right: 6, pad_top: 0, pad_bottom: 0, bg_opa: COVER, bg_color: "${c_bg}", bg_grad_color: "${c_panel}", bg_grad_dir: VER, bg_main_stop: 128, bg_grad_stop: 128 }
                     - obj:
-                        styles: panel
+                        styles: bare
                         flex_grow: 2
                         height: 100%
-                        overflow_visible: true
-                        layout: { type: flex, flex_flow: COLUMN, flex_align_main: SPACE_EVENLY }
+                        scrollable: false
+                        pad_top: ${legend_gap}
                         widgets:
-                          - label: { text: "SHIELDS", text_color: "${c_accent}", floating: true, align: TOP_LEFT, x: 2, y: "${legend_y}", pad_left: 6, pad_right: 6, pad_top: 0, pad_bottom: 0, bg_opa: COVER, bg_color: "${c_bg}", bg_grad_color: "${c_panel}", bg_grad_dir: VER, bg_main_stop: 128, bg_grad_stop: 128 }
-                          - obj:
-                              styles: bare
-                              width: 100%
-                              flex_grow: 1
-                              widgets:
-                                - obj:
-                                    width: 100%
-                                    height: ${arc_size}
-                                    bg_opa: TRANSP
-                                    border_width: 0
-                                    pad_all: 0
-                                    scrollable: false
-                                    widgets:
+                        - obj:
+                            styles: panel
+                            width: 100%
+                            height: 100%
+                            layout: { type: flex, flex_flow: COLUMN, flex_align_main: SPACE_EVENLY }
+                            widgets:
+                              - obj:
+                                  styles: bare
+                                  width: 100%
+                                  flex_grow: 1
+                                  widgets:
                                     - obj:
-                                        width: ${arc_size}
+                                        width: 100%
                                         height: ${arc_size}
-                                        align: CENTER
                                         bg_opa: TRANSP
                                         border_width: 0
                                         pad_all: 0
                                         scrollable: false
                                         widgets:
-                                        - arc:
-                                            id: dr_arc_sf
+                                        - obj:
+                                            width: ${arc_size}
+                                            height: ${arc_size}
                                             align: CENTER
-                                            width: 100%
-                                            height: 100%
-                                            rotation: 227
-                                            start_angle: 0
-                                            end_angle: 86
-                                            min_value: 0
-                                            max_value: 100
-                                            value: 0
-                                            adjustable: false
-                                            clickable: false
                                             bg_opa: TRANSP
-                                            arc_width: 16
-                                            arc_color: ${c_dim}
-                                            arc_rounded: false
-                                            indicator:
-                                              arc_width: 16
-                                              arc_color: ${c_accent}
-                                              arc_rounded: false
-                                            knob:
-                                              bg_opa: TRANSP
-                                              pad_all: 0
-                                        - arc:
-                                            id: dr_arc_sr
-                                            align: CENTER
-                                            width: 100%
-                                            height: 100%
-                                            rotation: 317
-                                            start_angle: 0
-                                            end_angle: 86
-                                            min_value: 0
-                                            max_value: 100
-                                            value: 0
-                                            adjustable: false
-                                            clickable: false
-                                            bg_opa: TRANSP
-                                            arc_width: 16
-                                            arc_color: ${c_dim}
-                                            arc_rounded: false
-                                            indicator:
-                                              arc_width: 16
-                                              arc_color: ${c_accent}
-                                              arc_rounded: false
-                                            knob:
-                                              bg_opa: TRANSP
-                                              pad_all: 0
-                                        - arc:
-                                            id: dr_arc_sb
-                                            align: CENTER
-                                            width: 100%
-                                            height: 100%
-                                            rotation: 47
-                                            start_angle: 0
-                                            end_angle: 86
-                                            min_value: 0
-                                            max_value: 100
-                                            value: 0
-                                            adjustable: false
-                                            clickable: false
-                                            bg_opa: TRANSP
-                                            arc_width: 16
-                                            arc_color: ${c_dim}
-                                            arc_rounded: false
-                                            indicator:
-                                              arc_width: 16
-                                              arc_color: ${c_accent}
-                                              arc_rounded: false
-                                            knob:
-                                              bg_opa: TRANSP
-                                              pad_all: 0
-                                        - arc:
-                                            id: dr_arc_sl
-                                            align: CENTER
-                                            width: 100%
-                                            height: 100%
-                                            rotation: 137
-                                            start_angle: 0
-                                            end_angle: 86
-                                            min_value: 0
-                                            max_value: 100
-                                            value: 0
-                                            adjustable: false
-                                            clickable: false
-                                            bg_opa: TRANSP
-                                            arc_width: 16
-                                            arc_color: ${c_dim}
-                                            arc_rounded: false
-                                            indicator:
-                                              arc_width: 16
-                                              arc_color: ${c_accent}
-                                              arc_rounded: false
-                                            knob:
-                                              bg_opa: TRANSP
-                                              pad_all: 0
-                                        - label: { id: dr_lbl_shields, align: CENTER, text: "-", text_font: "${font_mid}", text_color: "${c_text}" }
-                                        - label: { id: dr_lbl_sf, align: TOP_MID, y: 24, text: "F -", text_color: "${c_text}" }
-                                        - label: { id: dr_lbl_sb, align: BOTTOM_MID, y: -24, text: "B -", text_color: "${c_text}" }
-                                    - label: { id: dr_lbl_sl, align: LEFT_MID, text: "L\n-", text_align: CENTER, text_color: "${c_text}" }
-                                    - label: { id: dr_lbl_sr, align: RIGHT_MID, text: "R\n-", text_align: CENTER, text_color: "${c_text}" }
-                          - obj:
-                              styles: row
-                              widgets:
-                                - label: { text: "HULL", text_color: "${c_muted}" }
-                                - label: { id: dr_hull, text: "-", text_color: "${c_text}" }
-                          - bar: { id: dr_bar_hull, width: 100%, height: 8, min_value: 0, max_value: 100, value: 0, radius: 2, bg_color: "${c_dim}", bg_opa: COVER, indicator: { bg_color: "${c_accent}", radius: 2 } }
+                                            border_width: 0
+                                            pad_all: 0
+                                            scrollable: false
+                                            widgets:
+                                            - arc:
+                                                id: dr_arc_sf
+                                                align: CENTER
+                                                width: 100%
+                                                height: 100%
+                                                rotation: 227
+                                                start_angle: 0
+                                                end_angle: 86
+                                                min_value: 0
+                                                max_value: 100
+                                                value: 0
+                                                adjustable: false
+                                                clickable: false
+                                                bg_opa: TRANSP
+                                                arc_width: 16
+                                                arc_color: ${c_dim}
+                                                arc_rounded: false
+                                                indicator:
+                                                  arc_width: 16
+                                                  arc_color: ${c_accent}
+                                                  arc_rounded: false
+                                                knob:
+                                                  bg_opa: TRANSP
+                                                  pad_all: 0
+                                            - arc:
+                                                id: dr_arc_sr
+                                                align: CENTER
+                                                width: 100%
+                                                height: 100%
+                                                rotation: 317
+                                                start_angle: 0
+                                                end_angle: 86
+                                                min_value: 0
+                                                max_value: 100
+                                                value: 0
+                                                adjustable: false
+                                                clickable: false
+                                                bg_opa: TRANSP
+                                                arc_width: 16
+                                                arc_color: ${c_dim}
+                                                arc_rounded: false
+                                                indicator:
+                                                  arc_width: 16
+                                                  arc_color: ${c_accent}
+                                                  arc_rounded: false
+                                                knob:
+                                                  bg_opa: TRANSP
+                                                  pad_all: 0
+                                            - arc:
+                                                id: dr_arc_sb
+                                                align: CENTER
+                                                width: 100%
+                                                height: 100%
+                                                rotation: 47
+                                                start_angle: 0
+                                                end_angle: 86
+                                                min_value: 0
+                                                max_value: 100
+                                                value: 0
+                                                adjustable: false
+                                                clickable: false
+                                                bg_opa: TRANSP
+                                                arc_width: 16
+                                                arc_color: ${c_dim}
+                                                arc_rounded: false
+                                                indicator:
+                                                  arc_width: 16
+                                                  arc_color: ${c_accent}
+                                                  arc_rounded: false
+                                                knob:
+                                                  bg_opa: TRANSP
+                                                  pad_all: 0
+                                            - arc:
+                                                id: dr_arc_sl
+                                                align: CENTER
+                                                width: 100%
+                                                height: 100%
+                                                rotation: 137
+                                                start_angle: 0
+                                                end_angle: 86
+                                                min_value: 0
+                                                max_value: 100
+                                                value: 0
+                                                adjustable: false
+                                                clickable: false
+                                                bg_opa: TRANSP
+                                                arc_width: 16
+                                                arc_color: ${c_dim}
+                                                arc_rounded: false
+                                                indicator:
+                                                  arc_width: 16
+                                                  arc_color: ${c_accent}
+                                                  arc_rounded: false
+                                                knob:
+                                                  bg_opa: TRANSP
+                                                  pad_all: 0
+                                            - label: { id: dr_lbl_shields, align: CENTER, text: "-", text_font: "${font_mid}", text_color: "${c_text}" }
+                                            - label: { id: dr_lbl_sf, align: TOP_MID, y: 24, text: "F -", text_color: "${c_text}" }
+                                            - label: { id: dr_lbl_sb, align: BOTTOM_MID, y: -24, text: "B -", text_color: "${c_text}" }
+                                        - label: { id: dr_lbl_sl, align: LEFT_MID, text: "L\n-", text_align: CENTER, text_color: "${c_text}" }
+                                        - label: { id: dr_lbl_sr, align: RIGHT_MID, text: "R\n-", text_align: CENTER, text_color: "${c_text}" }
+                              - obj:
+                                  styles: row
+                                  widgets:
+                                    - label: { text: "HULL", text_color: "${c_muted}" }
+                                    - label: { id: dr_hull, text: "-", text_color: "${c_text}" }
+                              - bar: { id: dr_bar_hull, width: 100%, height: 8, min_value: 0, max_value: 100, value: 0, radius: 2, bg_color: "${c_dim}", bg_opa: COVER, indicator: { bg_color: "${c_accent}", radius: 2 } }
+                        - label: { text: "SHIELDS", text_color: "${c_accent}", floating: true, align: TOP_LEFT, x: 10, y: "${legend_y}", pad_left: 6, pad_right: 6, pad_top: 0, pad_bottom: 0, bg_opa: COVER, bg_color: "${c_bg}", bg_grad_color: "${c_panel}", bg_grad_dir: VER, bg_main_stop: 128, bg_grad_stop: 128 }
                     - obj:
-                        styles: panel
+                        styles: bare
                         flex_grow: 2
                         height: 100%
-                        overflow_visible: true
-                        layout: { type: flex, flex_flow: COLUMN, flex_align_main: SPACE_EVENLY }
+                        scrollable: false
+                        pad_top: ${legend_gap}
                         widgets:
-                          - label: { text: "PILOT", text_color: "${c_accent}", floating: true, align: TOP_LEFT, x: 2, y: "${legend_y}", pad_left: 6, pad_right: 6, pad_top: 0, pad_bottom: 0, bg_opa: COVER, bg_color: "${c_bg}", bg_grad_color: "${c_panel}", bg_grad_dir: VER, bg_main_stop: 128, bg_grad_stop: 128 }
-                          - label: { id: dr_pilot, text: "-", text_font: "${font_mid}", text_color: "${c_text}" }
-                          - obj:
-                              styles: row
-                              widgets:
-                                - label: { text: "ROLE", text_color: "${c_muted}" }
-                                - label: { id: dr_role, text: "-", text_color: "${c_text}" }
-                          - obj:
-                              styles: row
-                              widgets:
-                                - label: { text: "SEAT", text_color: "${c_muted}" }
-                                - label: { id: dr_seat, text: "-", text_color: "${c_text}" }
-                          - obj:
-                              styles: row
-                              widgets:
-                                - label: { text: "HEALTH", text_color: "${c_muted}" }
-                                - label: { id: dr_health, text: "-", text_color: "${c_text}" }
-                          - obj:
-                              styles: row
-                              widgets:
-                                - label: { text: "OXYGEN", text_color: "${c_muted}" }
-                                - label: { id: dr_oxygen, text: "-", text_color: "${c_text}" }
-                          - obj:
-                              styles: row
-                              widgets:
-                                - label: { text: "BODY TEMP", text_color: "${c_muted}" }
-                                - label: { id: dr_body_temp, text: "-", text_color: "${c_text}" }
-                          - obj:
-                              styles: row
-                              widgets:
-                                - label: { text: "HEART", text_color: "${c_muted}" }
-                                - label: { id: dr_heart_rate, text: "-", text_color: "${c_text}" }
-                          - obj:
-                              styles: row
-                              widgets:
-                                - label: { text: "HUNGER", text_color: "${c_muted}" }
-                                - label: { id: dr_hunger, text: "-", text_color: "${c_text}" }
-                          - obj:
-                              styles: row
-                              widgets:
-                                - label: { text: "THIRST", text_color: "${c_muted}" }
-                                - label: { id: dr_thirst, text: "-", text_color: "${c_text}" }
-                          - obj:
-                              styles: row
-                              widgets:
-                                - label: { text: "DRUGS", text_color: "${c_muted}" }
-                                - label: { id: dr_intoxication, text: "-", text_color: "${c_text}" }
+                        - obj:
+                            styles: panel
+                            width: 100%
+                            height: 100%
+                            layout: { type: flex, flex_flow: COLUMN, flex_align_main: SPACE_EVENLY }
+                            widgets:
+                              - label: { id: dr_pilot, text: "-", text_font: "${font_mid}", text_color: "${c_text}" }
+                              - obj:
+                                  styles: row
+                                  widgets:
+                                    - label: { text: "ROLE", text_color: "${c_muted}" }
+                                    - label: { id: dr_role, text: "-", text_color: "${c_text}" }
+                              - obj:
+                                  styles: row
+                                  widgets:
+                                    - label: { text: "SEAT", text_color: "${c_muted}" }
+                                    - label: { id: dr_seat, text: "-", text_color: "${c_text}" }
+                              - obj:
+                                  styles: row
+                                  widgets:
+                                    - label: { text: "HEALTH", text_color: "${c_muted}" }
+                                    - label: { id: dr_health, text: "-", text_color: "${c_text}" }
+                              - obj:
+                                  styles: row
+                                  widgets:
+                                    - label: { text: "OXYGEN", text_color: "${c_muted}" }
+                                    - label: { id: dr_oxygen, text: "-", text_color: "${c_text}" }
+                              - obj:
+                                  styles: row
+                                  widgets:
+                                    - label: { text: "BODY TEMP", text_color: "${c_muted}" }
+                                    - label: { id: dr_body_temp, text: "-", text_color: "${c_text}" }
+                              - obj:
+                                  styles: row
+                                  widgets:
+                                    - label: { text: "HEART", text_color: "${c_muted}" }
+                                    - label: { id: dr_heart_rate, text: "-", text_color: "${c_text}" }
+                              - obj:
+                                  styles: row
+                                  widgets:
+                                    - label: { text: "HUNGER", text_color: "${c_muted}" }
+                                    - label: { id: dr_hunger, text: "-", text_color: "${c_text}" }
+                              - obj:
+                                  styles: row
+                                  widgets:
+                                    - label: { text: "THIRST", text_color: "${c_muted}" }
+                                    - label: { id: dr_thirst, text: "-", text_color: "${c_text}" }
+                              - obj:
+                                  styles: row
+                                  widgets:
+                                    - label: { text: "DRUGS", text_color: "${c_muted}" }
+                                    - label: { id: dr_intoxication, text: "-", text_color: "${c_text}" }
+                        - label: { text: "PILOT", text_color: "${c_accent}", floating: true, align: TOP_LEFT, x: 10, y: "${legend_y}", pad_left: 6, pad_right: 6, pad_top: 0, pad_bottom: 0, bg_opa: COVER, bg_color: "${c_bg}", bg_grad_color: "${c_panel}", bg_grad_dir: VER, bg_main_stop: 128, bg_grad_stop: 128 }
               - obj:
                   styles: bare
                   width: 100%

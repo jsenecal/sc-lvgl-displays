@@ -287,14 +287,34 @@ def speed_text(label_id):
 
 
 def title(text):
-    """A panel's title, set on its top frame line like a legend: it floats out of the panel's
-    layout, and its background (page colour above the line, panel colour below) breaks the
-    frame. The panel needs overflow_visible and pad_top ${legend_pad}, and the box holding it
-    pad_top ${legend_gap}, room for the half above the line. The device files set these from
-    the font height: legend_gap = half the line, legend_pad = half + 4, legend_y = -(line + 5)."""
-    return (f"- label: {{ text: \"{text}\", text_color: ${{c_accent}}, floating: true, align: TOP_LEFT, x: 2, "
-            "y: ${legend_y}, pad_left: 6, pad_right: 6, pad_top: 0, pad_bottom: 0, bg_opa: COVER, "
-            "bg_color: ${c_bg}, bg_grad_color: ${c_panel}, bg_grad_dir: VER, bg_main_stop: 128, bg_grad_stop: 128 }\n")
+    """Marks a panel's title: the first line of a panel body. The panel helpers turn it into a
+    legend (see legend_wrap)."""
+    return f"@legend {text}\n"
+
+
+def split_title(body):
+    """(title or None, rest of the body)."""
+    if body.startswith("@legend "):
+        first, rest = body.split("\n", 1)
+        return first[len("@legend "):], rest
+    return None, body
+
+
+def legend_wrap(text, panel, grow, size):
+    """A panel whose title sits on its top frame line, like a legend. The title is the panel's
+    sibling, drawn after it in a frameless wrapper, because LVGL clips a child at its parent's
+    edge. The wrapper's pad_top (${legend_gap}, half the label line) leaves room for the half
+    above the line; the title's background (page colour above the line, panel colour below)
+    breaks the frame. `panel` is the panel's YAML, filling the wrapper."""
+    return f"""- obj:
+    styles: bare
+    flex_grow: {grow}
+    {size}
+    scrollable: false
+    pad_top: ${{legend_gap}}
+    widgets:
+{indent_(panel, 4)}    - label: {{ text: "{text}", text_color: ${{c_accent}}, floating: true, align: TOP_LEFT, x: 10, y: ${{legend_y}}, pad_left: 6, pad_right: 6, pad_top: 0, pad_bottom: 0, bg_opa: COVER, bg_color: ${{c_bg}}, bg_grad_color: ${{c_panel}}, bg_grad_dir: VER, bg_main_stop: 128, bg_grad_stop: 128 }}
+"""
 
 
 # The offline page (common/offline.yaml) is fed from the screen's subscriptions: every message

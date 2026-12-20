@@ -10,7 +10,7 @@ substitutions:
   arc_size: "220"
   legend_gap: "13"      # panel titles: half the label line
   legend_pad: "17"
-  legend_y: "-31"
+  legend_y: "-13"
 
 packages:
   base: !include common/base.yaml

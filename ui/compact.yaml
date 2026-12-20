@@ -371,7 +371,7 @@ lvgl:
             height: 100%
             scrollable: false
             pad_all: 16
-            layout: { type: flex, flex_flow: COLUMN, pad_row: 28 }
+            layout: { type: flex, flex_flow: COLUMN, pad_row: 12 }
             widgets:
               - obj:
                   styles: bare
@@ -385,153 +385,165 @@ lvgl:
                   - label: { id: c_armistice, text: "ARMISTICE", hidden: true, bg_color: "${c_accent}", bg_opa: COVER, text_color: "${c_ink}", radius: 3, pad_left: 8, pad_right: 8, pad_top: 2, pad_bottom: 2 }
                   - label: { id: c_status, text: "offline", text_font: "${font_small}", text_color: "${c_warn}" }
               - obj:
-                  styles: panel
+                  styles: bare
                   flex_grow: 5
                   width: 100%
                   scrollable: false
-                  overflow_visible: true
-                  layout: { type: flex, flex_flow: COLUMN, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER }
+                  pad_top: ${legend_gap}
                   widgets:
-                  - label: { text: "SHIELDS", text_color: "${c_accent}", floating: true, align: TOP_LEFT, x: 2, y: "${legend_y}", pad_left: 6, pad_right: 6, pad_top: 0, pad_bottom: 0, bg_opa: COVER, bg_color: "${c_bg}", bg_grad_color: "${c_panel}", bg_grad_dir: VER, bg_main_stop: 128, bg_grad_stop: 128 }
                   - obj:
+                      styles: panel
                       width: 100%
-                      height: ${arc_size}
-                      bg_opa: TRANSP
-                      border_width: 0
-                      pad_all: 0
+                      height: 100%
                       scrollable: false
+                      layout: { type: flex, flex_flow: COLUMN, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER }
                       widgets:
                       - obj:
-                          width: ${arc_size}
+                          width: 100%
                           height: ${arc_size}
-                          align: CENTER
                           bg_opa: TRANSP
                           border_width: 0
                           pad_all: 0
                           scrollable: false
                           widgets:
-                          - arc:
-                              id: c_arc_sf
+                          - obj:
+                              width: ${arc_size}
+                              height: ${arc_size}
                               align: CENTER
-                              width: 100%
-                              height: 100%
-                              rotation: 227
-                              start_angle: 0
-                              end_angle: 86
-                              min_value: 0
-                              max_value: 100
-                              value: 0
-                              adjustable: false
-                              clickable: false
                               bg_opa: TRANSP
-                              arc_width: 16
-                              arc_color: ${c_dim}
-                              arc_rounded: false
-                              indicator:
-                                arc_width: 16
-                                arc_color: ${c_accent}
-                                arc_rounded: false
-                              knob:
-                                bg_opa: TRANSP
-                                pad_all: 0
-                          - arc:
-                              id: c_arc_sr
-                              align: CENTER
-                              width: 100%
-                              height: 100%
-                              rotation: 317
-                              start_angle: 0
-                              end_angle: 86
-                              min_value: 0
-                              max_value: 100
-                              value: 0
-                              adjustable: false
-                              clickable: false
-                              bg_opa: TRANSP
-                              arc_width: 16
-                              arc_color: ${c_dim}
-                              arc_rounded: false
-                              indicator:
-                                arc_width: 16
-                                arc_color: ${c_accent}
-                                arc_rounded: false
-                              knob:
-                                bg_opa: TRANSP
-                                pad_all: 0
-                          - arc:
-                              id: c_arc_sb
-                              align: CENTER
-                              width: 100%
-                              height: 100%
-                              rotation: 47
-                              start_angle: 0
-                              end_angle: 86
-                              min_value: 0
-                              max_value: 100
-                              value: 0
-                              adjustable: false
-                              clickable: false
-                              bg_opa: TRANSP
-                              arc_width: 16
-                              arc_color: ${c_dim}
-                              arc_rounded: false
-                              indicator:
-                                arc_width: 16
-                                arc_color: ${c_accent}
-                                arc_rounded: false
-                              knob:
-                                bg_opa: TRANSP
-                                pad_all: 0
-                          - arc:
-                              id: c_arc_sl
-                              align: CENTER
-                              width: 100%
-                              height: 100%
-                              rotation: 137
-                              start_angle: 0
-                              end_angle: 86
-                              min_value: 0
-                              max_value: 100
-                              value: 0
-                              adjustable: false
-                              clickable: false
-                              bg_opa: TRANSP
-                              arc_width: 16
-                              arc_color: ${c_dim}
-                              arc_rounded: false
-                              indicator:
-                                arc_width: 16
-                                arc_color: ${c_accent}
-                                arc_rounded: false
-                              knob:
-                                bg_opa: TRANSP
-                                pad_all: 0
-                          - label: { id: c_lbl_shields, align: CENTER, text: "-", text_font: "${font_mid}", text_color: "${c_text}" }
-                          - label: { id: c_lbl_sf, align: TOP_MID, y: 24, text: "F -", text_color: "${c_text}" }
-                          - label: { id: c_lbl_sb, align: BOTTOM_MID, y: -24, text: "B -", text_color: "${c_text}" }
-                      - label: { id: c_lbl_sl, align: LEFT_MID, text: "L\n-", text_align: CENTER, text_color: "${c_text}" }
-                      - label: { id: c_lbl_sr, align: RIGHT_MID, text: "R\n-", text_align: CENTER, text_color: "${c_text}" }
-                  - obj:
-                      styles: bare
-                      width: 100%
-                      height: SIZE_CONTENT
-                      scrollable: false
-                      layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, pad_column: 10 }
-                      widgets:
-                      - label: { text: "HULL", text_color: "${c_muted}" }
-                      - label: { id: c_hull, text: "-", text_color: "${c_text}" }
-                  - bar: { id: c_bar_hull, width: 100%, height: 8, min_value: 0, max_value: 100, value: 0, radius: 2, bg_color: "${c_dim}", bg_opa: COVER, indicator: { bg_color: "${c_accent}", radius: 2 } }
+                              border_width: 0
+                              pad_all: 0
+                              scrollable: false
+                              widgets:
+                              - arc:
+                                  id: c_arc_sf
+                                  align: CENTER
+                                  width: 100%
+                                  height: 100%
+                                  rotation: 227
+                                  start_angle: 0
+                                  end_angle: 86
+                                  min_value: 0
+                                  max_value: 100
+                                  value: 0
+                                  adjustable: false
+                                  clickable: false
+                                  bg_opa: TRANSP
+                                  arc_width: 16
+                                  arc_color: ${c_dim}
+                                  arc_rounded: false
+                                  indicator:
+                                    arc_width: 16
+                                    arc_color: ${c_accent}
+                                    arc_rounded: false
+                                  knob:
+                                    bg_opa: TRANSP
+                                    pad_all: 0
+                              - arc:
+                                  id: c_arc_sr
+                                  align: CENTER
+                                  width: 100%
+                                  height: 100%
+                                  rotation: 317
+                                  start_angle: 0
+                                  end_angle: 86
+                                  min_value: 0
+                                  max_value: 100
+                                  value: 0
+                                  adjustable: false
+                                  clickable: false
+                                  bg_opa: TRANSP
+                                  arc_width: 16
+                                  arc_color: ${c_dim}
+                                  arc_rounded: false
+                                  indicator:
+                                    arc_width: 16
+                                    arc_color: ${c_accent}
+                                    arc_rounded: false
+                                  knob:
+                                    bg_opa: TRANSP
+                                    pad_all: 0
+                              - arc:
+                                  id: c_arc_sb
+                                  align: CENTER
+                                  width: 100%
+                                  height: 100%
+                                  rotation: 47
+                                  start_angle: 0
+                                  end_angle: 86
+                                  min_value: 0
+                                  max_value: 100
+                                  value: 0
+                                  adjustable: false
+                                  clickable: false
+                                  bg_opa: TRANSP
+                                  arc_width: 16
+                                  arc_color: ${c_dim}
+                                  arc_rounded: false
+                                  indicator:
+                                    arc_width: 16
+                                    arc_color: ${c_accent}
+                                    arc_rounded: false
+                                  knob:
+                                    bg_opa: TRANSP
+                                    pad_all: 0
+                              - arc:
+                                  id: c_arc_sl
+                                  align: CENTER
+                                  width: 100%
+                                  height: 100%
+                                  rotation: 137
+                                  start_angle: 0
+                                  end_angle: 86
+                                  min_value: 0
+                                  max_value: 100
+                                  value: 0
+                                  adjustable: false
+                                  clickable: false
+                                  bg_opa: TRANSP
+                                  arc_width: 16
+                                  arc_color: ${c_dim}
+                                  arc_rounded: false
+                                  indicator:
+                                    arc_width: 16
+                                    arc_color: ${c_accent}
+                                    arc_rounded: false
+                                  knob:
+                                    bg_opa: TRANSP
+                                    pad_all: 0
+                              - label: { id: c_lbl_shields, align: CENTER, text: "-", text_font: "${font_mid}", text_color: "${c_text}" }
+                              - label: { id: c_lbl_sf, align: TOP_MID, y: 24, text: "F -", text_color: "${c_text}" }
+                              - label: { id: c_lbl_sb, align: BOTTOM_MID, y: -24, text: "B -", text_color: "${c_text}" }
+                          - label: { id: c_lbl_sl, align: LEFT_MID, text: "L\n-", text_align: CENTER, text_color: "${c_text}" }
+                          - label: { id: c_lbl_sr, align: RIGHT_MID, text: "R\n-", text_align: CENTER, text_color: "${c_text}" }
+                      - obj:
+                          styles: bare
+                          width: 100%
+                          height: SIZE_CONTENT
+                          scrollable: false
+                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, pad_column: 10 }
+                          widgets:
+                          - label: { text: "HULL", text_color: "${c_muted}" }
+                          - label: { id: c_hull, text: "-", text_color: "${c_text}" }
+                      - bar: { id: c_bar_hull, width: 100%, height: 8, min_value: 0, max_value: 100, value: 0, radius: 2, bg_color: "${c_dim}", bg_opa: COVER, indicator: { bg_color: "${c_accent}", radius: 2 } }
+                  - label: { text: "SHIELDS", text_color: "${c_accent}", floating: true, align: TOP_LEFT, x: 10, y: "${legend_y}", pad_left: 6, pad_right: 6, pad_top: 0, pad_bottom: 0, bg_opa: COVER, bg_color: "${c_bg}", bg_grad_color: "${c_panel}", bg_grad_dir: VER, bg_main_stop: 128, bg_grad_stop: 128 }
               - obj:
-                  styles: panel
+                  styles: bare
                   flex_grow: 2
                   width: 100%
                   scrollable: false
-                  overflow_visible: true
-                  layout: { type: flex, flex_flow: COLUMN, flex_align_main: SPACE_EVENLY, flex_align_cross: START }
+                  pad_top: ${legend_gap}
                   widgets:
-                  - label: { text: "QUANTUM", text_color: "${c_accent}", floating: true, align: TOP_LEFT, x: 2, y: "${legend_y}", pad_left: 6, pad_right: 6, pad_top: 0, pad_bottom: 0, bg_opa: COVER, bg_color: "${c_bg}", bg_grad_color: "${c_panel}", bg_grad_dir: VER, bg_main_stop: 128, bg_grad_stop: 128 }
-                  - label: { id: c_qt, text: "-", text_font: "${font_big}", text_color: "${c_accent}" }
-                  - label: { id: c_eta, text: "", text_font: "${font_small}", text_color: "${c_text}" }
+                  - obj:
+                      styles: panel
+                      width: 100%
+                      height: 100%
+                      scrollable: false
+                      layout: { type: flex, flex_flow: COLUMN, flex_align_main: SPACE_EVENLY, flex_align_cross: START }
+                      widgets:
+                      - label: { id: c_qt, text: "-", text_font: "${font_big}", text_color: "${c_accent}" }
+                      - label: { id: c_eta, text: "", text_font: "${font_small}", text_color: "${c_text}" }
+                  - label: { text: "QUANTUM", text_color: "${c_accent}", floating: true, align: TOP_LEFT, x: 10, y: "${legend_y}", pad_left: 6, pad_right: 6, pad_top: 0, pad_bottom: 0, bg_opa: COVER, bg_color: "${c_bg}", bg_grad_color: "${c_panel}", bg_grad_dir: VER, bg_main_stop: 128, bg_grad_stop: 128 }
               - obj:
                   styles: bare
                   width: 100%

@@ -6,7 +6,7 @@ import re
 from collections import defaultdict
 from pathlib import Path
 
-from lvgl_common import choose_page_yaml, link_hooks, title as legend, FACES, ann_paint, blink_yaml, face_update, flag_paint, shield_gauge, speed_text, total_update
+from lvgl_common import choose_page_yaml, legend_wrap, link_hooks, FACES, ann_paint, blink_yaml, face_update, flag_paint, shield_gauge, speed_text, total_update
 
 ACTIONS = defaultdict(list)   # topic -> list of YAML action blocks (6-space indented)
 ORDER = []
@@ -85,19 +85,18 @@ def bar_row(caption, bar_id):
     return lbl(text=caption, color="c_muted") + f"- bar: {{ id: {bar_id}, width: 100%, height: 10, min_value: 0, max_value: 100, value: 0 }}\n"
 
 def panel(title, body, grow=1):
-    return f"""- obj:
+    """A framed panel with its title on the frame line (lvgl_common.legend_wrap)."""
+    obj = f"""- obj:
     styles: panel
-    flex_grow: {grow}
+    width: 100%
     height: 100%
-    overflow_visible: true
     layout: {{ type: flex, flex_flow: COLUMN, flex_align_main: SPACE_EVENLY }}
     widgets:
-{indent(legend(title) + body, 6)}"""
+{indent(body, 6)}"""
+    return legend_wrap(title, obj, grow, "height: 100%")
 
-def hbox(body, grow=None, height=None, align_main=None, legend=False):
+def hbox(body, grow=None, height=None, align_main=None):
     size = f"flex_grow: {grow}" if grow else f"height: {height or 'SIZE_CONTENT'}"
-    if legend:  # titled panels inside: room above them for the titles
-        size += "\n    pad_top: ${legend_gap}"
     am = f", flex_align_main: {align_main}" if align_main else ""
     return f"""- obj:
     styles: bare
@@ -266,7 +265,7 @@ def flight_page():
         bar_value(f, f"{p}_bar_{f}"); quantum += bar_row(cap, f"{p}_bar_{f}")
 
     main = hbox(panel("FLIGHT", flight) + panel("SHIELDS", shields_block(p)) + panel("QUANTUM", quantum)
-                + panel("PILOT", pilot_block(p)), grow=9, legend=True)
+                + panel("PILOT", pilot_block(p)), grow=9)
     ifcs = [tile(p, "ifcs_core", "CORE", "v_ifcs_core_toggle", long_press=True),
             tile(p, "ifcs_stability", "STAB", "v_ifcs_stability_toggle"),
             tile(p, "ifcs_coupled", "DECOUPLE", "v_ifcs_vector_decoupling_toggle", on_values=("OFF",)),
@@ -298,7 +297,7 @@ def drive_page():
     for f, cap in [("h2_fuel", "FUEL"), ("boost_reserves", "BOOST")]:
         bar_value(f, f"{p}_bar_{f}"); vehicle += bar_row(cap, f"{p}_bar_{f}")
     main = hbox(panel("VEHICLE", vehicle, grow=2) + panel("SHIELDS", shields_block(p), grow=2)
-                + panel("PILOT", pilot_block(p, env=False), grow=2), grow=9, legend=True)
+                + panel("PILOT", pilot_block(p, env=False), grow=2), grow=9)
     systems = [tile(p, "lights", "LIGHTS", "v_lights"),
                tile(p, "doors_open", "DOORS", "v_toggle_all_doors", on_values=("OPENED",)),
                tile(p, "doors_lock", "LOCKS", "v_toggle_all_doorlocks", on_values=("LOCKED",)),
@@ -319,7 +318,7 @@ def foot_page():
     text_value("jurisdiction", f"{p}_where_law"); text_value("crime_stat", f"{p}_where_cs"); text_value("uec", f"{p}_where_uec", "aUEC")
     place = (lbl(f"{p}_where", font="font_mid") + row("SYSTEM", f"{p}_where_system") + row("JURISDICTION", f"{p}_where_law")
              + row("CRIMESTAT", f"{p}_where_cs") + row("WALLET", f"{p}_where_uec") + row("MOVING", f"{p}_locomotion"))
-    main = hbox(panel("VITALS", vitals, grow=3) + panel("ENVIRONMENT", env, grow=2) + panel("LOCATION", place, grow=2), grow=9, legend=True)
+    main = hbox(panel("VITALS", vitals, grow=3) + panel("ENVIRONMENT", env, grow=2) + panel("LOCATION", place, grow=2), grow=9)
     actions = [("HELMET", "toggleEquipHelmet", "helmet"), ("FLASHLIGHT", "toggle_flashlight", "flashlight"),
                ("VISOR WIPE", "visor_wipe", "visor_wipe"), ("MOBIGLAS", "mobiglas", "mobiglas"), ("STARMAP", "v_starmap", "starmap")]
     return page("foot", header(p) + main + action_row(p, actions))

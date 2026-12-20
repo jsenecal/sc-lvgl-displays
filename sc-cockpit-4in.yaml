@@ -10,7 +10,7 @@ substitutions:
   offline_width: "90%"
   legend_gap: "17"      # panel titles: half the label line
   legend_pad: "21"
-  legend_y: "-39"
+  legend_y: "-17"
 
 packages:
   base: !include common/base.yaml

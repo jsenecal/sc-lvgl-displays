@@ -5,7 +5,7 @@ Run from anywhere: python3 tools/gen_ui.py
 import re
 from pathlib import Path
 
-from lvgl_common import BLINKERS, choose_page_yaml, link_hooks, FACES, STYLES, ann_paint, blink_paint, blink_yaml, face_update, flag_paint, shield_gauge, speed_text, title, total_update
+from lvgl_common import BLINKERS, choose_page_yaml, legend_wrap, link_hooks, split_title, FACES, STYLES, ann_paint, blink_paint, blink_yaml, face_update, flag_paint, shield_gauge, speed_text, title, total_update
 
 UI = Path(__file__).resolve().parent.parent / "ui"
 DASH = 'x == "none" ? std::string("-") : '
@@ -224,29 +224,29 @@ def bar_value(p, field, caption):
     return text(None, color="c_muted", value=caption) + bar(f"{p}_bar_{field}")
 
 
-def box(body, flow="ROW", grow=1, gap=8, legend=False):
-    """legend: the box holds titled panels, and leaves room above them for the titles."""
-    top = "\n    pad_top: ${legend_gap}" if legend else ""
+def box(body, flow="ROW", grow=1, gap=8):
     return f"""- obj:
     styles: bare
     width: 100%
     flex_grow: {grow}
-    scrollable: false{top}
+    scrollable: false
     layout: {{ type: flex, flex_flow: {flow}, pad_column: {gap} }}
     widgets:
 {indent(body, 4)}"""
 
 
 def panel(body, grow=1, size="height: 100%", align="SPACE_EVENLY", cross="START"):
-    return f"""- obj:
+    """A framed panel; a title() first in the body becomes a legend on the frame."""
+    heading, body = split_title(body)
+    fit = "width: 100%\n    height: 100%" if heading else f"flex_grow: {grow}\n    {size}"
+    obj = f"""- obj:
     styles: panel
-    flex_grow: {grow}
-    {size}
+    {fit}
     scrollable: false
-    overflow_visible: true
     layout: {{ type: flex, flex_flow: COLUMN, flex_align_main: {align}, flex_align_cross: {cross} }}
     widgets:
 {indent(body, 4)}"""
+    return legend_wrap(heading, obj, grow, size) if heading else obj
 
 
 # Values that can be long names: they scroll in the space left by the caption instead of running
@@ -385,7 +385,7 @@ def flight_page():
                + bar_value(p, "qt_calib", "CALIBRATION"))
 
     main = box(shields_panel(p) + panel(flight, grow=4) + panel(quantum, grow=4)
-               + panel(title("PILOT") + vitals(p, VITALS), grow=4), grow=7, legend=True)
+               + panel(title("PILOT") + vitals(p, VITALS), grow=4), grow=7)
 
     # Toggle tiles: tap to toggle (long press for PWR ALL and CORE)
     ifcs = (toggle(p, "ifcs_core", "CORE", "v_ifcs_core_toggle", long_press=True)
@@ -427,7 +427,7 @@ def drive_page():
     vehicle = (title("VEHICLE") + text(f"{p}_speed", "font_big", "c_accent") + value(p, "heading", "HDG", "deg")
                + bar_value(p, "h2_fuel", "FUEL") + bar_value(p, "boost_reserves", "BOOST"))
     main = box(shields_panel(p) + panel(vehicle, grow=4) + panel(title("PILOT") + vitals(p, VITALS), grow=4)
-               + location_panel(p), grow=9, legend=True)
+               + location_panel(p), grow=9)
     power = (key(p, "pwr_all", "PWR ALL", "v_power_toggle")
              + toggle(p, "pwr_engines", "ENG", "v_power_toggle_thrusters")
              + toggle(p, "pwr_weapons", "WPN", "v_power_toggle_weapons")
@@ -469,7 +469,7 @@ def foot_page():
 {indent(stat("HEALTH", f"{p}_health_big") + stat("OXYGEN", f"{p}_oxygen_big"), 4)}"""
     body = title("VITALS") + big + vitals(p, VITALS[2:] + [("intoxication", "DRUGS", "")])
     main = box(panel(body, grow=5) + panel(title("ENVIRONMENT") + vitals(p, ENV), grow=4)
-               + location_panel(p, wallet=True), grow=9, legend=True)
+               + location_panel(p, wallet=True), grow=9)
     buttons = (button(p, "helmet", "HELMET", "toggleEquipHelmet")
                + button(p, "flashlight", "FLASHLIGHT", "toggle_flashlight")
                + button(p, "visor_wipe", "VISOR WIPE", "visor_wipe")
@@ -527,7 +527,7 @@ def compact():
     title_ = "Compact cockpit, portrait: 4.3\" (480x800). Design E: shields, hull, quantum, gear and lights."
     return (HEADER.format(title=title_) + text_sensors()
             + choose_page_yaml("- lvgl.page.show: cockpit\n", "# otherwise the cockpit page.")
-            + pages([("cockpit", head + shields + quantum + buttons)], 16, 28) + blink_yaml())
+            + pages([("cockpit", head + shields + quantum + buttons)], 16, 12) + blink_yaml())
 
 
 (UI / "full.yaml").write_text(full())
