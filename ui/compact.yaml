@@ -327,6 +327,7 @@ lvgl:
       border_width: 1
       radius: 6
       pad_all: 10
+      pad_top: ${legend_pad}
       pad_row: 6
       pad_column: 8
     - id: bare
@@ -370,7 +371,7 @@ lvgl:
             height: 100%
             scrollable: false
             pad_all: 16
-            layout: { type: flex, flex_flow: COLUMN, pad_row: 12 }
+            layout: { type: flex, flex_flow: COLUMN, pad_row: 28 }
             widgets:
               - obj:
                   styles: bare
@@ -388,9 +389,10 @@ lvgl:
                   flex_grow: 5
                   width: 100%
                   scrollable: false
+                  overflow_visible: true
                   layout: { type: flex, flex_flow: COLUMN, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER }
                   widgets:
-                  - label: { text: "SHIELDS", text_color: "${c_accent}" }
+                  - label: { text: "SHIELDS", text_color: "${c_accent}", floating: true, align: TOP_LEFT, x: 2, y: "${legend_y}", pad_left: 6, pad_right: 6, pad_top: 0, pad_bottom: 0, bg_opa: COVER, bg_color: "${c_bg}", bg_grad_color: "${c_panel}", bg_grad_dir: VER, bg_main_stop: 128, bg_grad_stop: 128 }
                   - obj:
                       width: 100%
                       height: ${arc_size}
@@ -524,9 +526,10 @@ lvgl:
                   flex_grow: 2
                   width: 100%
                   scrollable: false
+                  overflow_visible: true
                   layout: { type: flex, flex_flow: COLUMN, flex_align_main: SPACE_EVENLY, flex_align_cross: START }
                   widgets:
-                  - label: { text: "QUANTUM", text_color: "${c_accent}" }
+                  - label: { text: "QUANTUM", text_color: "${c_accent}", floating: true, align: TOP_LEFT, x: 2, y: "${legend_y}", pad_left: 6, pad_right: 6, pad_top: 0, pad_bottom: 0, bg_opa: COVER, bg_color: "${c_bg}", bg_grad_color: "${c_panel}", bg_grad_dir: VER, bg_main_stop: 128, bg_grad_stop: 128 }
                   - label: { id: c_qt, text: "-", text_font: "${font_big}", text_color: "${c_accent}" }
                   - label: { id: c_eta, text: "", text_font: "${font_small}", text_color: "${c_text}" }
               - obj:

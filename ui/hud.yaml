@@ -2624,6 +2624,7 @@ lvgl:
       border_width: 1
       radius: 6
       pad_all: 10
+      pad_top: ${legend_pad}
       pad_row: 4
       pad_column: 8
     - id: bare
@@ -2692,15 +2693,17 @@ lvgl:
                   styles: bare
                   width: 100%
                   flex_grow: 9
+                  pad_top: ${legend_gap}
                   layout: { type: flex, flex_flow: ROW, flex_align_cross: CENTER }
                   widgets:
                     - obj:
                         styles: panel
                         flex_grow: 3
                         height: 100%
+                        overflow_visible: true
                         layout: { type: flex, flex_flow: COLUMN, flex_align_main: SPACE_EVENLY }
                         widgets:
-                          - label: { text: "VITALS", text_color: "${c_accent}" }
+                          - label: { text: "VITALS", text_color: "${c_accent}", floating: true, align: TOP_LEFT, x: 2, y: "${legend_y}", pad_left: 6, pad_right: 6, pad_top: 0, pad_bottom: 0, bg_opa: COVER, bg_color: "${c_bg}", bg_grad_color: "${c_panel}", bg_grad_dir: VER, bg_main_stop: 128, bg_grad_stop: 128 }
                           - label: { id: ft_pilot, text: "-", text_font: "${font_mid}", text_color: "${c_text}" }
                           - obj:
                               styles: bare
@@ -2751,9 +2754,10 @@ lvgl:
                         styles: panel
                         flex_grow: 2
                         height: 100%
+                        overflow_visible: true
                         layout: { type: flex, flex_flow: COLUMN, flex_align_main: SPACE_EVENLY }
                         widgets:
-                          - label: { text: "ENVIRONMENT", text_color: "${c_accent}" }
+                          - label: { text: "ENVIRONMENT", text_color: "${c_accent}", floating: true, align: TOP_LEFT, x: 2, y: "${legend_y}", pad_left: 6, pad_right: 6, pad_top: 0, pad_bottom: 0, bg_opa: COVER, bg_color: "${c_bg}", bg_grad_color: "${c_panel}", bg_grad_dir: VER, bg_main_stop: 128, bg_grad_stop: 128 }
                           - obj:
                               styles: row
                               widgets:
@@ -2783,9 +2787,10 @@ lvgl:
                         styles: panel
                         flex_grow: 2
                         height: 100%
+                        overflow_visible: true
                         layout: { type: flex, flex_flow: COLUMN, flex_align_main: SPACE_EVENLY }
                         widgets:
-                          - label: { text: "LOCATION", text_color: "${c_accent}" }
+                          - label: { text: "LOCATION", text_color: "${c_accent}", floating: true, align: TOP_LEFT, x: 2, y: "${legend_y}", pad_left: 6, pad_right: 6, pad_top: 0, pad_bottom: 0, bg_opa: COVER, bg_color: "${c_bg}", bg_grad_color: "${c_panel}", bg_grad_dir: VER, bg_main_stop: 128, bg_grad_stop: 128 }
                           - label: { id: ft_where, text: "-", text_font: "${font_mid}", text_color: "${c_text}" }
                           - obj:
                               styles: row
@@ -2892,15 +2897,17 @@ lvgl:
                   styles: bare
                   width: 100%
                   flex_grow: 9
+                  pad_top: ${legend_gap}
                   layout: { type: flex, flex_flow: ROW, flex_align_cross: CENTER }
                   widgets:
                     - obj:
                         styles: panel
                         flex_grow: 1
                         height: 100%
+                        overflow_visible: true
                         layout: { type: flex, flex_flow: COLUMN, flex_align_main: SPACE_EVENLY }
                         widgets:
-                          - label: { text: "FLIGHT", text_color: "${c_accent}" }
+                          - label: { text: "FLIGHT", text_color: "${c_accent}", floating: true, align: TOP_LEFT, x: 2, y: "${legend_y}", pad_left: 6, pad_right: 6, pad_top: 0, pad_bottom: 0, bg_opa: COVER, bg_color: "${c_bg}", bg_grad_color: "${c_panel}", bg_grad_dir: VER, bg_main_stop: 128, bg_grad_stop: 128 }
                           - label: { id: fl_speed, text: "- m/s", text_font: "${font_big}", text_color: "${c_text}" }
                           - obj:
                               styles: row
@@ -2948,9 +2955,10 @@ lvgl:
                         styles: panel
                         flex_grow: 1
                         height: 100%
+                        overflow_visible: true
                         layout: { type: flex, flex_flow: COLUMN, flex_align_main: SPACE_EVENLY }
                         widgets:
-                          - label: { text: "SHIELDS", text_color: "${c_accent}" }
+                          - label: { text: "SHIELDS", text_color: "${c_accent}", floating: true, align: TOP_LEFT, x: 2, y: "${legend_y}", pad_left: 6, pad_right: 6, pad_top: 0, pad_bottom: 0, bg_opa: COVER, bg_color: "${c_bg}", bg_grad_color: "${c_panel}", bg_grad_dir: VER, bg_main_stop: 128, bg_grad_stop: 128 }
                           - obj:
                               styles: bare
                               width: 100%
@@ -3084,9 +3092,10 @@ lvgl:
                         styles: panel
                         flex_grow: 1
                         height: 100%
+                        overflow_visible: true
                         layout: { type: flex, flex_flow: COLUMN, flex_align_main: SPACE_EVENLY }
                         widgets:
-                          - label: { text: "QUANTUM", text_color: "${c_accent}" }
+                          - label: { text: "QUANTUM", text_color: "${c_accent}", floating: true, align: TOP_LEFT, x: 2, y: "${legend_y}", pad_left: 6, pad_right: 6, pad_top: 0, pad_bottom: 0, bg_opa: COVER, bg_color: "${c_bg}", bg_grad_color: "${c_panel}", bg_grad_dir: VER, bg_main_stop: 128, bg_grad_stop: 128 }
                           - label: { id: fl_qt, text: "-", text_font: "${font_big}", text_color: "${c_text}" }
                           - obj:
                               styles: row
@@ -3115,9 +3124,10 @@ lvgl:
                         styles: panel
                         flex_grow: 1
                         height: 100%
+                        overflow_visible: true
                         layout: { type: flex, flex_flow: COLUMN, flex_align_main: SPACE_EVENLY }
                         widgets:
-                          - label: { text: "PILOT", text_color: "${c_accent}" }
+                          - label: { text: "PILOT", text_color: "${c_accent}", floating: true, align: TOP_LEFT, x: 2, y: "${legend_y}", pad_left: 6, pad_right: 6, pad_top: 0, pad_bottom: 0, bg_opa: COVER, bg_color: "${c_bg}", bg_grad_color: "${c_panel}", bg_grad_dir: VER, bg_main_stop: 128, bg_grad_stop: 128 }
                           - label: { id: fl_pilot, text: "-", text_font: "${font_mid}", text_color: "${c_text}" }
                           - obj:
                               styles: row
@@ -3614,15 +3624,17 @@ lvgl:
                   styles: bare
                   width: 100%
                   flex_grow: 9
+                  pad_top: ${legend_gap}
                   layout: { type: flex, flex_flow: ROW, flex_align_cross: CENTER }
                   widgets:
                     - obj:
                         styles: panel
                         flex_grow: 2
                         height: 100%
+                        overflow_visible: true
                         layout: { type: flex, flex_flow: COLUMN, flex_align_main: SPACE_EVENLY }
                         widgets:
-                          - label: { text: "VEHICLE", text_color: "${c_accent}" }
+                          - label: { text: "VEHICLE", text_color: "${c_accent}", floating: true, align: TOP_LEFT, x: 2, y: "${legend_y}", pad_left: 6, pad_right: 6, pad_top: 0, pad_bottom: 0, bg_opa: COVER, bg_color: "${c_bg}", bg_grad_color: "${c_panel}", bg_grad_dir: VER, bg_main_stop: 128, bg_grad_stop: 128 }
                           - label: { id: dr_speed, text: "- m/s", text_font: "${font_big}", text_color: "${c_text}" }
                           - obj:
                               styles: row
@@ -3637,9 +3649,10 @@ lvgl:
                         styles: panel
                         flex_grow: 2
                         height: 100%
+                        overflow_visible: true
                         layout: { type: flex, flex_flow: COLUMN, flex_align_main: SPACE_EVENLY }
                         widgets:
-                          - label: { text: "SHIELDS", text_color: "${c_accent}" }
+                          - label: { text: "SHIELDS", text_color: "${c_accent}", floating: true, align: TOP_LEFT, x: 2, y: "${legend_y}", pad_left: 6, pad_right: 6, pad_top: 0, pad_bottom: 0, bg_opa: COVER, bg_color: "${c_bg}", bg_grad_color: "${c_panel}", bg_grad_dir: VER, bg_main_stop: 128, bg_grad_stop: 128 }
                           - obj:
                               styles: bare
                               width: 100%
@@ -3773,9 +3786,10 @@ lvgl:
                         styles: panel
                         flex_grow: 2
                         height: 100%
+                        overflow_visible: true
                         layout: { type: flex, flex_flow: COLUMN, flex_align_main: SPACE_EVENLY }
                         widgets:
-                          - label: { text: "PILOT", text_color: "${c_accent}" }
+                          - label: { text: "PILOT", text_color: "${c_accent}", floating: true, align: TOP_LEFT, x: 2, y: "${legend_y}", pad_left: 6, pad_right: 6, pad_top: 0, pad_bottom: 0, bg_opa: COVER, bg_color: "${c_bg}", bg_grad_color: "${c_panel}", bg_grad_dir: VER, bg_main_stop: 128, bg_grad_stop: 128 }
                           - label: { id: dr_pilot, text: "-", text_font: "${font_mid}", text_color: "${c_text}" }
                           - obj:
                               styles: row

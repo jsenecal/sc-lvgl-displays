@@ -7,6 +7,9 @@ substitutions:
   font_mid: f_mid
   font_big: f_num
   arc_size: "190"
+  legend_gap: "15"      # panel titles: half the label line
+  legend_pad: "19"
+  legend_y: "-35"
 
 packages:
   base: !include common/base.yaml
