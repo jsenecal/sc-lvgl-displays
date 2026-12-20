@@ -487,7 +487,12 @@ text_sensor:
           text: !lambda 'return x == "none" ? std::string("-") : x;'
       - lvgl.label.update:
           id: ft_health_big
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            auto v = parse_number<float>(x);
+            if (!v.has_value()) return std::string("-");
+            char buf[8];
+            snprintf(buf, sizeof(buf), "%.0f", *v);
+            return std::string(buf);
 
   - platform: mqtt_subscribe
     id: alert_health
@@ -2794,12 +2799,26 @@ lvgl:
                           width: 100%
                           height: SIZE_CONTENT
                           scrollable: false
-                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_AROUND, flex_align_cross: CENTER }
+                          layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_AROUND }
                           widgets:
-                          - label: { text: "HEALTH", text_font: "${font_small}", text_color: "${c_muted}" }
-                          - label: { id: ft_health_big, text: "-", text_font: "${font_big}", text_color: "${c_accent}" }
-                          - label: { text: "OXYGEN", text_font: "${font_small}", text_color: "${c_muted}" }
-                          - label: { id: ft_oxygen_big, text: "-", text_font: "${font_big}", text_color: "${c_accent}" }
+                          - obj:
+                              styles: bare
+                              width: SIZE_CONTENT
+                              height: SIZE_CONTENT
+                              scrollable: false
+                              layout: { type: flex, flex_flow: COLUMN, flex_align_cross: CENTER, pad_row: 0 }
+                              widgets:
+                              - label: { text: "HEALTH", text_font: "${font_small}", text_color: "${c_muted}" }
+                              - label: { id: ft_health_big, text: "-", text_font: "${font_big}", text_color: "${c_accent}" }
+                          - obj:
+                              styles: bare
+                              width: SIZE_CONTENT
+                              height: SIZE_CONTENT
+                              scrollable: false
+                              layout: { type: flex, flex_flow: COLUMN, flex_align_cross: CENTER, pad_row: 0 }
+                              widgets:
+                              - label: { text: "OXYGEN", text_font: "${font_small}", text_color: "${c_muted}" }
+                              - label: { id: ft_oxygen_big, text: "-", text_font: "${font_big}", text_color: "${c_accent}" }
                       - obj:
                           styles: bare
                           width: 100%

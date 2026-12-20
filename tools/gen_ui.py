@@ -390,19 +390,38 @@ def drive_page():
 
 def foot_page():
     p = "ft"
-    on("state/health", label(f"{p}_health_big", f'return {DASH}x;'))
+    # Large health and oxygen: caption above value, whole numbers, so both fit side by side.
+    on("state/health", f"""      - lvgl.label.update:
+          id: {p}_health_big
+          text: !lambda |-
+            auto v = parse_number<float>(x);
+            if (!v.has_value()) return std::string("-");
+            char buf[8];
+            snprintf(buf, sizeof(buf), "%.0f", *v);
+            return std::string(buf);
+""")
     alert_colour("health", f"{p}_health_big")
     on("state/oxygen", label(f"{p}_oxygen_big", f'return {DASH}x + "%";'))
     alert_colour("oxygen", f"{p}_oxygen_big")
+
+    def stat(caption, id_):
+        return f"""- obj:
+    styles: bare
+    width: SIZE_CONTENT
+    height: SIZE_CONTENT
+    scrollable: false
+    layout: {{ type: flex, flex_flow: COLUMN, flex_align_cross: CENTER, pad_row: 0 }}
+    widgets:
+{indent(text(None, color="c_muted", value=caption) + text(id_, "font_big", "c_accent"), 4)}"""
+
     big = f"""- obj:
     styles: bare
     width: 100%
     height: SIZE_CONTENT
     scrollable: false
-    layout: {{ type: flex, flex_flow: ROW, flex_align_main: SPACE_AROUND, flex_align_cross: CENTER }}
+    layout: {{ type: flex, flex_flow: ROW, flex_align_main: SPACE_AROUND }}
     widgets:
-{indent(text(None, color="c_muted", value="HEALTH") + text(f"{p}_health_big", "font_big", "c_accent")
-        + text(None, color="c_muted", value="OXYGEN") + text(f"{p}_oxygen_big", "font_big", "c_accent"), 4)}"""
+{indent(stat("HEALTH", f"{p}_health_big") + stat("OXYGEN", f"{p}_oxygen_big"), 4)}"""
     body = title("VITALS") + big + vitals(p, VITALS[2:] + [("intoxication", "DRUGS", "")])
     main = box(panel(body, grow=5) + panel(title("ENVIRONMENT") + vitals(p, ENV), grow=4)
                + location_panel(p, wallet=True), grow=9)
