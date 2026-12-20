@@ -17,6 +17,7 @@ text_sensor:
     id: t_state_health
     topic: ${base}/state/health
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: ft_health_big
           text: !lambda 'return x == "none" ? std::string("-") : x;'
@@ -34,6 +35,7 @@ text_sensor:
     id: t_alert_health
     topic: ${base}/alert/health
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: ft_health_big
           text_color: !lambda |-
@@ -63,6 +65,7 @@ text_sensor:
     id: t_state_oxygen
     topic: ${base}/state/oxygen
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: ft_oxygen_big
           text: !lambda 'return x == "none" ? std::string("-") : x + "%";'
@@ -80,6 +83,7 @@ text_sensor:
     id: t_alert_oxygen
     topic: ${base}/alert/oxygen
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: ft_oxygen_big
           text_color: !lambda |-
@@ -109,6 +113,7 @@ text_sensor:
     id: t_state_player_name
     topic: ${base}/state/player_name
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: ft_pilot
           text: !lambda 'return x == "none" ? std::string("-") : x;'
@@ -123,6 +128,7 @@ text_sensor:
     id: t_state_body_temp
     topic: ${base}/state/body_temp
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: ft_body_temp
           text: !lambda 'return x == "none" ? std::string("-") : x + " C";'
@@ -137,6 +143,7 @@ text_sensor:
     id: t_alert_body_temp
     topic: ${base}/alert/body_temp
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: ft_body_temp
           text_color: !lambda |-
@@ -160,6 +167,7 @@ text_sensor:
     id: t_state_heart_rate
     topic: ${base}/state/heart_rate
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: ft_heart_rate
           text: !lambda 'return x == "none" ? std::string("-") : x + " BPM";'
@@ -174,6 +182,7 @@ text_sensor:
     id: t_state_hunger
     topic: ${base}/state/hunger
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: ft_hunger
           text: !lambda 'return x == "none" ? std::string("-") : x;'
@@ -188,6 +197,7 @@ text_sensor:
     id: t_state_thirst
     topic: ${base}/state/thirst
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: ft_thirst
           text: !lambda 'return x == "none" ? std::string("-") : x;'
@@ -202,6 +212,7 @@ text_sensor:
     id: t_state_intoxication
     topic: ${base}/state/intoxication
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: ft_intoxication
           text: !lambda 'return x == "none" ? std::string("-") : x;'
@@ -216,6 +227,7 @@ text_sensor:
     id: t_state_gravity
     topic: ${base}/state/gravity
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: ft_gravity
           text: !lambda 'return x == "none" ? std::string("-") : x + " G";'
@@ -227,6 +239,7 @@ text_sensor:
     id: t_state_pressure
     topic: ${base}/state/pressure
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: ft_pressure
           text: !lambda 'return x == "none" ? std::string("-") : x + " hPa";'
@@ -238,6 +251,7 @@ text_sensor:
     id: t_state_ext_temp
     topic: ${base}/state/ext_temp
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: ft_ext_temp
           text: !lambda 'return x == "none" ? std::string("-") : x + " C";'
@@ -249,6 +263,7 @@ text_sensor:
     id: t_alert_ext_temp
     topic: ${base}/alert/ext_temp
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: ft_ext_temp
           text_color: !lambda |-
@@ -266,6 +281,7 @@ text_sensor:
     id: t_state_ambient_radiation
     topic: ${base}/state/ambient_radiation
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: ft_ambient_radiation
           text: !lambda 'return x == "none" ? std::string("-") : x;'
@@ -277,6 +293,7 @@ text_sensor:
     id: t_alert_ambient_radiation
     topic: ${base}/alert/ambient_radiation
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: ft_ambient_radiation
           text_color: !lambda |-
@@ -294,6 +311,7 @@ text_sensor:
     id: t_state_breathable
     topic: ${base}/state/breathable
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: ft_breathable
           text: !lambda 'if (x == "ON") return std::string("YES"); if (x == "OFF") return std::string("NO"); return x == "none" ? std::string("-") : x;'
@@ -305,6 +323,7 @@ text_sensor:
     id: t_state_locomotion
     topic: ${base}/state/locomotion
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: ft_locomotion
           text: !lambda 'return x == "none" ? std::string("-") : x;'
@@ -314,6 +333,7 @@ text_sensor:
     id: t_state_location
     topic: ${base}/state/location
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: ft_where
           text: !lambda 'return x == "none" ? std::string("-") : x;'
@@ -331,6 +351,7 @@ text_sensor:
     id: t_state_location_system
     topic: ${base}/state/location_system
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: ft_where_system
           text: !lambda 'return x == "none" ? std::string("-") : x;'
@@ -348,6 +369,7 @@ text_sensor:
     id: t_state_jurisdiction
     topic: ${base}/state/jurisdiction
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: ft_where_law
           text: !lambda 'return x == "none" ? std::string("-") : x;'
@@ -365,6 +387,7 @@ text_sensor:
     id: t_state_crime_stat
     topic: ${base}/state/crime_stat
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: ft_where_cs
           text: !lambda 'return x == "none" ? std::string("-") : x;'
@@ -382,6 +405,7 @@ text_sensor:
     id: t_state_uec
     topic: ${base}/state/uec
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: ft_where_uec
           text: !lambda 'return x == "none" ? std::string("-") : x + " aUEC";'
@@ -399,6 +423,7 @@ text_sensor:
     id: t_state_veh_manufacturer
     topic: ${base}/state/veh_manufacturer
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: ft_mfr
           text: !lambda 'return x == "none" ? std::string("-") : x;'
@@ -413,6 +438,8 @@ text_sensor:
     id: t_state_veh_name
     topic: ${base}/state/veh_name
     on_value:
+      - lambda: 'id(last_rx) = millis();'
+      - lambda: 'if (x != "none") id(last_vehicle) = x;'
       - lvgl.label.update:
           id: ft_vehicle
           text: !lambda 'return x == "none" ? std::string("-") : x;'
@@ -427,6 +454,8 @@ text_sensor:
     id: t_bridge_status
     topic: ${base}/bridge/status
     on_value:
+      - lambda: 'id(last_rx) = millis();'
+      - lambda: 'id(link_status) = x;'
       - lvgl.label.update:
           id: ft_status
           text: !lambda 'return x == "online" ? std::string("") : x;'
@@ -441,6 +470,7 @@ text_sensor:
     id: t_state_armistice_zone
     topic: ${base}/state/armistice_zone
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.widget.update:
           id: ft_tile_armistice
           bg_color: !lambda |-
@@ -488,6 +518,7 @@ text_sensor:
     id: t_state_speed
     topic: ${base}/state/speed
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: fl_speed
           text: !lambda |-
@@ -509,6 +540,7 @@ text_sensor:
     id: t_state_alt
     topic: ${base}/state/alt
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: fl_alt
           text: !lambda 'return x == "none" ? std::string("-") : x + " m";'
@@ -517,6 +549,7 @@ text_sensor:
     id: t_state_radar_alt
     topic: ${base}/state/radar_alt
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: fl_radar_alt
           text: !lambda 'return x == "none" ? std::string("-") : x + " m";'
@@ -525,6 +558,7 @@ text_sensor:
     id: t_state_vsi
     topic: ${base}/state/vsi
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: fl_vsi
           text: !lambda 'return x == "none" ? std::string("-") : x + " m/s";'
@@ -533,6 +567,7 @@ text_sensor:
     id: t_state_heading
     topic: ${base}/state/heading
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: fl_heading
           text: !lambda 'return x == "none" ? std::string("-") : x + " deg";'
@@ -544,6 +579,7 @@ text_sensor:
     id: t_state_g_current
     topic: ${base}/state/g_current
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: fl_g_current
           text: !lambda 'return x == "none" ? std::string("-") : x + " G";'
@@ -552,6 +588,7 @@ text_sensor:
     id: t_state_g_max
     topic: ${base}/state/g_max
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: fl_g_max
           text: !lambda 'return x == "none" ? std::string("-") : x + " G";'
@@ -560,6 +597,7 @@ text_sensor:
     id: t_state_atmo_density
     topic: ${base}/state/atmo_density
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: fl_atmo_density
           text: !lambda 'return x == "none" ? std::string("-") : x + " kg/m3";'
@@ -568,6 +606,7 @@ text_sensor:
     id: t_state_master_mode
     topic: ${base}/state/master_mode
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: fl_master_mode
           text: !lambda 'return x == "none" ? std::string("-") : x;'
@@ -576,6 +615,7 @@ text_sensor:
     id: t_state_boost_reserves
     topic: ${base}/state/boost_reserves
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.bar.update:
           id: fl_bar_boost
           value: !lambda 'return parse_number<float>(x).value_or(0);'
@@ -587,6 +627,7 @@ text_sensor:
     id: t_state_qt_state
     topic: ${base}/state/qt_state
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: fl_qt
           text: !lambda 'return x == "none" ? std::string("-") : x;'
@@ -595,6 +636,7 @@ text_sensor:
     id: t_state_qt_dest
     topic: ${base}/state/qt_dest
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: fl_qt_dest
           text: !lambda 'return x == "none" ? std::string("-") : x;'
@@ -603,6 +645,7 @@ text_sensor:
     id: t_state_qt_dist
     topic: ${base}/state/qt_dist
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: fl_qt_dist
           text: !lambda 'return x == "none" ? std::string("-") : x + " m";'
@@ -611,6 +654,7 @@ text_sensor:
     id: t_state_qt_eta
     topic: ${base}/state/qt_eta
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: fl_qt_eta
           text: !lambda |-
@@ -624,6 +668,7 @@ text_sensor:
     id: t_state_qt_spool
     topic: ${base}/state/qt_spool
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.bar.update:
           id: fl_bar_qt_spool
           value: !lambda 'return parse_number<float>(x).value_or(0);'
@@ -632,6 +677,7 @@ text_sensor:
     id: t_state_qt_calib
     topic: ${base}/state/qt_calib
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.bar.update:
           id: fl_bar_qt_calib
           value: !lambda 'return parse_number<float>(x).value_or(0);'
@@ -640,6 +686,7 @@ text_sensor:
     id: t_state_qt_fuel
     topic: ${base}/state/qt_fuel
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.bar.update:
           id: fl_bar_qt_fuel
           value: !lambda 'return parse_number<float>(x).value_or(0);'
@@ -648,6 +695,7 @@ text_sensor:
     id: t_state_h2_fuel
     topic: ${base}/state/h2_fuel
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.bar.update:
           id: fl_bar_h2_fuel
           value: !lambda 'return parse_number<float>(x).value_or(0);'
@@ -659,6 +707,7 @@ text_sensor:
     id: t_state_shields
     topic: ${base}/state/shields
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: fl_lbl_shields
           text: !lambda 'return x == "none" ? std::string("-") : x + "%";'
@@ -774,6 +823,7 @@ text_sensor:
     id: t_state_shield_front
     topic: ${base}/state/shield_front
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - if:
           condition:
             lambda: 'return x == "none";'
@@ -831,6 +881,7 @@ text_sensor:
     id: t_state_shield_right
     topic: ${base}/state/shield_right
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - if:
           condition:
             lambda: 'return x == "none";'
@@ -888,6 +939,7 @@ text_sensor:
     id: t_state_shield_back
     topic: ${base}/state/shield_back
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - if:
           condition:
             lambda: 'return x == "none";'
@@ -945,6 +997,7 @@ text_sensor:
     id: t_state_shield_left
     topic: ${base}/state/shield_left
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - if:
           condition:
             lambda: 'return x == "none";'
@@ -1002,6 +1055,7 @@ text_sensor:
     id: t_state_hull
     topic: ${base}/state/hull
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: fl_hull
           text: !lambda 'return x == "none" ? std::string("-") : x + " %";'
@@ -1019,6 +1073,7 @@ text_sensor:
     id: t_state_crew_role
     topic: ${base}/state/crew_role
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: fl_role
           text: !lambda 'return x == "none" ? std::string("-") : x;'
@@ -1030,6 +1085,7 @@ text_sensor:
     id: t_state_seat_name
     topic: ${base}/state/seat_name
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: fl_seat
           text: !lambda 'return x == "none" ? std::string("-") : x;'
@@ -1041,6 +1097,7 @@ text_sensor:
     id: t_state_ifcs_core
     topic: ${base}/state/ifcs_core
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.widget.update:
           id: fl_tile_ifcs_core
           bg_color: !lambda |-
@@ -1060,6 +1117,7 @@ text_sensor:
     id: t_state_ifcs_stability
     topic: ${base}/state/ifcs_stability
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.widget.update:
           id: fl_tile_ifcs_stability
           bg_color: !lambda |-
@@ -1079,6 +1137,7 @@ text_sensor:
     id: t_state_ifcs_coupled
     topic: ${base}/state/ifcs_coupled
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.widget.update:
           id: fl_tile_ifcs_coupled
           bg_color: !lambda |-
@@ -1098,6 +1157,7 @@ text_sensor:
     id: t_state_ifcs_esp
     topic: ${base}/state/ifcs_esp
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.widget.update:
           id: fl_tile_ifcs_esp
           bg_color: !lambda |-
@@ -1117,6 +1177,7 @@ text_sensor:
     id: t_state_ifcs_gravity_comp
     topic: ${base}/state/ifcs_gravity_comp
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.widget.update:
           id: fl_tile_ifcs_gravity_comp
           bg_color: !lambda |-
@@ -1136,6 +1197,7 @@ text_sensor:
     id: t_state_ifcs_g_safe
     topic: ${base}/state/ifcs_g_safe
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.widget.update:
           id: fl_tile_ifcs_g_safe
           bg_color: !lambda |-
@@ -1155,6 +1217,7 @@ text_sensor:
     id: t_state_ifcs_cruise
     topic: ${base}/state/ifcs_cruise
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.widget.update:
           id: fl_tile_ifcs_cruise
           bg_color: !lambda |-
@@ -1174,6 +1237,7 @@ text_sensor:
     id: t_state_ifcs_speed_limiter
     topic: ${base}/state/ifcs_speed_limiter
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.widget.update:
           id: fl_tile_ifcs_speed_limiter
           bg_color: !lambda |-
@@ -1193,6 +1257,7 @@ text_sensor:
     id: t_state_ifcs_prox_assist
     topic: ${base}/state/ifcs_prox_assist
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.widget.update:
           id: fl_tile_ifcs_prox_assist
           bg_color: !lambda |-
@@ -1212,6 +1277,7 @@ text_sensor:
     id: t_state_ifcs_prox_assist_landing
     topic: ${base}/state/ifcs_prox_assist_landing
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.widget.update:
           id: fl_tile_ifcs_prox_assist_landing
           bg_color: !lambda |-
@@ -1231,6 +1297,7 @@ text_sensor:
     id: t_state_ifcs_wind_comp
     topic: ${base}/state/ifcs_wind_comp
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.widget.update:
           id: fl_tile_ifcs_wind_comp
           bg_color: !lambda |-
@@ -1250,6 +1317,7 @@ text_sensor:
     id: t_state_ifcs_command_behaviour
     topic: ${base}/state/ifcs_command_behaviour
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.widget.update:
           id: fl_tile_ifcs_command_behaviour
           bg_color: !lambda |-
@@ -1269,6 +1337,7 @@ text_sensor:
     id: t_state_gear
     topic: ${base}/state/gear
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lambda: 'id(mv_fl_tile_gear) = (x == "DEPLOYING" || x == "RETRACTING");'
       - lvgl.widget.update:
           id: fl_tile_gear
@@ -1292,6 +1361,7 @@ text_sensor:
     id: t_state_vtol
     topic: ${base}/state/vtol
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lambda: 'id(mv_fl_tile_vtol) = (x == "DEPLOYING" || x == "RETRACTING");'
       - lvgl.widget.update:
           id: fl_tile_vtol
@@ -1315,6 +1385,7 @@ text_sensor:
     id: t_state_transformation
     topic: ${base}/state/transformation
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lambda: 'id(mv_fl_tile_transformation) = (x == "DEPLOYING" || x == "RETRACTING");'
       - lvgl.widget.update:
           id: fl_tile_transformation
@@ -1338,6 +1409,7 @@ text_sensor:
     id: t_state_lights
     topic: ${base}/state/lights
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.widget.update:
           id: fl_tile_lights
           bg_color: !lambda |-
@@ -1371,6 +1443,7 @@ text_sensor:
     id: t_state_doors_open
     topic: ${base}/state/doors_open
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.widget.update:
           id: fl_tile_doors_open
           bg_color: !lambda |-
@@ -1404,6 +1477,7 @@ text_sensor:
     id: t_state_doors_lock
     topic: ${base}/state/doors_lock
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.widget.update:
           id: fl_tile_doors_lock
           bg_color: !lambda |-
@@ -1437,6 +1511,7 @@ text_sensor:
     id: t_state_light_amp
     topic: ${base}/state/light_amp
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.widget.update:
           id: fl_tile_light_amp
           bg_color: !lambda |-
@@ -1470,6 +1545,7 @@ text_sensor:
     id: t_state_is_landed
     topic: ${base}/state/is_landed
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.widget.update:
           id: fl_tile_is_landed
           bg_color: !lambda |-
@@ -1489,6 +1565,7 @@ text_sensor:
     id: t_state_master_spooled
     topic: ${base}/state/master_spooled
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.widget.update:
           id: fl_tile_master_spooled
           bg_color: !lambda |-
@@ -1508,6 +1585,7 @@ text_sensor:
     id: t_state_boost_engaged
     topic: ${base}/state/boost_engaged
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.widget.update:
           id: fl_tile_boost_engaged
           bg_color: !lambda |-
@@ -1541,6 +1619,7 @@ text_sensor:
     id: t_state_pwr_all
     topic: ${base}/state/pwr_all
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.widget.update:
           id: fl_tile_pwr_all
           bg_color: !lambda |-
@@ -1574,6 +1653,7 @@ text_sensor:
     id: t_state_pwr_engines
     topic: ${base}/state/pwr_engines
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.widget.update:
           id: fl_tile_pwr_engines
           bg_color: !lambda |-
@@ -1607,6 +1687,7 @@ text_sensor:
     id: t_state_pwr_weapons
     topic: ${base}/state/pwr_weapons
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.widget.update:
           id: fl_tile_pwr_weapons
           bg_color: !lambda |-
@@ -1640,6 +1721,7 @@ text_sensor:
     id: t_state_pwr_shields
     topic: ${base}/state/pwr_shields
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.widget.update:
           id: fl_tile_pwr_shields
           bg_color: !lambda |-
@@ -1673,6 +1755,7 @@ text_sensor:
     id: t_state_pwr_plants
     topic: ${base}/state/pwr_plants
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.widget.update:
           id: fl_tile_pwr_plants
           bg_color: !lambda |-
@@ -1692,6 +1775,7 @@ text_sensor:
     id: t_state_pwr_coolers
     topic: ${base}/state/pwr_coolers
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.widget.update:
           id: fl_tile_pwr_coolers
           bg_color: !lambda |-
@@ -1711,6 +1795,7 @@ text_sensor:
     id: t_state_pwr_life_support
     topic: ${base}/state/pwr_life_support
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.widget.update:
           id: fl_tile_pwr_life_support
           bg_color: !lambda |-
@@ -1730,6 +1815,7 @@ text_sensor:
     id: t_state_pwr_gravity_gen
     topic: ${base}/state/pwr_gravity_gen
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.widget.update:
           id: fl_tile_pwr_gravity_gen
           bg_color: !lambda |-
@@ -1749,6 +1835,7 @@ text_sensor:
     id: t_state_pwr_sensors
     topic: ${base}/state/pwr_sensors
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.widget.update:
           id: fl_tile_pwr_sensors
           bg_color: !lambda |-
@@ -1768,6 +1855,7 @@ text_sensor:
     id: t_state_pwr_shield_emitters
     topic: ${base}/state/pwr_shield_emitters
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.widget.update:
           id: fl_tile_pwr_shield_emitters
           bg_color: !lambda |-
@@ -1787,6 +1875,7 @@ text_sensor:
     id: t_state_wpn_gimbal
     topic: ${base}/state/wpn_gimbal
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.widget.update:
           id: fl_tile_wpn_gimbal
           bg_color: !lambda |-
@@ -1820,6 +1909,7 @@ text_sensor:
     id: t_state_wpn_stagger
     topic: ${base}/state/wpn_stagger
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.widget.update:
           id: fl_tile_wpn_stagger
           bg_color: !lambda |-
@@ -1853,6 +1943,7 @@ text_sensor:
     id: t_state_wpn_prec_lines
     topic: ${base}/state/wpn_prec_lines
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.widget.update:
           id: fl_tile_wpn_prec_lines
           bg_color: !lambda |-
@@ -1886,6 +1977,7 @@ text_sensor:
     id: t_state_wpn_single_pip
     topic: ${base}/state/wpn_single_pip
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.widget.update:
           id: fl_tile_wpn_single_pip
           bg_color: !lambda |-
@@ -1919,6 +2011,7 @@ text_sensor:
     id: t_state_wpn_lag_pip
     topic: ${base}/state/wpn_lag_pip
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.widget.update:
           id: fl_tile_wpn_lag_pip
           bg_color: !lambda |-
@@ -1952,6 +2045,7 @@ text_sensor:
     id: t_state_wpn_pip_fade
     topic: ${base}/state/wpn_pip_fade
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.widget.update:
           id: fl_tile_wpn_pip_fade
           bg_color: !lambda |-
@@ -1985,6 +2079,7 @@ text_sensor:
     id: t_state_wpn_magnified
     topic: ${base}/state/wpn_magnified
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.widget.update:
           id: fl_tile_wpn_magnified
           bg_color: !lambda |-
@@ -2018,6 +2113,7 @@ text_sensor:
     id: t_state_wpn_ready_count
     topic: ${base}/state/wpn_ready_count
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: fl_wpn_ready_count
           text: !lambda 'return x == "none" ? std::string("-") : x;'
@@ -2029,6 +2125,7 @@ text_sensor:
     id: t_state_wpn_total_count
     topic: ${base}/state/wpn_total_count
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: fl_wpn_total_count
           text: !lambda 'return x == "none" ? std::string("-") : x;'
@@ -2040,6 +2137,7 @@ text_sensor:
     id: t_state_wpn_decoys
     topic: ${base}/state/wpn_decoys
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: fl_wpn_decoys
           text: !lambda 'return x == "none" ? std::string("-") : x;'
@@ -2051,6 +2149,7 @@ text_sensor:
     id: t_state_wpn_noise
     topic: ${base}/state/wpn_noise
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: fl_wpn_noise
           text: !lambda 'return x == "none" ? std::string("-") : x;'
@@ -2062,6 +2161,7 @@ text_sensor:
     id: t_state_wpn_preset_name
     topic: ${base}/state/wpn_preset_name
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: fl_wpn_preset_name
           text: !lambda 'return x == "none" ? std::string("-") : x;'
@@ -2073,6 +2173,7 @@ text_sensor:
     id: t_state_ann_pwr
     topic: ${base}/state/ann_pwr
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.widget.update:
           id: fl_ann_pwr
           bg_color: !lambda |-
@@ -2112,6 +2213,7 @@ text_sensor:
     id: t_state_ann_wpn
     topic: ${base}/state/ann_wpn
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.widget.update:
           id: fl_ann_wpn
           bg_color: !lambda |-
@@ -2151,6 +2253,7 @@ text_sensor:
     id: t_state_ann_thr
     topic: ${base}/state/ann_thr
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.widget.update:
           id: fl_ann_thr
           bg_color: !lambda |-
@@ -2190,6 +2293,7 @@ text_sensor:
     id: t_state_ann_shld
     topic: ${base}/state/ann_shld
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.widget.update:
           id: fl_ann_shld
           bg_color: !lambda |-
@@ -2229,6 +2333,7 @@ text_sensor:
     id: t_state_ann_cool
     topic: ${base}/state/ann_cool
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.widget.update:
           id: fl_ann_cool
           bg_color: !lambda |-
@@ -2268,6 +2373,7 @@ text_sensor:
     id: t_state_ann_qdrv
     topic: ${base}/state/ann_qdrv
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.widget.update:
           id: fl_ann_qdrv
           bg_color: !lambda |-
@@ -2307,6 +2413,7 @@ text_sensor:
     id: t_state_ann_radr
     topic: ${base}/state/ann_radr
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.widget.update:
           id: fl_ann_radr
           bg_color: !lambda |-
@@ -2346,6 +2453,7 @@ text_sensor:
     id: t_state_ann_prox
     topic: ${base}/state/ann_prox
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.widget.update:
           id: fl_ann_prox
           bg_color: !lambda |-
@@ -2385,6 +2493,7 @@ text_sensor:
     id: t_state_ann_hit
     topic: ${base}/state/ann_hit
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.widget.update:
           id: fl_ann_hit
           bg_color: !lambda |-
@@ -2424,6 +2533,7 @@ text_sensor:
     id: t_state_ann_misl
     topic: ${base}/state/ann_misl
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.widget.update:
           id: fl_ann_misl
           bg_color: !lambda |-
@@ -2463,27 +2573,38 @@ text_sensor:
     id: t_state_veh_type
     topic: ${base}/state/veh_type
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - script.execute: choose_page
 
+
+# Page choice, a display update only (nothing is sent to the game): no link -> offline;
+# seated in a spaceship -> flight; seated in a ground vehicle, grav-lev or boat -> driving;
+# anything else (on foot, EVA, no data) -> on foot.
 script:
   - id: choose_page
     then:
       - if:
           condition:
-            lambda: 'return id(t_state_locomotion).state == "SEATED" && id(t_state_veh_type).state == "SPACESHIP";'
+            lambda: 'return !id(link_up);'
           then:
-            - lvgl.page.show: page_flight
+            - lvgl.page.show: page_offline
           else:
             - if:
                 condition:
-                  lambda: |-
-                    const auto &t = id(t_state_veh_type).state;
-                    return id(t_state_locomotion).state == "SEATED" &&
-                           (t == "GROUND" || t == "GRAVLEV" || t == "BOAT");
+                  lambda: 'return id(t_state_locomotion).state == "SEATED" && id(t_state_veh_type).state == "SPACESHIP";'
                 then:
-                  - lvgl.page.show: page_drive
+                  - lvgl.page.show: page_flight
                 else:
-                  - lvgl.page.show: page_foot
+                  - if:
+                      condition:
+                        lambda: |-
+                          const auto &t = id(t_state_veh_type).state;
+                          return id(t_state_locomotion).state == "SEATED" &&
+                                 (t == "GROUND" || t == "GRAVLEV" || t == "BOAT");
+                      then:
+                        - lvgl.page.show: page_drive
+                      else:
+                        - lvgl.page.show: page_foot
 
 lvgl:
   default_font: ${font_small}

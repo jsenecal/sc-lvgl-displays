@@ -53,6 +53,12 @@ bridge status.
 **Compact layout:** vehicle name and status, the shield gauge, hull, quantum state and ETA, and
 two buttons: GEAR and LIGHTS.
 
+**Offline page (every screen):** shown at boot and when the link is down: after 60 s without
+a message, or 60 s of a bridge status other than online. It shows what is missing (Wi-Fi, the
+broker, the bridge or the game), the last data received, the last vehicle and the uptime. When
+the link returns, the screen goes back to the page for the situation. It is one package,
+`common/offline.yaml`, included by every device file.
+
 **Design:** amber on warm black. Amber fill means on, an outline means off or normal, orange is
 a caution and red only a major warning. Labels are Rajdhani and big numbers Share Tech Mono
 (fetched from Google Fonts at build time). The shield gauge is a ring of four segments, front on

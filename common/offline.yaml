@@ -1,0 +1,165 @@
+# Offline page, shared by every screen: shown at boot and whenever the link to the game is
+# down. The link is up when the bridge says "online" and messages keep coming (the bridge
+# republishes its whole state continuously, so silence means it or the broker is gone). It
+# goes down after 60 s of silence, or 60 s of any other bridge status (game_offline,
+# auth_failed, offline), so a short blip doesn't flash this page.
+#
+# The screen's ui file feeds it (tools/lvgl_common.py, link_hooks): every message stamps
+# last_rx, sc/bridge/status sets link_status, the vehicle name sets last_vehicle. It must also
+# define the script choose_page, showing page_offline while link_up is false. Changing page is a
+# display update only; nothing is sent to the game.
+#
+# Needs the substitutions font_small and font_big; offline_width sets the width of the status
+# panel.
+
+substitutions:
+  offline_width: 60%
+
+globals:
+  - id: last_rx
+    type: uint32_t
+    initial_value: "0"
+  - id: link_status
+    type: std::string
+    initial_value: '""'
+  - id: last_vehicle
+    type: std::string
+    initial_value: '"-"'
+  - id: not_online_since
+    type: uint32_t
+    initial_value: "0"
+  - id: link_up
+    type: bool
+    initial_value: "false"
+  - id: link_checked
+    type: bool
+    initial_value: "false"
+
+interval:
+  - interval: 1s
+    then:
+      - lambda: |-
+          const uint32_t now = millis();
+          const bool online = id(link_status) == "online";
+          const bool fresh = id(last_rx) != 0 && now - id(last_rx) < 60000;
+          if (online) id(not_online_since) = 0;
+          else if (id(not_online_since) == 0) id(not_online_since) = now;
+          bool up = id(link_up);
+          if (!up && online && fresh) up = true;
+          if (up && (!fresh || (!online && now - id(not_online_since) >= 60000))) up = false;
+          // The first check after boot always picks the page, whatever page LVGL started on.
+          if (up != id(link_up) || !id(link_checked)) {
+            id(link_up) = up;
+            id(link_checked) = true;
+            id(choose_page).execute();
+          }
+      - lvgl.label.update:
+          id: off_headline
+          text: !lambda |-
+            const auto &s = id(link_status);
+            if (!network::is_connected()) return std::string("NO WI-FI");
+            if (!id(mqtt_client).is_connected()) return std::string("NO BROKER");
+            if (s == "game_offline") return std::string("WAITING FOR GAME");
+            if (s == "auth_failed") return std::string("BRIDGE AUTH FAILED");
+            if (id(last_rx) == 0 || s.empty() || s == "offline") return std::string("WAITING FOR BRIDGE");
+            if (s == "online") return std::string("CONNECTING");
+            return s;
+      - lvgl.label.update:
+          id: off_wifi
+          text: !lambda 'return network::is_connected() ? std::string("CONNECTED") : std::string("DOWN");'
+      - lvgl.label.update:
+          id: off_broker
+          text: !lambda 'return id(mqtt_client).is_connected() ? std::string("CONNECTED") : std::string("DOWN");'
+      - lvgl.label.update:
+          id: off_bridge
+          text: !lambda 'return id(link_status).empty() ? std::string("-") : id(link_status);'
+      - lvgl.label.update:
+          id: off_last
+          text: !lambda |-
+            if (id(last_rx) == 0) return std::string("NEVER");
+            uint32_t s = (millis() - id(last_rx)) / 1000;
+            char buf[24];
+            if (s < 120) snprintf(buf, sizeof(buf), "%u S AGO", (unsigned) s);
+            else snprintf(buf, sizeof(buf), "%u MIN AGO", (unsigned) (s / 60));
+            return std::string(buf);
+      - lvgl.label.update:
+          id: off_vehicle
+          text: !lambda 'return id(last_vehicle);'
+      - lvgl.label.update:
+          id: off_uptime
+          text: !lambda |-
+            uint32_t m = millis() / 60000;
+            char buf[24];
+            snprintf(buf, sizeof(buf), "%uh %02um", (unsigned) (m / 60), (unsigned) (m % 60));
+            return std::string(buf);
+
+lvgl:
+  pages:
+    - id: page_offline
+      bg_color: ${c_bg}
+      pad_all: 16
+      scrollable: false
+      layout:
+        type: flex
+        flex_flow: COLUMN
+        flex_align_main: CENTER
+        flex_align_cross: CENTER
+        pad_row: 20
+      widgets:
+        - label: { text: "SC COCKPIT", text_font: "${font_small}", text_color: "${c_accent}" }
+        - label: { id: off_headline, text: "STARTING", text_font: "${font_big}", text_color: "${c_accent}", text_align: CENTER }
+        - obj:
+            width: ${offline_width}
+            height: SIZE_CONTENT
+            scrollable: false
+            bg_color: ${c_panel}
+            bg_opa: COVER
+            border_color: ${c_frame}
+            border_width: 1
+            radius: 6
+            pad_all: 12
+            layout: { type: flex, flex_flow: COLUMN, pad_row: 8 }
+            widgets:
+              - obj: &row
+                  width: 100%
+                  height: SIZE_CONTENT
+                  bg_opa: TRANSP
+                  border_width: 0
+                  pad_all: 0
+                  scrollable: false
+                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN }
+                  widgets:
+                    - label: { text: "WI-FI", text_font: "${font_small}", text_color: "${c_muted}" }
+                    - label: { id: off_wifi, text: "-", text_font: "${font_small}", text_color: "${c_text}" }
+              - obj:
+                  <<: *row
+                  widgets:
+                    - label: { text: "BROKER", text_font: "${font_small}", text_color: "${c_muted}" }
+                    - label: { id: off_broker, text: "-", text_font: "${font_small}", text_color: "${c_text}" }
+              - obj:
+                  <<: *row
+                  widgets:
+                    - label: { text: "BRIDGE", text_font: "${font_small}", text_color: "${c_muted}" }
+                    - label: { id: off_bridge, text: "-", text_font: "${font_small}", text_color: "${c_text}" }
+              - obj:
+                  <<: *row
+                  widgets:
+                    - label: { text: "LAST DATA", text_font: "${font_small}", text_color: "${c_muted}" }
+                    - label: { id: off_last, text: "-", text_font: "${font_small}", text_color: "${c_text}" }
+              - obj:
+                  <<: *row
+                  widgets:
+                    - label: { text: "LAST VEHICLE", text_font: "${font_small}", text_color: "${c_muted}" }
+                    - label: { id: off_vehicle, text: "-", text_font: "${font_small}", text_color: "${c_text}" }
+              - obj:
+                  <<: *row
+                  widgets:
+                    - label: { text: "UPTIME", text_font: "${font_small}", text_color: "${c_muted}" }
+                    - label: { id: off_uptime, text: "-", text_font: "${font_small}", text_color: "${c_text}" }
+        - label:
+            text: "Start Star Citizen with telemetry on, and the bridge."
+            text_font: ${font_small}
+            text_color: ${c_muted}
+            width: ${offline_width}
+            long_mode: WRAP
+            text_align: CENTER

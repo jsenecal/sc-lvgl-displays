@@ -10,6 +10,8 @@ text_sensor:
     id: veh_name
     topic: ${base}/state/veh_name
     on_value:
+      - lambda: 'id(last_rx) = millis();'
+      - lambda: 'if (x != "none") id(last_vehicle) = x;'
       - lvgl.label.update:
           id: c_name
           text: !lambda 'return x == "none" ? std::string("-") : x;'
@@ -18,6 +20,8 @@ text_sensor:
     id: bridge_status
     topic: ${base}/bridge/status
     on_value:
+      - lambda: 'id(last_rx) = millis();'
+      - lambda: 'id(link_status) = x;'
       - lvgl.label.update:
           id: c_status
           text: !lambda 'return x == "online" ? std::string("LINK OK") : x;'
@@ -29,6 +33,7 @@ text_sensor:
     id: armistice_zone
     topic: ${base}/state/armistice_zone
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - if:
           condition:
             lambda: 'return x == "ON";'
@@ -41,6 +46,7 @@ text_sensor:
     id: shields
     topic: ${base}/state/shields
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: c_lbl_shields
           text: !lambda 'return x == "none" ? std::string("-") : x + "%";'
@@ -101,6 +107,7 @@ text_sensor:
     id: shield_front
     topic: ${base}/state/shield_front
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - if:
           condition:
             lambda: 'return x == "none";'
@@ -132,6 +139,7 @@ text_sensor:
     id: shield_right
     topic: ${base}/state/shield_right
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - if:
           condition:
             lambda: 'return x == "none";'
@@ -163,6 +171,7 @@ text_sensor:
     id: shield_back
     topic: ${base}/state/shield_back
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - if:
           condition:
             lambda: 'return x == "none";'
@@ -194,6 +203,7 @@ text_sensor:
     id: shield_left
     topic: ${base}/state/shield_left
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - if:
           condition:
             lambda: 'return x == "none";'
@@ -225,6 +235,7 @@ text_sensor:
     id: hull
     topic: ${base}/state/hull
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.bar.update:
           id: c_bar_hull
           value: !lambda 'return parse_number<float>(x).value_or(0);'
@@ -243,6 +254,7 @@ text_sensor:
     id: qt_state
     topic: ${base}/state/qt_state
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: c_qt
           text: !lambda 'return x == "none" ? std::string("-") : x;'
@@ -251,6 +263,7 @@ text_sensor:
     id: qt_eta
     topic: ${base}/state/qt_eta
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: c_eta
           text: !lambda |-
@@ -264,6 +277,7 @@ text_sensor:
     id: gear
     topic: ${base}/state/gear
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lambda: 'id(mv_c_btn_gear) = (x == "DEPLOYING" || x == "RETRACTING");'
       - lvgl.widget.update:
           id: c_btn_gear
@@ -284,10 +298,24 @@ text_sensor:
     id: lights
     topic: ${base}/state/lights
     on_value:
+      - lambda: 'id(last_rx) = millis();'
       - lvgl.widget.update:
           id: c_btn_lights
           state:
             checked: !lambda 'return x == "ON";'
+
+# Page choice, a display update only (nothing is sent to the game): no link -> offline;
+# otherwise the cockpit page.
+script:
+  - id: choose_page
+    then:
+      - if:
+          condition:
+            lambda: 'return !id(link_up);'
+          then:
+            - lvgl.page.show: page_offline
+          else:
+            - lvgl.page.show: cockpit
 
 lvgl:
   default_font: ${font_small}

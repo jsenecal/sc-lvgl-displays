@@ -6,7 +6,7 @@ import re
 from collections import defaultdict
 from pathlib import Path
 
-from lvgl_common import FACES, ann_paint, blink_yaml, face_update, flag_paint, shield_gauge, speed_text, total_update
+from lvgl_common import choose_page_yaml, link_hooks, FACES, ann_paint, blink_yaml, face_update, flag_paint, shield_gauge, speed_text, total_update
 
 ACTIONS = defaultdict(list)   # topic -> list of YAML action blocks (6-space indented)
 ORDER = []
@@ -337,7 +337,25 @@ for t in ORDER:
     id: {sid}
     topic: ${{base}}/{t}
     on_value:
-{"".join(ACTIONS[t])}""")
+{link_hooks(t)}{"".join(ACTIONS[t])}""")
+
+CHOOSE = choose_page_yaml("""- if:
+    condition:
+      lambda: 'return id(t_state_locomotion).state == "SEATED" && id(t_state_veh_type).state == "SPACESHIP";'
+    then:
+      - lvgl.page.show: page_flight
+    else:
+      - if:
+          condition:
+            lambda: |-
+              const auto &t = id(t_state_veh_type).state;
+              return id(t_state_locomotion).state == "SEATED" &&
+                     (t == "GROUND" || t == "GRAVLEV" || t == "BOAT");
+          then:
+            - lvgl.page.show: page_drive
+          else:
+            - lvgl.page.show: page_foot
+""", "# seated in a spaceship -> flight; seated in a ground vehicle, grav-lev or boat -> driving;\n# anything else (on foot, EVA, no data) -> on foot.")
 
 doc = f"""# Complete HUD for the 10.1" (1280x800, landscape), with one page per situation, chosen
 # automatically: FLIGHT (seated in a spaceship), DRIVING (seated in a ground vehicle, grav-lev
@@ -355,26 +373,7 @@ doc = f"""# Complete HUD for the 10.1" (1280x800, landscape), with one page per 
 
 text_sensor:
 {chr(10).join(sensors)}
-script:
-  - id: choose_page
-    then:
-      - if:
-          condition:
-            lambda: 'return id(t_state_locomotion).state == "SEATED" && id(t_state_veh_type).state == "SPACESHIP";'
-          then:
-            - lvgl.page.show: page_flight
-          else:
-            - if:
-                condition:
-                  lambda: |-
-                    const auto &t = id(t_state_veh_type).state;
-                    return id(t_state_locomotion).state == "SEATED" &&
-                           (t == "GROUND" || t == "GRAVLEV" || t == "BOAT");
-                then:
-                  - lvgl.page.show: page_drive
-                else:
-                  - lvgl.page.show: page_foot
-
+{CHOOSE}
 lvgl:
   default_font: ${{font_small}}
   style_definitions:

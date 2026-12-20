@@ -288,3 +288,33 @@ def speed_text(label_id):
 def title(text):
     """A panel's title: amber, small, at the top."""
     return f"- label: {{ text: \"{text}\", text_color: ${{c_accent}} }}\n"
+
+
+# The offline page (common/offline.yaml) is fed from the screen's subscriptions: every message
+# stamps last_rx, the bridge status and the vehicle name are kept for the page.
+def link_hooks(topic):
+    """Actions for the start of a topic's on_value."""
+    out = "      - lambda: 'id(last_rx) = millis();'\n"
+    if topic == "bridge/status":
+        out += "      - lambda: 'id(link_status) = x;'\n"
+    if topic == "state/veh_name":
+        out += "      - lambda: 'if (x != \"none\") id(last_vehicle) = x;'\n"
+    return out
+
+
+def choose_page_yaml(rule, comment):
+    """The script choose_page: page_offline while the link is down (common/offline.yaml), else
+    `rule` (actions, unindented). Changing page is a display update only."""
+    return f"""
+# Page choice, a display update only (nothing is sent to the game): no link -> offline;
+{comment}
+script:
+  - id: choose_page
+    then:
+      - if:
+          condition:
+            lambda: 'return !id(link_up);'
+          then:
+            - lvgl.page.show: page_offline
+          else:
+{indent_(rule, 12)}"""

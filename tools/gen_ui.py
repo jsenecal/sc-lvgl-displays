@@ -5,7 +5,7 @@ Run from anywhere: python3 tools/gen_ui.py
 import re
 from pathlib import Path
 
-from lvgl_common import BLINKERS, FACES, STYLES, ann_paint, blink_paint, blink_yaml, face_update, flag_paint, shield_gauge, speed_text, title, total_update
+from lvgl_common import BLINKERS, choose_page_yaml, link_hooks, FACES, STYLES, ann_paint, blink_paint, blink_yaml, face_update, flag_paint, shield_gauge, speed_text, title, total_update
 
 UI = Path(__file__).resolve().parent.parent / "ui"
 DASH = 'x == "none" ? std::string("-") : '
@@ -48,7 +48,7 @@ def text_sensors():
     id: {sensor_id(t)}
     topic: ${{base}}/{t}
     on_value:
-{"".join(a)}""" for t, a in SUBS.items())
+{link_hooks(t)}{"".join(a)}""" for t, a in SUBS.items())
 
 
 def label(id_, expr):
@@ -469,30 +469,23 @@ def foot_page():
     return ("page_foot", header(p, name_field="player_name", location=False) + main + box(buttons, grow=2))
 
 
-CHOOSE_PAGE = """
-# Page choice, a display update only (nothing is sent to the game): seated in a spaceship ->
-# flight; seated in a ground vehicle, grav-lev or boat -> driving; anything else (on foot, EVA,
-# no data) -> on foot. Same rule as ui/hud.yaml.
-script:
-  - id: choose_page
+CHOOSE_PAGE = choose_page_yaml("""- if:
+    condition:
+      lambda: 'return id(locomotion).state == "SEATED" && id(veh_type).state == "SPACESHIP";'
     then:
+      - lvgl.page.show: page_flight
+    else:
       - if:
           condition:
-            lambda: 'return id(locomotion).state == "SEATED" && id(veh_type).state == "SPACESHIP";'
+            lambda: |-
+              const auto &t = id(veh_type).state;
+              return id(locomotion).state == "SEATED" &&
+                     (t == "GROUND" || t == "GRAVLEV" || t == "BOAT");
           then:
-            - lvgl.page.show: page_flight
+            - lvgl.page.show: page_drive
           else:
-            - if:
-                condition:
-                  lambda: |-
-                    const auto &t = id(veh_type).state;
-                    return id(locomotion).state == "SEATED" &&
-                           (t == "GROUND" || t == "GRAVLEV" || t == "BOAT");
-                then:
-                  - lvgl.page.show: page_drive
-                else:
-                  - lvgl.page.show: page_foot
-"""
+            - lvgl.page.show: page_foot
+""", "# seated in a spaceship -> flight; seated in a ground vehicle, grav-lev or boat -> driving;\n# anything else (on foot, EVA, no data) -> on foot.")
 
 
 def full():
@@ -501,8 +494,8 @@ def full():
     screens = [flight_page(), drive_page(), foot_page()]
     for t in ("state/locomotion", "state/veh_type"):
         on(t, "      - script.execute: choose_page\n")
-    title_ = ("Full cockpit, landscape: 7\" (1024x600). Design E. Three pages, chosen automatically: "
-              "FLIGHT, DRIVING and ON FOOT.")
+    title_ = ("Full cockpit, landscape: 7\" (1024x600). Design E. Pages chosen automatically: "
+              "OFFLINE (at boot and with no link), FLIGHT, DRIVING and ON FOOT.")
     return (HEADER.format(title=title_) + text_sensors() + CHOOSE_PAGE
             + pages(screens, 10, 8) + blink_yaml())
 
@@ -524,6 +517,7 @@ def compact():
     buttons = box(button(p, "gear", "GEAR", "v_toggle_landing_system") + button(p, "lights", "LIGHTS", "v_lights"))
     title_ = "Compact cockpit, portrait: 4.3\" (480x800). Design E: shields, hull, quantum, gear and lights."
     return (HEADER.format(title=title_) + text_sensors()
+            + choose_page_yaml("- lvgl.page.show: cockpit\n", "# otherwise the cockpit page.")
             + pages([("cockpit", head + shields + quantum + buttons)], 16, 12) + blink_yaml())
 
 

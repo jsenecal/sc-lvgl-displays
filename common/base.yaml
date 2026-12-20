@@ -43,6 +43,7 @@ wifi:
 
 # Telemetry comes straight from the bridge's retained topics, not through Home Assistant.
 mqtt:
+  id: mqtt_client
   broker: !secret mqtt_broker
   username: !secret mqtt_username
   password: !secret mqtt_password

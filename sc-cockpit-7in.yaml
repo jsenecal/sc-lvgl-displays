@@ -11,6 +11,7 @@ substitutions:
 packages:
   base: !include common/base.yaml
   board: !include boards/guition-jc1060p470.yaml
+  offline: !include common/offline.yaml
   ui: !include ui/full.yaml
 
 # Design E: Rajdhani for labels, Share Tech Mono for the big numbers (downloaded at build time).
