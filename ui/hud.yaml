@@ -296,10 +296,10 @@ text_sensor:
     on_value:
       - lvgl.label.update:
           id: ft_breathable
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda 'if (x == "ON") return std::string("YES"); if (x == "OFF") return std::string("NO"); return x == "none" ? std::string("-") : x;'
       - lvgl.label.update:
           id: fl_breathable
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda 'if (x == "ON") return std::string("YES"); if (x == "OFF") return std::string("NO"); return x == "none" ? std::string("-") : x;'
 
   - platform: mqtt_subscribe
     id: t_state_locomotion

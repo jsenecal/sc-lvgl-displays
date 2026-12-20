@@ -1918,14 +1918,7 @@ text_sensor:
     on_value:
       - lvgl.label.update:
           id: ft_breathable
-          text: !lambda |-
-            if (x == "none") return std::string("-");
-            std::string v = x;
-            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
-              while (v.back() == '0') v.pop_back();
-              if (v.back() == '.') v.pop_back();
-            }
-            return v;
+          text: !lambda 'if (x == "ON") return std::string("YES"); if (x == "OFF") return std::string("NO"); return x == "none" ? std::string("-") : x;'
 
   - platform: mqtt_subscribe
     id: uec

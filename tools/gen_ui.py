@@ -103,9 +103,17 @@ def number(label_id, suffix=""):
 """
 
 
+# Fields read as a yes/no question rather than a switch.
+YES_NO = {"breathable"}
+YES_NO_EXPR = 'if (x == "ON") return std::string("YES"); if (x == "OFF") return std::string("NO"); return x == "none" ? std::string("-") : x;'
+
+
 def value(p, field, caption, unit=""):
     """A caption/value row, kept up to date from the field's topic."""
-    on(f"state/{field}", number(f"{p}_{field}", f" {unit}" if unit else ""))
+    if field in YES_NO:
+        on(f"state/{field}", label(f"{p}_{field}", YES_NO_EXPR))
+    else:
+        on(f"state/{field}", number(f"{p}_{field}", f" {unit}" if unit else ""))
     if field in ALERTS:
         alert_colour(field, f"{p}_{field}")
     return row_kv(caption, f"{p}_{field}")

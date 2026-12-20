@@ -184,7 +184,10 @@ ALERTS = {"health", "oxygen", "body_temp", "ext_temp", "ambient_radiation"}
 def rows(p, fields):
     out = ""
     for f, cap, unit in fields:
-        text_value(f, f"{p}_{f}", unit)
+        if f == "breathable":  # a yes/no question, not a switch
+            on(f"state/{f}", set_text(f"{p}_{f}", 'if (x == "ON") return std::string("YES"); if (x == "OFF") return std::string("NO"); return x == "none" ? std::string("-") : x;'))
+        else:
+            text_value(f, f"{p}_{f}", unit)
         if f in ALERTS:
             alert_colour(f, f"{p}_{f}")
         out += row(cap, f"{p}_{f}")
