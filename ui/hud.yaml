@@ -458,13 +458,25 @@ text_sensor:
       - lambda: 'id(link_status) = x;'
       - lvgl.label.update:
           id: ft_status
-          text: !lambda 'return x == "online" ? std::string("") : x;'
+          text: !lambda 'return link_text(x);'
+          text_color: !lambda 'return link_level(x) == 0 ? lv_color_hex(${c_muted}) : link_level(x) == 1 ? lv_color_hex(${c_warn}) : lv_color_hex(${c_bad});'
+      - lvgl.widget.update:
+          id: ft_link_dot
+          bg_color: !lambda 'return link_level(x) == 0 ? lv_color_hex(${c_accent}) : link_level(x) == 1 ? lv_color_hex(${c_warn}) : lv_color_hex(${c_bad});'
       - lvgl.label.update:
           id: fl_status
-          text: !lambda 'return x == "online" ? std::string("") : x;'
+          text: !lambda 'return link_text(x);'
+          text_color: !lambda 'return link_level(x) == 0 ? lv_color_hex(${c_muted}) : link_level(x) == 1 ? lv_color_hex(${c_warn}) : lv_color_hex(${c_bad});'
+      - lvgl.widget.update:
+          id: fl_link_dot
+          bg_color: !lambda 'return link_level(x) == 0 ? lv_color_hex(${c_accent}) : link_level(x) == 1 ? lv_color_hex(${c_warn}) : lv_color_hex(${c_bad});'
       - lvgl.label.update:
           id: dr_status
-          text: !lambda 'return x == "online" ? std::string("") : x;'
+          text: !lambda 'return link_text(x);'
+          text_color: !lambda 'return link_level(x) == 0 ? lv_color_hex(${c_muted}) : link_level(x) == 1 ? lv_color_hex(${c_warn}) : lv_color_hex(${c_bad});'
+      - lvgl.widget.update:
+          id: dr_link_dot
+          bg_color: !lambda 'return link_level(x) == 0 ? lv_color_hex(${c_accent}) : link_level(x) == 1 ? lv_color_hex(${c_warn}) : lv_color_hex(${c_bad});'
 
   - platform: mqtt_subscribe
     id: t_state_armistice_zone
@@ -2688,7 +2700,8 @@ lvgl:
                     - label: { text: "CS", text_color: "${c_muted}" }
                     - label: { id: ft_cs, text: "-", text_color: "${c_text}" }
                     - label: { id: ft_uec, text: "-", text_color: "${c_text}" }
-                    - label: { id: ft_status, text: "offline", text_color: "${c_warn}" }
+                    - obj: { id: ft_link_dot, width: 10, height: 10, radius: 5, pad_all: 0, border_width: 0, bg_opa: COVER, bg_color: "${c_warn}", scrollable: false }
+                    - label: { id: ft_status, text: "BRIDGE OFFLINE", text_color: "${c_warn}" }
               - obj:
                   styles: bare
                   width: 100%
@@ -2909,7 +2922,8 @@ lvgl:
                     - label: { text: "CS", text_color: "${c_muted}" }
                     - label: { id: fl_cs, text: "-", text_color: "${c_text}" }
                     - label: { id: fl_uec, text: "-", text_color: "${c_text}" }
-                    - label: { id: fl_status, text: "offline", text_color: "${c_warn}" }
+                    - obj: { id: fl_link_dot, width: 10, height: 10, radius: 5, pad_all: 0, border_width: 0, bg_opa: COVER, bg_color: "${c_warn}", scrollable: false }
+                    - label: { id: fl_status, text: "BRIDGE OFFLINE", text_color: "${c_warn}" }
               - obj:
                   styles: bare
                   width: 100%
@@ -3659,7 +3673,8 @@ lvgl:
                     - label: { text: "CS", text_color: "${c_muted}" }
                     - label: { id: dr_cs, text: "-", text_color: "${c_text}" }
                     - label: { id: dr_uec, text: "-", text_color: "${c_text}" }
-                    - label: { id: dr_status, text: "offline", text_color: "${c_warn}" }
+                    - obj: { id: dr_link_dot, width: 10, height: 10, radius: 5, pad_all: 0, border_width: 0, bg_opa: COVER, bg_color: "${c_warn}", scrollable: false }
+                    - label: { id: dr_status, text: "BRIDGE OFFLINE", text_color: "${c_warn}" }
               - obj:
                   styles: bare
                   width: 100%

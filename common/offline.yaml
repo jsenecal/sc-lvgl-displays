@@ -15,6 +15,11 @@
 substitutions:
   offline_width: 60%
 
+# link_text() and link_level(): the bridge status worded for people, for every screen.
+esphome:
+  includes:
+    - common/link_status.h
+
 globals:
   - id: last_rx
     type: uint32_t
@@ -72,7 +77,7 @@ interval:
           text: !lambda 'return id(mqtt_client).is_connected() ? std::string("CONNECTED") : std::string("DOWN");'
       - lvgl.label.update:
           id: off_bridge
-          text: !lambda 'return id(link_status).empty() ? std::string("-") : id(link_status);'
+          text: !lambda 'return id(last_rx) == 0 ? std::string("-") : link_text(id(link_status));'
       - lvgl.label.update:
           id: off_last
           text: !lambda |-

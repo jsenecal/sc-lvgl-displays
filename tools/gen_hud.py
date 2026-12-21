@@ -6,7 +6,7 @@ import re
 from collections import defaultdict
 from pathlib import Path
 
-from lvgl_common import choose_page_yaml, legend_wrap, link_hooks, FACES, ann_paint, blink_yaml, face_update, flag_paint, shield_gauge, speed_text, total_update
+from lvgl_common import choose_page_yaml, legend_wrap, link_dot, link_hooks, link_status_paint, FACES, ann_paint, blink_yaml, face_update, flag_paint, shield_gauge, speed_text, total_update
 
 ACTIONS = defaultdict(list)   # topic -> list of YAML action blocks (6-space indented)
 ORDER = []
@@ -141,7 +141,7 @@ def header(p):
     text_value("veh_manufacturer", f"{p}_mfr"); text_value("veh_name", f"{p}_vehicle")
     text_value("location", f"{p}_location"); text_value("location_system", f"{p}_system")
     text_value("jurisdiction", f"{p}_law"); text_value("crime_stat", f"{p}_cs"); text_value("uec", f"{p}_uec", "aUEC")
-    on("bridge/status", set_text(f"{p}_status", 'return x == "online" ? std::string("") : x;'))
+    on("bridge/status", link_status_paint(f"{p}_status", f"{p}_link_dot"))
     flag_colour("armistice_zone", f"{p}_tile_armistice")
     return hbox(
         lbl(f"{p}_mfr", color="c_muted") + lbl(f"{p}_vehicle", font="font_mid")
@@ -150,7 +150,7 @@ def header(p):
         + f"""- obj: {{ id: {p}_tile_armistice, styles: tile, width: 110, height: 28, widgets: [label: {{ text: ARMISTICE, align: CENTER }}] }}
 """
         + lbl(text="CS", color="c_muted") + lbl(f"{p}_cs") + lbl(f"{p}_uec")
-        + lbl(f"{p}_status", text="offline", color="c_warn"))
+        + link_dot(f"{p}_link_dot") + lbl(f"{p}_status", text="BRIDGE OFFLINE", color="c_warn"))
 
 ANNS = ["pwr", "wpn", "thr", "shld", "cool", "qdrv", "radr", "prox", "hit", "misl"]
 

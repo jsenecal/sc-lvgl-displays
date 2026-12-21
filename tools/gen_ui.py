@@ -5,7 +5,7 @@ Run from anywhere: python3 tools/gen_ui.py
 import re
 from pathlib import Path
 
-from lvgl_common import BLINKERS, choose_page_yaml, legend_wrap, link_hooks, split_title, FACES, STYLES, ann_paint, blink_paint, blink_yaml, face_update, flag_paint, shield_gauge, speed_text, title, total_update
+from lvgl_common import BLINKERS, choose_page_yaml, legend_wrap, link_dot, link_hooks, link_status_paint, split_title, FACES, STYLES, ann_paint, blink_paint, blink_yaml, face_update, flag_paint, shield_gauge, speed_text, title, total_update
 
 UI = Path(__file__).resolve().parent.parent / "ui"
 DASH = 'x == "none" ? std::string("-") : '
@@ -310,11 +310,7 @@ def wrapped(id_, field, font="font_small"):
 def header(p, name_field="veh_name", location=True):
     """Vehicle (or player) name, location, armistice badge and link status."""
     on(f"state/{name_field}", label(f"{p}_name", f'return {DASH}x;'))
-    on("bridge/status", label(f"{p}_status", 'return x == "online" ? std::string("LINK OK") : x;')
-       + f"""      - lvgl.label.update:
-          id: {p}_status
-          text_color: !lambda 'return x == "online" ? lv_color_hex(${{c_muted}}) : lv_color_hex(${{c_warn}});'
-""")
+    on("bridge/status", link_status_paint(f"{p}_status", f"{p}_link_dot"))
     on("state/armistice_zone", f"""      - if:
           condition:
             lambda: 'return x == "ON";'
@@ -330,7 +326,8 @@ def header(p, name_field="veh_name", location=True):
     extra += ('- obj: { styles: bare, flex_grow: 1, height: 1 }\n'
               '- label: { id: ' + p + '_armistice, text: "ARMISTICE", hidden: true, bg_color: ${c_accent}, '
               'bg_opa: COVER, text_color: ${c_ink}, radius: 3, pad_left: 8, pad_right: 8, pad_top: 2, pad_bottom: 2 }\n')
-    body = text(f"{p}_name", "font_mid", "c_accent") + extra + text(f"{p}_status", color="c_warn", value="offline")
+    body = (text(f"{p}_name", "font_mid", "c_accent") + extra + link_dot(f"{p}_link_dot")
+            + text(f"{p}_status", color="c_warn", value="BRIDGE OFFLINE"))
     return f"""- obj:
     styles: bare
     width: 100%

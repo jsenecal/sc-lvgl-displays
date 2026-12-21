@@ -1389,22 +1389,25 @@ text_sensor:
       - lambda: 'id(link_status) = x;'
       - lvgl.label.update:
           id: fl_status
-          text: !lambda 'return x == "online" ? std::string("LINK OK") : x;'
-      - lvgl.label.update:
-          id: fl_status
-          text_color: !lambda 'return x == "online" ? lv_color_hex(${c_muted}) : lv_color_hex(${c_warn});'
-      - lvgl.label.update:
-          id: dr_status
-          text: !lambda 'return x == "online" ? std::string("LINK OK") : x;'
+          text: !lambda 'return link_text(x);'
+          text_color: !lambda 'return link_level(x) == 0 ? lv_color_hex(${c_muted}) : link_level(x) == 1 ? lv_color_hex(${c_warn}) : lv_color_hex(${c_bad});'
+      - lvgl.widget.update:
+          id: fl_link_dot
+          bg_color: !lambda 'return link_level(x) == 0 ? lv_color_hex(${c_accent}) : link_level(x) == 1 ? lv_color_hex(${c_warn}) : lv_color_hex(${c_bad});'
       - lvgl.label.update:
           id: dr_status
-          text_color: !lambda 'return x == "online" ? lv_color_hex(${c_muted}) : lv_color_hex(${c_warn});'
+          text: !lambda 'return link_text(x);'
+          text_color: !lambda 'return link_level(x) == 0 ? lv_color_hex(${c_muted}) : link_level(x) == 1 ? lv_color_hex(${c_warn}) : lv_color_hex(${c_bad});'
+      - lvgl.widget.update:
+          id: dr_link_dot
+          bg_color: !lambda 'return link_level(x) == 0 ? lv_color_hex(${c_accent}) : link_level(x) == 1 ? lv_color_hex(${c_warn}) : lv_color_hex(${c_bad});'
       - lvgl.label.update:
           id: ft_status
-          text: !lambda 'return x == "online" ? std::string("LINK OK") : x;'
-      - lvgl.label.update:
-          id: ft_status
-          text_color: !lambda 'return x == "online" ? lv_color_hex(${c_muted}) : lv_color_hex(${c_warn});'
+          text: !lambda 'return link_text(x);'
+          text_color: !lambda 'return link_level(x) == 0 ? lv_color_hex(${c_muted}) : link_level(x) == 1 ? lv_color_hex(${c_warn}) : lv_color_hex(${c_bad});'
+      - lvgl.widget.update:
+          id: ft_link_dot
+          bg_color: !lambda 'return link_level(x) == 0 ? lv_color_hex(${c_accent}) : link_level(x) == 1 ? lv_color_hex(${c_warn}) : lv_color_hex(${c_bad});'
 
   - platform: mqtt_subscribe
     id: armistice_zone
@@ -2201,7 +2204,8 @@ lvgl:
                   - label: { id: fl_location, text: "", text_color: "${c_muted}" }
                   - obj: { styles: bare, flex_grow: 1, height: 1 }
                   - label: { id: fl_armistice, text: "ARMISTICE", hidden: true, bg_color: "${c_accent}", bg_opa: COVER, text_color: "${c_ink}", radius: 3, pad_left: 8, pad_right: 8, pad_top: 2, pad_bottom: 2 }
-                  - label: { id: fl_status, text: "offline", text_font: "${font_small}", text_color: "${c_warn}" }
+                  - obj: { id: fl_link_dot, width: 10, height: 10, radius: 5, pad_all: 0, border_width: 0, bg_opa: COVER, bg_color: "${c_warn}", scrollable: false }
+                  - label: { id: fl_status, text: "BRIDGE OFFLINE", text_font: "${font_small}", text_color: "${c_warn}" }
               - obj:
                   styles: bare
                   width: 100%
@@ -2857,7 +2861,8 @@ lvgl:
                   - label: { id: dr_name, text: "-", text_font: "${font_mid}", text_color: "${c_accent}" }
                   - obj: { styles: bare, flex_grow: 1, height: 1 }
                   - label: { id: dr_armistice, text: "ARMISTICE", hidden: true, bg_color: "${c_accent}", bg_opa: COVER, text_color: "${c_ink}", radius: 3, pad_left: 8, pad_right: 8, pad_top: 2, pad_bottom: 2 }
-                  - label: { id: dr_status, text: "offline", text_font: "${font_small}", text_color: "${c_warn}" }
+                  - obj: { id: dr_link_dot, width: 10, height: 10, radius: 5, pad_all: 0, border_width: 0, bg_opa: COVER, bg_color: "${c_warn}", scrollable: false }
+                  - label: { id: dr_status, text: "BRIDGE OFFLINE", text_font: "${font_small}", text_color: "${c_warn}" }
               - obj:
                   styles: bare
                   width: 100%
@@ -3322,7 +3327,8 @@ lvgl:
                   - label: { id: ft_name, text: "-", text_font: "${font_mid}", text_color: "${c_accent}" }
                   - obj: { styles: bare, flex_grow: 1, height: 1 }
                   - label: { id: ft_armistice, text: "ARMISTICE", hidden: true, bg_color: "${c_accent}", bg_opa: COVER, text_color: "${c_ink}", radius: 3, pad_left: 8, pad_right: 8, pad_top: 2, pad_bottom: 2 }
-                  - label: { id: ft_status, text: "offline", text_font: "${font_small}", text_color: "${c_warn}" }
+                  - obj: { id: ft_link_dot, width: 10, height: 10, radius: 5, pad_all: 0, border_width: 0, bg_opa: COVER, bg_color: "${c_warn}", scrollable: false }
+                  - label: { id: ft_status, text: "BRIDGE OFFLINE", text_font: "${font_small}", text_color: "${c_warn}" }
               - obj:
                   styles: bare
                   width: 100%

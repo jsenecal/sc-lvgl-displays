@@ -345,3 +345,29 @@ script:
             - lvgl.page.show: page_offline
           else:
 {indent_(rule, 12)}"""
+
+
+def link_status_paint(label_id, dot_id=None, src="x"):
+    """Actions showing a bridge status (common/link_status.h) on a label, and on a dot if given:
+    LINK OK muted with an amber dot, a caution in orange, AUTH FAILED in red."""
+    level = f"link_level({src})"
+    text_colour = (f"return {level} == 0 ? lv_color_hex(${{c_muted}}) : {level} == 1 ? "
+                   f"lv_color_hex(${{c_warn}}) : lv_color_hex(${{c_bad}});")
+    out = f"""      - lvgl.label.update:
+          id: {label_id}
+          text: !lambda 'return link_text({src});'
+          text_color: !lambda '{text_colour}'
+"""
+    if dot_id:
+        dot_colour = text_colour.replace("${c_muted}", "${c_accent}", 1)
+        out += f"""      - lvgl.widget.update:
+          id: {dot_id}
+          bg_color: !lambda '{dot_colour}'
+"""
+    return out
+
+
+def link_dot(dot_id):
+    """The small round light before the header's link status."""
+    return (f"- obj: {{ id: {dot_id}, width: 10, height: 10, radius: 5, pad_all: 0, border_width: 0, "
+            "bg_opa: COVER, bg_color: ${c_warn}, scrollable: false }\n")
