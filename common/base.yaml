@@ -31,6 +31,9 @@ logger:
 api:
   encryption:
     key: !secret api_key
+  # The screens run on MQTT alone, so don't reboot when no Home Assistant client is connected
+  # (ESPHome's default is 15 min). Wi-Fi and MQTT keep their own reboot timeouts.
+  reboot_timeout: 0s
 
 # OTA updates are encrypted with the API key.
 ota:
