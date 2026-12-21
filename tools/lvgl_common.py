@@ -371,3 +371,82 @@ def link_dot(dot_id):
     """The small round light before the header's link status."""
     return (f"- obj: {{ id: {dot_id}, width: 10, height: 10, radius: 5, pad_all: 0, border_width: 0, "
             "bg_opa: COVER, bg_color: ${c_warn}, scrollable: false }\n")
+
+
+# ---- value formatting, shared by every screen -------------------------------------------------
+
+def number(label_id, suffix=""):
+    """lvgl.label.update showing a value without a zero decimal part (100.0 -> 100, 1.00 -> 1,
+    36.5 stays), followed by `suffix`; "none" shows as "-". Text values pass through."""
+    tail = f' + "{suffix}"' if suffix else ""
+    return f"""      - lvgl.label.update:
+          id: {label_id}
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {{
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }}
+            return v{tail};
+"""
+
+
+# Fields read as a yes/no question rather than a switch.
+YES_NO = {"breathable"}
+YES_NO_EXPR = 'if (x == "ON") return std::string("YES"); if (x == "OFF") return std::string("NO"); return x == "none" ? std::string("-") : x;'
+
+
+def clean_text(label_id):
+    """A name, with non-breaking spaces made plain and anything but printable ASCII trimmed
+    from both ends: the game's strings can carry a symbol the font lacks, drawn as a box."""
+    return f"""      - lvgl.label.update:
+          id: {label_id}
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            for (size_t i; (i = v.find("\\xC2\\xA0")) != std::string::npos;) v.replace(i, 2, " ");
+            auto bad = [](char c) {{ return (unsigned char) c <= 0x20 || (unsigned char) c >= 0x7F; }};
+            while (!v.empty() && bad(v.front())) v.erase(0, 1);
+            while (!v.empty() && bad(v.back())) v.pop_back();
+            return v.empty() ? std::string("-") : v;
+"""
+
+
+def distance_text(label_id):
+    """A quantum distance (published in metres) in km, Mm or Gm."""
+    return f"""      - lvgl.label.update:
+          id: {label_id}
+          text: !lambda |-
+            auto m = parse_number<float>(x);
+            if (!m.has_value() || *m <= 0) return std::string("-");
+            char buf[24];
+            if (*m >= 1e9) snprintf(buf, sizeof(buf), "%.1f Gm", *m / 1e9);
+            else if (*m >= 1e6) snprintf(buf, sizeof(buf), "%.1f Mm", *m / 1e6);
+            else snprintf(buf, sizeof(buf), "%.0f km", *m / 1e3);
+            return std::string(buf);
+"""
+
+
+# A value label that scrolls inside the room its caption leaves, for long names.
+SCROLL_FIT = ", flex_grow: 1, width: 10, long_mode: SCROLL_CIRCULAR, text_align: RIGHT"
+
+
+def power_key(key_id, text_, action, source):
+    """A tile-sized key that only sends its action on a long press and shows no state. For PWR
+    ALL: players use it to power everything up, and its telemetry state reads off while single
+    systems are on, which looked wrong as a lit/unlit tile."""
+    return f"""- button:
+    id: {key_id}
+    styles: tile
+    flex_grow: 1
+    height: 100%
+    bg_color: ${{c_panel}}
+    border_color: ${{c_key}}
+    text_color: ${{c_text}}
+    widgets: [label: {{ text: "{text_}", align: CENTER }}]
+    on_long_press:
+      - mqtt.publish:
+          topic: ${{base}}/cmd/trigger
+          payload: '{{"action":"{action}","source":"${{source}}/{source}"}}'
+"""

@@ -6,7 +6,7 @@ import re
 from collections import defaultdict
 from pathlib import Path
 
-from lvgl_common import choose_page_yaml, legend_wrap, link_dot, link_hooks, link_status_paint, FACES, ann_paint, blink_yaml, face_update, flag_paint, shield_gauge, speed_text, total_update
+from lvgl_common import SCROLL_FIT, YES_NO_EXPR, clean_text, distance_text, number, power_key, choose_page_yaml, legend_wrap, link_dot, link_hooks, link_status_paint, FACES, ann_paint, blink_yaml, face_update, flag_paint, shield_gauge, speed_text, total_update
 
 ACTIONS = defaultdict(list)   # topic -> list of YAML action blocks (6-space indented)
 ORDER = []
@@ -27,9 +27,12 @@ def set_text(label_id, expr):
           text: !lambda '{expr}'
 """
 
+# Fields that carry a place name: cleaned of characters the font lacks.
+NAMES = {"location", "location_system", "jurisdiction", "qt_dest"}
+
 def text_value(field, label_id, unit=""):
-    u = f' + " {unit}"' if unit else ""
-    on(f"state/{field}", set_text(label_id, f'return x == "none" ? std::string("-") : x{u};'))
+    """A value without a zero decimal part (100.0 -> 100), followed by its unit."""
+    on(f"state/{field}", clean_text(label_id) if field in NAMES else number(label_id, f" {unit}" if unit else ""))
 
 def bar_value(field, bar_id):
     on(f"state/{field}", f"""      - lvgl.bar.update:
@@ -75,14 +78,22 @@ def lbl(id_=None, text="-", font=None, color="c_text", extra=""):
     if extra: parts.append(extra)
     return "- label: { " + ", ".join(parts) + " }\n"
 
-def row(caption, value_id):
+def row(caption, value_id, scroll=False):
+    """Caption left, value right. scroll: a long name scrolls in the room the caption leaves."""
+    value = lbl(value_id, extra=SCROLL_FIT[2:]) if scroll else lbl(value_id)
     return f"""- obj:
     styles: row
+    layout: {{ type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }}
     widgets:
-{indent(lbl(text=caption, color="c_muted") + lbl(value_id), 6)}"""
+{indent(lbl(text=caption, color="c_muted") + value, 6)}"""
 
 def bar_row(caption, bar_id):
-    return lbl(text=caption, color="c_muted") + f"- bar: {{ id: {bar_id}, width: 100%, height: 10, min_value: 0, max_value: 100, value: 0 }}\n"
+    """Caption, then a bar filling the rest of the row."""
+    return f"""- obj:
+    styles: row
+    layout: {{ type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }}
+    widgets:
+{indent(lbl(text=caption, color="c_muted") + f"- bar: {{ id: {bar_id}, flex_grow: 1, height: 10, min_value: 0, max_value: 100, value: 0 }}\n", 6)}"""
 
 def panel(title, body, grow=1):
     """A framed panel with its title on the frame line (lvgl_common.legend_wrap)."""
@@ -187,7 +198,7 @@ def rows(p, fields):
     out = ""
     for f, cap, unit in fields:
         if f == "breathable":  # a yes/no question, not a switch
-            on(f"state/{f}", set_text(f"{p}_{f}", 'if (x == "ON") return std::string("YES"); if (x == "OFF") return std::string("NO"); return x == "none" ? std::string("-") : x;'))
+            on(f"state/{f}", set_text(f"{p}_{f}", YES_NO_EXPR))
         else:
             text_value(f, f"{p}_{f}", unit)
         if f in ALERTS:
@@ -216,7 +227,7 @@ def weapons_row(p):
     return tile_row("WEAPONS", w, extra)
 
 def power_tiles(p, full=True):
-    t = [tile(p, "pwr_all", "PWR ALL", "v_power_toggle", long_press=True),
+    t = [power_key(f"{p}_key_pwr_all", "PWR ALL", "v_power_toggle", "pwr_all"),
          tile(p, "pwr_engines", "ENG", "v_power_toggle_thrusters"),
          tile(p, "pwr_weapons", "WPN", "v_power_toggle_weapons"),
          tile(p, "pwr_shields", "SHLD", "v_power_toggle_shields")]
@@ -250,7 +261,7 @@ def flight_page():
     bar_value("boost_reserves", f"{p}_bar_boost"); flight += bar_row("BOOST", f"{p}_bar_boost")
 
     on("state/qt_state", set_text(f"{p}_qt", 'return x == "none" ? std::string("-") : x;'))
-    text_value("qt_dest", f"{p}_qt_dest"); text_value("qt_dist", f"{p}_qt_dist", "m")
+    text_value("qt_dest", f"{p}_qt_dest"); on("state/qt_dist", distance_text(f"{p}_qt_dist"))
     on("state/qt_eta", f"""      - lvgl.label.update:
           id: {p}_qt_eta
           text: !lambda |-
@@ -260,7 +271,7 @@ def flight_page():
             snprintf(buf, sizeof(buf), "%d:%02d", *s / 60, *s % 60);
             return std::string(buf);
 """)
-    quantum = lbl(f"{p}_qt", font="font_big") + row("DEST", f"{p}_qt_dest") + row("DIST", f"{p}_qt_dist") + row("ETA", f"{p}_qt_eta")
+    quantum = lbl(f"{p}_qt", font="font_big") + row("DEST", f"{p}_qt_dest", scroll=True) + row("DIST", f"{p}_qt_dist") + row("ETA", f"{p}_qt_eta")
     for f, cap in [("qt_spool", "SPOOL"), ("qt_calib", "CALIBRATION"), ("qt_fuel", "Q FUEL"), ("h2_fuel", "H2 FUEL")]:
         bar_value(f, f"{p}_bar_{f}"); quantum += bar_row(cap, f"{p}_bar_{f}")
 
@@ -316,7 +327,7 @@ def foot_page():
     env = rows(p, ENV)
     text_value("locomotion", f"{p}_locomotion"); text_value("location", f"{p}_where"); text_value("location_system", f"{p}_where_system")
     text_value("jurisdiction", f"{p}_where_law"); text_value("crime_stat", f"{p}_where_cs"); text_value("uec", f"{p}_where_uec", "aUEC")
-    place = (lbl(f"{p}_where", font="font_mid") + row("SYSTEM", f"{p}_where_system") + row("JURISDICTION", f"{p}_where_law")
+    place = (lbl(f"{p}_where", font="font_mid") + row("SYSTEM", f"{p}_where_system", scroll=True) + row("JURISDICTION", f"{p}_where_law", scroll=True)
              + row("CRIMESTAT", f"{p}_where_cs") + row("WALLET", f"{p}_where_uec") + row("MOVING", f"{p}_locomotion"))
     main = hbox(panel("VITALS", vitals, grow=3) + panel("ENVIRONMENT", env, grow=2) + panel("LOCATION", place, grow=2), grow=9)
     actions = [("HELMET", "toggleEquipHelmet", "helmet"), ("FLASHLIGHT", "toggle_flashlight", "flashlight"),
@@ -436,10 +447,8 @@ lvgl:
   pages:
 {pages}"""
 
-# Rows: caption left, value right.
 doc += blink_yaml()
 
-doc = doc.replace("    styles: row\n    widgets:", "    styles: row\n    layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN }\n    widgets:")
 
 out = []
 for line in doc.splitlines(True):

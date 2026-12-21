@@ -20,16 +20,44 @@ text_sensor:
       - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: ft_health_big
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v;
       - lvgl.label.update:
           id: ft_health
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v;
       - lvgl.label.update:
           id: fl_health
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v;
       - lvgl.label.update:
           id: dr_health
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v;
 
   - platform: mqtt_subscribe
     id: t_alert_health
@@ -71,13 +99,34 @@ text_sensor:
           text: !lambda 'return x == "none" ? std::string("-") : x + "%";'
       - lvgl.label.update:
           id: ft_oxygen
-          text: !lambda 'return x == "none" ? std::string("-") : x + " %";'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v + " %";
       - lvgl.label.update:
           id: fl_oxygen
-          text: !lambda 'return x == "none" ? std::string("-") : x + " %";'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v + " %";
       - lvgl.label.update:
           id: dr_oxygen
-          text: !lambda 'return x == "none" ? std::string("-") : x + " %";'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v + " %";
 
   - platform: mqtt_subscribe
     id: t_alert_oxygen
@@ -116,13 +165,34 @@ text_sensor:
       - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: ft_pilot
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v;
       - lvgl.label.update:
           id: fl_pilot
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v;
       - lvgl.label.update:
           id: dr_pilot
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v;
 
   - platform: mqtt_subscribe
     id: t_state_body_temp
@@ -131,13 +201,34 @@ text_sensor:
       - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: ft_body_temp
-          text: !lambda 'return x == "none" ? std::string("-") : x + " C";'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v + " C";
       - lvgl.label.update:
           id: fl_body_temp
-          text: !lambda 'return x == "none" ? std::string("-") : x + " C";'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v + " C";
       - lvgl.label.update:
           id: dr_body_temp
-          text: !lambda 'return x == "none" ? std::string("-") : x + " C";'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v + " C";
 
   - platform: mqtt_subscribe
     id: t_alert_body_temp
@@ -170,13 +261,34 @@ text_sensor:
       - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: ft_heart_rate
-          text: !lambda 'return x == "none" ? std::string("-") : x + " BPM";'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v + " BPM";
       - lvgl.label.update:
           id: fl_heart_rate
-          text: !lambda 'return x == "none" ? std::string("-") : x + " BPM";'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v + " BPM";
       - lvgl.label.update:
           id: dr_heart_rate
-          text: !lambda 'return x == "none" ? std::string("-") : x + " BPM";'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v + " BPM";
 
   - platform: mqtt_subscribe
     id: t_state_hunger
@@ -185,13 +297,34 @@ text_sensor:
       - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: ft_hunger
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v;
       - lvgl.label.update:
           id: fl_hunger
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v;
       - lvgl.label.update:
           id: dr_hunger
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v;
 
   - platform: mqtt_subscribe
     id: t_state_thirst
@@ -200,13 +333,34 @@ text_sensor:
       - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: ft_thirst
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v;
       - lvgl.label.update:
           id: fl_thirst
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v;
       - lvgl.label.update:
           id: dr_thirst
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v;
 
   - platform: mqtt_subscribe
     id: t_state_intoxication
@@ -215,13 +369,34 @@ text_sensor:
       - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: ft_intoxication
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v;
       - lvgl.label.update:
           id: fl_intoxication
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v;
       - lvgl.label.update:
           id: dr_intoxication
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v;
 
   - platform: mqtt_subscribe
     id: t_state_gravity
@@ -230,10 +405,24 @@ text_sensor:
       - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: ft_gravity
-          text: !lambda 'return x == "none" ? std::string("-") : x + " G";'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v + " G";
       - lvgl.label.update:
           id: fl_gravity
-          text: !lambda 'return x == "none" ? std::string("-") : x + " G";'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v + " G";
 
   - platform: mqtt_subscribe
     id: t_state_pressure
@@ -242,10 +431,24 @@ text_sensor:
       - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: ft_pressure
-          text: !lambda 'return x == "none" ? std::string("-") : x + " hPa";'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v + " hPa";
       - lvgl.label.update:
           id: fl_pressure
-          text: !lambda 'return x == "none" ? std::string("-") : x + " hPa";'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v + " hPa";
 
   - platform: mqtt_subscribe
     id: t_state_ext_temp
@@ -254,10 +457,24 @@ text_sensor:
       - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: ft_ext_temp
-          text: !lambda 'return x == "none" ? std::string("-") : x + " C";'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v + " C";
       - lvgl.label.update:
           id: fl_ext_temp
-          text: !lambda 'return x == "none" ? std::string("-") : x + " C";'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v + " C";
 
   - platform: mqtt_subscribe
     id: t_alert_ext_temp
@@ -284,10 +501,24 @@ text_sensor:
       - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: ft_ambient_radiation
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v;
       - lvgl.label.update:
           id: fl_ambient_radiation
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v;
 
   - platform: mqtt_subscribe
     id: t_alert_ambient_radiation
@@ -326,7 +557,14 @@ text_sensor:
       - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: ft_locomotion
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v;
       - script.execute: choose_page
 
   - platform: mqtt_subscribe
@@ -336,16 +574,44 @@ text_sensor:
       - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: ft_where
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            for (size_t i; (i = v.find("\xC2\xA0")) != std::string::npos;) v.replace(i, 2, " ");
+            auto bad = [](char c) { return (unsigned char) c <= 0x20 || (unsigned char) c >= 0x7F; };
+            while (!v.empty() && bad(v.front())) v.erase(0, 1);
+            while (!v.empty() && bad(v.back())) v.pop_back();
+            return v.empty() ? std::string("-") : v;
       - lvgl.label.update:
           id: ft_location
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            for (size_t i; (i = v.find("\xC2\xA0")) != std::string::npos;) v.replace(i, 2, " ");
+            auto bad = [](char c) { return (unsigned char) c <= 0x20 || (unsigned char) c >= 0x7F; };
+            while (!v.empty() && bad(v.front())) v.erase(0, 1);
+            while (!v.empty() && bad(v.back())) v.pop_back();
+            return v.empty() ? std::string("-") : v;
       - lvgl.label.update:
           id: fl_location
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            for (size_t i; (i = v.find("\xC2\xA0")) != std::string::npos;) v.replace(i, 2, " ");
+            auto bad = [](char c) { return (unsigned char) c <= 0x20 || (unsigned char) c >= 0x7F; };
+            while (!v.empty() && bad(v.front())) v.erase(0, 1);
+            while (!v.empty() && bad(v.back())) v.pop_back();
+            return v.empty() ? std::string("-") : v;
       - lvgl.label.update:
           id: dr_location
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            for (size_t i; (i = v.find("\xC2\xA0")) != std::string::npos;) v.replace(i, 2, " ");
+            auto bad = [](char c) { return (unsigned char) c <= 0x20 || (unsigned char) c >= 0x7F; };
+            while (!v.empty() && bad(v.front())) v.erase(0, 1);
+            while (!v.empty() && bad(v.back())) v.pop_back();
+            return v.empty() ? std::string("-") : v;
 
   - platform: mqtt_subscribe
     id: t_state_location_system
@@ -354,16 +620,44 @@ text_sensor:
       - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: ft_where_system
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            for (size_t i; (i = v.find("\xC2\xA0")) != std::string::npos;) v.replace(i, 2, " ");
+            auto bad = [](char c) { return (unsigned char) c <= 0x20 || (unsigned char) c >= 0x7F; };
+            while (!v.empty() && bad(v.front())) v.erase(0, 1);
+            while (!v.empty() && bad(v.back())) v.pop_back();
+            return v.empty() ? std::string("-") : v;
       - lvgl.label.update:
           id: ft_system
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            for (size_t i; (i = v.find("\xC2\xA0")) != std::string::npos;) v.replace(i, 2, " ");
+            auto bad = [](char c) { return (unsigned char) c <= 0x20 || (unsigned char) c >= 0x7F; };
+            while (!v.empty() && bad(v.front())) v.erase(0, 1);
+            while (!v.empty() && bad(v.back())) v.pop_back();
+            return v.empty() ? std::string("-") : v;
       - lvgl.label.update:
           id: fl_system
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            for (size_t i; (i = v.find("\xC2\xA0")) != std::string::npos;) v.replace(i, 2, " ");
+            auto bad = [](char c) { return (unsigned char) c <= 0x20 || (unsigned char) c >= 0x7F; };
+            while (!v.empty() && bad(v.front())) v.erase(0, 1);
+            while (!v.empty() && bad(v.back())) v.pop_back();
+            return v.empty() ? std::string("-") : v;
       - lvgl.label.update:
           id: dr_system
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            for (size_t i; (i = v.find("\xC2\xA0")) != std::string::npos;) v.replace(i, 2, " ");
+            auto bad = [](char c) { return (unsigned char) c <= 0x20 || (unsigned char) c >= 0x7F; };
+            while (!v.empty() && bad(v.front())) v.erase(0, 1);
+            while (!v.empty() && bad(v.back())) v.pop_back();
+            return v.empty() ? std::string("-") : v;
 
   - platform: mqtt_subscribe
     id: t_state_jurisdiction
@@ -372,16 +666,44 @@ text_sensor:
       - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: ft_where_law
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            for (size_t i; (i = v.find("\xC2\xA0")) != std::string::npos;) v.replace(i, 2, " ");
+            auto bad = [](char c) { return (unsigned char) c <= 0x20 || (unsigned char) c >= 0x7F; };
+            while (!v.empty() && bad(v.front())) v.erase(0, 1);
+            while (!v.empty() && bad(v.back())) v.pop_back();
+            return v.empty() ? std::string("-") : v;
       - lvgl.label.update:
           id: ft_law
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            for (size_t i; (i = v.find("\xC2\xA0")) != std::string::npos;) v.replace(i, 2, " ");
+            auto bad = [](char c) { return (unsigned char) c <= 0x20 || (unsigned char) c >= 0x7F; };
+            while (!v.empty() && bad(v.front())) v.erase(0, 1);
+            while (!v.empty() && bad(v.back())) v.pop_back();
+            return v.empty() ? std::string("-") : v;
       - lvgl.label.update:
           id: fl_law
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            for (size_t i; (i = v.find("\xC2\xA0")) != std::string::npos;) v.replace(i, 2, " ");
+            auto bad = [](char c) { return (unsigned char) c <= 0x20 || (unsigned char) c >= 0x7F; };
+            while (!v.empty() && bad(v.front())) v.erase(0, 1);
+            while (!v.empty() && bad(v.back())) v.pop_back();
+            return v.empty() ? std::string("-") : v;
       - lvgl.label.update:
           id: dr_law
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            for (size_t i; (i = v.find("\xC2\xA0")) != std::string::npos;) v.replace(i, 2, " ");
+            auto bad = [](char c) { return (unsigned char) c <= 0x20 || (unsigned char) c >= 0x7F; };
+            while (!v.empty() && bad(v.front())) v.erase(0, 1);
+            while (!v.empty() && bad(v.back())) v.pop_back();
+            return v.empty() ? std::string("-") : v;
 
   - platform: mqtt_subscribe
     id: t_state_crime_stat
@@ -390,16 +712,44 @@ text_sensor:
       - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: ft_where_cs
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v;
       - lvgl.label.update:
           id: ft_cs
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v;
       - lvgl.label.update:
           id: fl_cs
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v;
       - lvgl.label.update:
           id: dr_cs
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v;
 
   - platform: mqtt_subscribe
     id: t_state_uec
@@ -408,16 +758,44 @@ text_sensor:
       - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: ft_where_uec
-          text: !lambda 'return x == "none" ? std::string("-") : x + " aUEC";'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v + " aUEC";
       - lvgl.label.update:
           id: ft_uec
-          text: !lambda 'return x == "none" ? std::string("-") : x + " aUEC";'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v + " aUEC";
       - lvgl.label.update:
           id: fl_uec
-          text: !lambda 'return x == "none" ? std::string("-") : x + " aUEC";'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v + " aUEC";
       - lvgl.label.update:
           id: dr_uec
-          text: !lambda 'return x == "none" ? std::string("-") : x + " aUEC";'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v + " aUEC";
 
   - platform: mqtt_subscribe
     id: t_state_veh_manufacturer
@@ -426,13 +804,34 @@ text_sensor:
       - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: ft_mfr
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v;
       - lvgl.label.update:
           id: fl_mfr
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v;
       - lvgl.label.update:
           id: dr_mfr
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v;
 
   - platform: mqtt_subscribe
     id: t_state_veh_name
@@ -442,13 +841,34 @@ text_sensor:
       - lambda: 'if (x != "none") id(last_vehicle) = x;'
       - lvgl.label.update:
           id: ft_vehicle
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v;
       - lvgl.label.update:
           id: fl_vehicle
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v;
       - lvgl.label.update:
           id: dr_vehicle
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v;
 
   - platform: mqtt_subscribe
     id: t_bridge_status
@@ -555,7 +975,14 @@ text_sensor:
       - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: fl_alt
-          text: !lambda 'return x == "none" ? std::string("-") : x + " m";'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v + " m";
 
   - platform: mqtt_subscribe
     id: t_state_radar_alt
@@ -564,7 +991,14 @@ text_sensor:
       - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: fl_radar_alt
-          text: !lambda 'return x == "none" ? std::string("-") : x + " m";'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v + " m";
 
   - platform: mqtt_subscribe
     id: t_state_vsi
@@ -573,7 +1007,14 @@ text_sensor:
       - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: fl_vsi
-          text: !lambda 'return x == "none" ? std::string("-") : x + " m/s";'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v + " m/s";
 
   - platform: mqtt_subscribe
     id: t_state_heading
@@ -582,10 +1023,24 @@ text_sensor:
       - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: fl_heading
-          text: !lambda 'return x == "none" ? std::string("-") : x + " deg";'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v + " deg";
       - lvgl.label.update:
           id: dr_heading
-          text: !lambda 'return x == "none" ? std::string("-") : x + " deg";'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v + " deg";
 
   - platform: mqtt_subscribe
     id: t_state_g_current
@@ -594,7 +1049,14 @@ text_sensor:
       - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: fl_g_current
-          text: !lambda 'return x == "none" ? std::string("-") : x + " G";'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v + " G";
 
   - platform: mqtt_subscribe
     id: t_state_g_max
@@ -603,7 +1065,14 @@ text_sensor:
       - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: fl_g_max
-          text: !lambda 'return x == "none" ? std::string("-") : x + " G";'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v + " G";
 
   - platform: mqtt_subscribe
     id: t_state_atmo_density
@@ -612,7 +1081,14 @@ text_sensor:
       - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: fl_atmo_density
-          text: !lambda 'return x == "none" ? std::string("-") : x + " kg/m3";'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v + " kg/m3";
 
   - platform: mqtt_subscribe
     id: t_state_master_mode
@@ -621,7 +1097,14 @@ text_sensor:
       - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: fl_master_mode
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v;
 
   - platform: mqtt_subscribe
     id: t_state_boost_reserves
@@ -651,7 +1134,14 @@ text_sensor:
       - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: fl_qt_dest
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            for (size_t i; (i = v.find("\xC2\xA0")) != std::string::npos;) v.replace(i, 2, " ");
+            auto bad = [](char c) { return (unsigned char) c <= 0x20 || (unsigned char) c >= 0x7F; };
+            while (!v.empty() && bad(v.front())) v.erase(0, 1);
+            while (!v.empty() && bad(v.back())) v.pop_back();
+            return v.empty() ? std::string("-") : v;
 
   - platform: mqtt_subscribe
     id: t_state_qt_dist
@@ -660,7 +1150,14 @@ text_sensor:
       - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: fl_qt_dist
-          text: !lambda 'return x == "none" ? std::string("-") : x + " m";'
+          text: !lambda |-
+            auto m = parse_number<float>(x);
+            if (!m.has_value() || *m <= 0) return std::string("-");
+            char buf[24];
+            if (*m >= 1e9) snprintf(buf, sizeof(buf), "%.1f Gm", *m / 1e9);
+            else if (*m >= 1e6) snprintf(buf, sizeof(buf), "%.1f Mm", *m / 1e6);
+            else snprintf(buf, sizeof(buf), "%.0f km", *m / 1e3);
+            return std::string(buf);
 
   - platform: mqtt_subscribe
     id: t_state_qt_eta
@@ -1070,13 +1567,27 @@ text_sensor:
       - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: fl_hull
-          text: !lambda 'return x == "none" ? std::string("-") : x + " %";'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v + " %";
       - lvgl.bar.update:
           id: fl_bar_hull
           value: !lambda 'return parse_number<float>(x).value_or(0);'
       - lvgl.label.update:
           id: dr_hull
-          text: !lambda 'return x == "none" ? std::string("-") : x + " %";'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v + " %";
       - lvgl.bar.update:
           id: dr_bar_hull
           value: !lambda 'return parse_number<float>(x).value_or(0);'
@@ -1088,10 +1599,24 @@ text_sensor:
       - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: fl_role
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v;
       - lvgl.label.update:
           id: dr_role
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v;
 
   - platform: mqtt_subscribe
     id: t_state_seat_name
@@ -1100,10 +1625,24 @@ text_sensor:
       - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: fl_seat
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v;
       - lvgl.label.update:
           id: dr_seat
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v;
 
   - platform: mqtt_subscribe
     id: t_state_ifcs_core
@@ -1628,40 +2167,6 @@ text_sensor:
             return lv_color_hex(${c_muted});
 
   - platform: mqtt_subscribe
-    id: t_state_pwr_all
-    topic: ${base}/state/pwr_all
-    on_value:
-      - lambda: 'id(last_rx) = millis();'
-      - lvgl.widget.update:
-          id: fl_tile_pwr_all
-          bg_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_accent});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_void});
-            return lv_color_hex(${c_panel});
-          border_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_accent});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_dim});
-            return lv_color_hex(${c_frame});
-          text_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_ink});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_faint});
-            return lv_color_hex(${c_muted});
-      - lvgl.widget.update:
-          id: dr_tile_pwr_all
-          bg_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_accent});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_void});
-            return lv_color_hex(${c_panel});
-          border_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_accent});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_dim});
-            return lv_color_hex(${c_frame});
-          text_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_ink});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_faint});
-            return lv_color_hex(${c_muted});
-
-  - platform: mqtt_subscribe
     id: t_state_pwr_engines
     topic: ${base}/state/pwr_engines
     on_value:
@@ -2128,10 +2633,24 @@ text_sensor:
       - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: fl_wpn_ready_count
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v;
       - lvgl.label.update:
           id: dr_wpn_ready_count
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v;
 
   - platform: mqtt_subscribe
     id: t_state_wpn_total_count
@@ -2140,10 +2659,24 @@ text_sensor:
       - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: fl_wpn_total_count
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v;
       - lvgl.label.update:
           id: dr_wpn_total_count
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v;
 
   - platform: mqtt_subscribe
     id: t_state_wpn_decoys
@@ -2152,10 +2685,24 @@ text_sensor:
       - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: fl_wpn_decoys
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v;
       - lvgl.label.update:
           id: dr_wpn_decoys
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v;
 
   - platform: mqtt_subscribe
     id: t_state_wpn_noise
@@ -2164,10 +2711,24 @@ text_sensor:
       - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: fl_wpn_noise
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v;
       - lvgl.label.update:
           id: dr_wpn_noise
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v;
 
   - platform: mqtt_subscribe
     id: t_state_wpn_preset_name
@@ -2176,10 +2737,24 @@ text_sensor:
       - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: fl_wpn_preset_name
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v;
       - lvgl.label.update:
           id: dr_wpn_preset_name
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v;
 
   - platform: mqtt_subscribe
     id: t_state_ann_pwr
@@ -2734,36 +3309,43 @@ lvgl:
                                     - label: { id: ft_oxygen_big, text: "-", text_font: "${font_big}", text_color: "${c_text}" }
                               - obj:
                                   styles: row
+                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }
                                   widgets:
                                     - label: { text: "HEALTH", text_color: "${c_muted}" }
                                     - label: { id: ft_health, text: "-", text_color: "${c_text}" }
                               - obj:
                                   styles: row
+                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }
                                   widgets:
                                     - label: { text: "OXYGEN", text_color: "${c_muted}" }
                                     - label: { id: ft_oxygen, text: "-", text_color: "${c_text}" }
                               - obj:
                                   styles: row
+                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }
                                   widgets:
                                     - label: { text: "BODY TEMP", text_color: "${c_muted}" }
                                     - label: { id: ft_body_temp, text: "-", text_color: "${c_text}" }
                               - obj:
                                   styles: row
+                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }
                                   widgets:
                                     - label: { text: "HEART", text_color: "${c_muted}" }
                                     - label: { id: ft_heart_rate, text: "-", text_color: "${c_text}" }
                               - obj:
                                   styles: row
+                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }
                                   widgets:
                                     - label: { text: "HUNGER", text_color: "${c_muted}" }
                                     - label: { id: ft_hunger, text: "-", text_color: "${c_text}" }
                               - obj:
                                   styles: row
+                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }
                                   widgets:
                                     - label: { text: "THIRST", text_color: "${c_muted}" }
                                     - label: { id: ft_thirst, text: "-", text_color: "${c_text}" }
                               - obj:
                                   styles: row
+                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }
                                   widgets:
                                     - label: { text: "DRUGS", text_color: "${c_muted}" }
                                     - label: { id: ft_intoxication, text: "-", text_color: "${c_text}" }
@@ -2783,26 +3365,31 @@ lvgl:
                             widgets:
                               - obj:
                                   styles: row
+                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }
                                   widgets:
                                     - label: { text: "GRAVITY", text_color: "${c_muted}" }
                                     - label: { id: ft_gravity, text: "-", text_color: "${c_text}" }
                               - obj:
                                   styles: row
+                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }
                                   widgets:
                                     - label: { text: "PRESSURE", text_color: "${c_muted}" }
                                     - label: { id: ft_pressure, text: "-", text_color: "${c_text}" }
                               - obj:
                                   styles: row
+                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }
                                   widgets:
                                     - label: { text: "EXT TEMP", text_color: "${c_muted}" }
                                     - label: { id: ft_ext_temp, text: "-", text_color: "${c_text}" }
                               - obj:
                                   styles: row
+                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }
                                   widgets:
                                     - label: { text: "RADIATION", text_color: "${c_muted}" }
                                     - label: { id: ft_ambient_radiation, text: "-", text_color: "${c_text}" }
                               - obj:
                                   styles: row
+                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }
                                   widgets:
                                     - label: { text: "BREATHABLE", text_color: "${c_muted}" }
                                     - label: { id: ft_breathable, text: "-", text_color: "${c_text}" }
@@ -2823,26 +3410,31 @@ lvgl:
                               - label: { id: ft_where, text: "-", text_font: "${font_mid}", text_color: "${c_text}" }
                               - obj:
                                   styles: row
+                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }
                                   widgets:
                                     - label: { text: "SYSTEM", text_color: "${c_muted}" }
-                                    - label: { id: ft_where_system, text: "-", text_color: "${c_text}" }
+                                    - label: { id: ft_where_system, text: "-", text_color: "${c_text}", flex_grow: 1, width: 10, long_mode: SCROLL_CIRCULAR, text_align: RIGHT }
                               - obj:
                                   styles: row
+                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }
                                   widgets:
                                     - label: { text: "JURISDICTION", text_color: "${c_muted}" }
-                                    - label: { id: ft_where_law, text: "-", text_color: "${c_text}" }
+                                    - label: { id: ft_where_law, text: "-", text_color: "${c_text}", flex_grow: 1, width: 10, long_mode: SCROLL_CIRCULAR, text_align: RIGHT }
                               - obj:
                                   styles: row
+                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }
                                   widgets:
                                     - label: { text: "CRIMESTAT", text_color: "${c_muted}" }
                                     - label: { id: ft_where_cs, text: "-", text_color: "${c_text}" }
                               - obj:
                                   styles: row
+                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }
                                   widgets:
                                     - label: { text: "WALLET", text_color: "${c_muted}" }
                                     - label: { id: ft_where_uec, text: "-", text_color: "${c_text}" }
                               - obj:
                                   styles: row
+                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }
                                   widgets:
                                     - label: { text: "MOVING", text_color: "${c_muted}" }
                                     - label: { id: ft_locomotion, text: "-", text_color: "${c_text}" }
@@ -2946,46 +3538,58 @@ lvgl:
                               - label: { id: fl_speed, text: "- m/s", text_font: "${font_big}", text_color: "${c_text}" }
                               - obj:
                                   styles: row
+                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }
                                   widgets:
                                     - label: { text: "ALT", text_color: "${c_muted}" }
                                     - label: { id: fl_alt, text: "-", text_color: "${c_text}" }
                               - obj:
                                   styles: row
+                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }
                                   widgets:
                                     - label: { text: "R-ALT", text_color: "${c_muted}" }
                                     - label: { id: fl_radar_alt, text: "-", text_color: "${c_text}" }
                               - obj:
                                   styles: row
+                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }
                                   widgets:
                                     - label: { text: "VSI", text_color: "${c_muted}" }
                                     - label: { id: fl_vsi, text: "-", text_color: "${c_text}" }
                               - obj:
                                   styles: row
+                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }
                                   widgets:
                                     - label: { text: "HDG", text_color: "${c_muted}" }
                                     - label: { id: fl_heading, text: "-", text_color: "${c_text}" }
                               - obj:
                                   styles: row
+                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }
                                   widgets:
                                     - label: { text: "G", text_color: "${c_muted}" }
                                     - label: { id: fl_g_current, text: "-", text_color: "${c_text}" }
                               - obj:
                                   styles: row
+                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }
                                   widgets:
                                     - label: { text: "G MAX", text_color: "${c_muted}" }
                                     - label: { id: fl_g_max, text: "-", text_color: "${c_text}" }
                               - obj:
                                   styles: row
+                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }
                                   widgets:
                                     - label: { text: "ATMO", text_color: "${c_muted}" }
                                     - label: { id: fl_atmo_density, text: "-", text_color: "${c_text}" }
                               - obj:
                                   styles: row
+                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }
                                   widgets:
                                     - label: { text: "MODE", text_color: "${c_muted}" }
                                     - label: { id: fl_master_mode, text: "-", text_color: "${c_text}" }
-                              - label: { text: "BOOST", text_color: "${c_muted}" }
-                              - bar: { id: fl_bar_boost, width: 100%, height: 10, min_value: 0, max_value: 100, value: 0 }
+                              - obj:
+                                  styles: row
+                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }
+                                  widgets:
+                                    - label: { text: "BOOST", text_color: "${c_muted}" }
+                                    - bar: { id: fl_bar_boost, flex_grow: 1, height: 10, min_value: 0, max_value: 100, value: 0 }
                         - label: { text: "FLIGHT", text_color: "${c_accent}", floating: true, align: TOP_LEFT, x: 10, y: "${legend_y}", pad_left: 6, pad_right: 6, pad_top: 0, pad_bottom: 0, bg_opa: COVER, bg_color: "${c_bg}", bg_grad_color: "${c_panel}", bg_grad_dir: VER, bg_main_stop: 128, bg_grad_stop: 128 }
                     - obj:
                         styles: bare
@@ -3125,6 +3729,7 @@ lvgl:
                                         - label: { id: fl_lbl_sr, align: RIGHT_MID, text: "R\n-", text_align: CENTER, text_color: "${c_text}" }
                               - obj:
                                   styles: row
+                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }
                                   widgets:
                                     - label: { text: "HULL", text_color: "${c_muted}" }
                                     - label: { id: fl_hull, text: "-", text_color: "${c_text}" }
@@ -3146,27 +3751,46 @@ lvgl:
                               - label: { id: fl_qt, text: "-", text_font: "${font_big}", text_color: "${c_text}" }
                               - obj:
                                   styles: row
+                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }
                                   widgets:
                                     - label: { text: "DEST", text_color: "${c_muted}" }
-                                    - label: { id: fl_qt_dest, text: "-", text_color: "${c_text}" }
+                                    - label: { id: fl_qt_dest, text: "-", text_color: "${c_text}", flex_grow: 1, width: 10, long_mode: SCROLL_CIRCULAR, text_align: RIGHT }
                               - obj:
                                   styles: row
+                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }
                                   widgets:
                                     - label: { text: "DIST", text_color: "${c_muted}" }
                                     - label: { id: fl_qt_dist, text: "-", text_color: "${c_text}" }
                               - obj:
                                   styles: row
+                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }
                                   widgets:
                                     - label: { text: "ETA", text_color: "${c_muted}" }
                                     - label: { id: fl_qt_eta, text: "-", text_color: "${c_text}" }
-                              - label: { text: "SPOOL", text_color: "${c_muted}" }
-                              - bar: { id: fl_bar_qt_spool, width: 100%, height: 10, min_value: 0, max_value: 100, value: 0 }
-                              - label: { text: "CALIBRATION", text_color: "${c_muted}" }
-                              - bar: { id: fl_bar_qt_calib, width: 100%, height: 10, min_value: 0, max_value: 100, value: 0 }
-                              - label: { text: "Q FUEL", text_color: "${c_muted}" }
-                              - bar: { id: fl_bar_qt_fuel, width: 100%, height: 10, min_value: 0, max_value: 100, value: 0 }
-                              - label: { text: "H2 FUEL", text_color: "${c_muted}" }
-                              - bar: { id: fl_bar_h2_fuel, width: 100%, height: 10, min_value: 0, max_value: 100, value: 0 }
+                              - obj:
+                                  styles: row
+                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }
+                                  widgets:
+                                    - label: { text: "SPOOL", text_color: "${c_muted}" }
+                                    - bar: { id: fl_bar_qt_spool, flex_grow: 1, height: 10, min_value: 0, max_value: 100, value: 0 }
+                              - obj:
+                                  styles: row
+                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }
+                                  widgets:
+                                    - label: { text: "CALIBRATION", text_color: "${c_muted}" }
+                                    - bar: { id: fl_bar_qt_calib, flex_grow: 1, height: 10, min_value: 0, max_value: 100, value: 0 }
+                              - obj:
+                                  styles: row
+                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }
+                                  widgets:
+                                    - label: { text: "Q FUEL", text_color: "${c_muted}" }
+                                    - bar: { id: fl_bar_qt_fuel, flex_grow: 1, height: 10, min_value: 0, max_value: 100, value: 0 }
+                              - obj:
+                                  styles: row
+                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }
+                                  widgets:
+                                    - label: { text: "H2 FUEL", text_color: "${c_muted}" }
+                                    - bar: { id: fl_bar_h2_fuel, flex_grow: 1, height: 10, min_value: 0, max_value: 100, value: 0 }
                         - label: { text: "QUANTUM", text_color: "${c_accent}", floating: true, align: TOP_LEFT, x: 10, y: "${legend_y}", pad_left: 6, pad_right: 6, pad_top: 0, pad_bottom: 0, bg_opa: COVER, bg_color: "${c_bg}", bg_grad_color: "${c_panel}", bg_grad_dir: VER, bg_main_stop: 128, bg_grad_stop: 128 }
                     - obj:
                         styles: bare
@@ -3184,71 +3808,85 @@ lvgl:
                               - label: { id: fl_pilot, text: "-", text_font: "${font_mid}", text_color: "${c_text}" }
                               - obj:
                                   styles: row
+                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }
                                   widgets:
                                     - label: { text: "ROLE", text_color: "${c_muted}" }
                                     - label: { id: fl_role, text: "-", text_color: "${c_text}" }
                               - obj:
                                   styles: row
+                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }
                                   widgets:
                                     - label: { text: "SEAT", text_color: "${c_muted}" }
                                     - label: { id: fl_seat, text: "-", text_color: "${c_text}" }
                               - obj:
                                   styles: row
+                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }
                                   widgets:
                                     - label: { text: "HEALTH", text_color: "${c_muted}" }
                                     - label: { id: fl_health, text: "-", text_color: "${c_text}" }
                               - obj:
                                   styles: row
+                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }
                                   widgets:
                                     - label: { text: "OXYGEN", text_color: "${c_muted}" }
                                     - label: { id: fl_oxygen, text: "-", text_color: "${c_text}" }
                               - obj:
                                   styles: row
+                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }
                                   widgets:
                                     - label: { text: "BODY TEMP", text_color: "${c_muted}" }
                                     - label: { id: fl_body_temp, text: "-", text_color: "${c_text}" }
                               - obj:
                                   styles: row
+                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }
                                   widgets:
                                     - label: { text: "HEART", text_color: "${c_muted}" }
                                     - label: { id: fl_heart_rate, text: "-", text_color: "${c_text}" }
                               - obj:
                                   styles: row
+                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }
                                   widgets:
                                     - label: { text: "HUNGER", text_color: "${c_muted}" }
                                     - label: { id: fl_hunger, text: "-", text_color: "${c_text}" }
                               - obj:
                                   styles: row
+                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }
                                   widgets:
                                     - label: { text: "THIRST", text_color: "${c_muted}" }
                                     - label: { id: fl_thirst, text: "-", text_color: "${c_text}" }
                               - obj:
                                   styles: row
+                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }
                                   widgets:
                                     - label: { text: "DRUGS", text_color: "${c_muted}" }
                                     - label: { id: fl_intoxication, text: "-", text_color: "${c_text}" }
                               - obj:
                                   styles: row
+                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }
                                   widgets:
                                     - label: { text: "GRAVITY", text_color: "${c_muted}" }
                                     - label: { id: fl_gravity, text: "-", text_color: "${c_text}" }
                               - obj:
                                   styles: row
+                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }
                                   widgets:
                                     - label: { text: "PRESSURE", text_color: "${c_muted}" }
                                     - label: { id: fl_pressure, text: "-", text_color: "${c_text}" }
                               - obj:
                                   styles: row
+                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }
                                   widgets:
                                     - label: { text: "EXT TEMP", text_color: "${c_muted}" }
                                     - label: { id: fl_ext_temp, text: "-", text_color: "${c_text}" }
                               - obj:
                                   styles: row
+                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }
                                   widgets:
                                     - label: { text: "RADIATION", text_color: "${c_muted}" }
                                     - label: { id: fl_ambient_radiation, text: "-", text_color: "${c_text}" }
                               - obj:
                                   styles: row
+                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }
                                   widgets:
                                     - label: { text: "BREATHABLE", text_color: "${c_muted}" }
                                     - label: { id: fl_breathable, text: "-", text_color: "${c_text}" }
@@ -3379,10 +4017,13 @@ lvgl:
                   widgets:
                     - label: { text: "POWER", text_color: "${c_muted}", width: 96 }
                     - button:
-                        id: fl_tile_pwr_all
+                        id: fl_key_pwr_all
                         styles: tile
                         flex_grow: 1
                         height: 100%
+                        bg_color: ${c_panel}
+                        border_color: ${c_key}
+                        text_color: ${c_text}
                         widgets: [label: { text: "PWR ALL", align: CENTER }]
                         on_long_press:
                           - mqtt.publish:
@@ -3697,13 +4338,22 @@ lvgl:
                               - label: { id: dr_speed, text: "- m/s", text_font: "${font_big}", text_color: "${c_text}" }
                               - obj:
                                   styles: row
+                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }
                                   widgets:
                                     - label: { text: "HDG", text_color: "${c_muted}" }
                                     - label: { id: dr_heading, text: "-", text_color: "${c_text}" }
-                              - label: { text: "FUEL", text_color: "${c_muted}" }
-                              - bar: { id: dr_bar_h2_fuel, width: 100%, height: 10, min_value: 0, max_value: 100, value: 0 }
-                              - label: { text: "BOOST", text_color: "${c_muted}" }
-                              - bar: { id: dr_bar_boost_reserves, width: 100%, height: 10, min_value: 0, max_value: 100, value: 0 }
+                              - obj:
+                                  styles: row
+                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }
+                                  widgets:
+                                    - label: { text: "FUEL", text_color: "${c_muted}" }
+                                    - bar: { id: dr_bar_h2_fuel, flex_grow: 1, height: 10, min_value: 0, max_value: 100, value: 0 }
+                              - obj:
+                                  styles: row
+                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }
+                                  widgets:
+                                    - label: { text: "BOOST", text_color: "${c_muted}" }
+                                    - bar: { id: dr_bar_boost_reserves, flex_grow: 1, height: 10, min_value: 0, max_value: 100, value: 0 }
                         - label: { text: "VEHICLE", text_color: "${c_accent}", floating: true, align: TOP_LEFT, x: 10, y: "${legend_y}", pad_left: 6, pad_right: 6, pad_top: 0, pad_bottom: 0, bg_opa: COVER, bg_color: "${c_bg}", bg_grad_color: "${c_panel}", bg_grad_dir: VER, bg_main_stop: 128, bg_grad_stop: 128 }
                     - obj:
                         styles: bare
@@ -3843,6 +4493,7 @@ lvgl:
                                         - label: { id: dr_lbl_sr, align: RIGHT_MID, text: "R\n-", text_align: CENTER, text_color: "${c_text}" }
                               - obj:
                                   styles: row
+                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }
                                   widgets:
                                     - label: { text: "HULL", text_color: "${c_muted}" }
                                     - label: { id: dr_hull, text: "-", text_color: "${c_text}" }
@@ -3864,46 +4515,55 @@ lvgl:
                               - label: { id: dr_pilot, text: "-", text_font: "${font_mid}", text_color: "${c_text}" }
                               - obj:
                                   styles: row
+                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }
                                   widgets:
                                     - label: { text: "ROLE", text_color: "${c_muted}" }
                                     - label: { id: dr_role, text: "-", text_color: "${c_text}" }
                               - obj:
                                   styles: row
+                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }
                                   widgets:
                                     - label: { text: "SEAT", text_color: "${c_muted}" }
                                     - label: { id: dr_seat, text: "-", text_color: "${c_text}" }
                               - obj:
                                   styles: row
+                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }
                                   widgets:
                                     - label: { text: "HEALTH", text_color: "${c_muted}" }
                                     - label: { id: dr_health, text: "-", text_color: "${c_text}" }
                               - obj:
                                   styles: row
+                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }
                                   widgets:
                                     - label: { text: "OXYGEN", text_color: "${c_muted}" }
                                     - label: { id: dr_oxygen, text: "-", text_color: "${c_text}" }
                               - obj:
                                   styles: row
+                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }
                                   widgets:
                                     - label: { text: "BODY TEMP", text_color: "${c_muted}" }
                                     - label: { id: dr_body_temp, text: "-", text_color: "${c_text}" }
                               - obj:
                                   styles: row
+                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }
                                   widgets:
                                     - label: { text: "HEART", text_color: "${c_muted}" }
                                     - label: { id: dr_heart_rate, text: "-", text_color: "${c_text}" }
                               - obj:
                                   styles: row
+                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }
                                   widgets:
                                     - label: { text: "HUNGER", text_color: "${c_muted}" }
                                     - label: { id: dr_hunger, text: "-", text_color: "${c_text}" }
                               - obj:
                                   styles: row
+                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }
                                   widgets:
                                     - label: { text: "THIRST", text_color: "${c_muted}" }
                                     - label: { id: dr_thirst, text: "-", text_color: "${c_text}" }
                               - obj:
                                   styles: row
+                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }
                                   widgets:
                                     - label: { text: "DRUGS", text_color: "${c_muted}" }
                                     - label: { id: dr_intoxication, text: "-", text_color: "${c_text}" }
@@ -3916,10 +4576,13 @@ lvgl:
                   widgets:
                     - label: { text: "POWER", text_color: "${c_muted}", width: 96 }
                     - button:
-                        id: dr_tile_pwr_all
+                        id: dr_key_pwr_all
                         styles: tile
                         flex_grow: 1
                         height: 100%
+                        bg_color: ${c_panel}
+                        border_color: ${c_key}
+                        text_color: ${c_text}
                         widgets: [label: { text: "PWR ALL", align: CENTER }]
                         on_long_press:
                           - mqtt.publish:
