@@ -413,6 +413,8 @@ lvgl:
       border_color: ${c_key}
       border_width: 1
       radius: 6
+      pad_left: 4
+      pad_right: 4
       shadow_width: 0
       text_color: ${c_text}
   theme:
@@ -660,7 +662,7 @@ lvgl:
                       styles: cmd_button
                       flex_grow: 1
                       height: 100%
-                      widgets: [label: { text: GEAR, align: CENTER }]
+                      widgets: [label: { text: GEAR, align: CENTER, width: 100%, long_mode: WRAP, text_align: CENTER }]
                       on_click:
                         - mqtt.publish:
                             topic: ${base}/cmd/trigger
@@ -670,7 +672,7 @@ lvgl:
                       styles: cmd_button
                       flex_grow: 1
                       height: 100%
-                      widgets: [label: { text: LIGHTS, align: CENTER }]
+                      widgets: [label: { text: LIGHTS, align: CENTER, width: 100%, long_mode: WRAP, text_align: CENTER }]
                       on_click:
                         - mqtt.publish:
                             topic: ${base}/cmd/trigger

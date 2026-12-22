@@ -93,7 +93,7 @@ def bar_row(caption, bar_id):
     styles: row
     layout: {{ type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }}
     widgets:
-{indent(lbl(text=caption, color="c_muted") + f"- bar: {{ id: {bar_id}, flex_grow: 1, height: 10, min_value: 0, max_value: 100, value: 0 }}\n", 6)}"""
+{indent(lbl(text=caption, color="c_muted") + f"- bar: {{ id: {bar_id}, flex_grow: 1, height: 10, min_value: 0, max_value: 100, value: 0, radius: 2, bg_color: ${{c_dim}}, bg_opa: COVER, indicator: {{ bg_color: ${{c_accent}}, radius: 2 }} }}\n", 6)}"""
 
 def panel(title, body, grow=1):
     """A framed panel with its title on the frame line (lvgl_common.legend_wrap)."""
@@ -377,7 +377,7 @@ doc = f"""# Complete HUD for the 10.1" (1280x800, landscape), with one page per 
 # or boat) and ON FOOT (walking, EVA, or anything else). Changing page is a display update
 # only; nothing is sent to the game.
 #
-# Status tiles: blue on, grey off, amber moving, dark not installed or no value. A tile with an
+# Status tiles: amber on, outlined off, dark amber moving, dark not installed or no value. A tile with an
 # action toggles its system when tapped (the action is the one the SDK field catalog gives for
 # that field); PWR ALL and CORE need a long press. Buttons publish a command only when touched,
 # never in reaction to telemetry (Star Citizen Developer Terms); they need

@@ -328,6 +328,8 @@ STYLES = """  style_definitions:
       border_color: ${c_key}
       border_width: 1
       radius: 6
+      pad_left: 4
+      pad_right: 4
       shadow_width: 0
       text_color: ${c_text}
   theme:

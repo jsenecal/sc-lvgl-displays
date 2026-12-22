@@ -119,7 +119,9 @@ def eta(label_id, prefix="ETA "):
 # ---- widgets ---------------------------------------------------------------------------------
 
 def button(p, key, text_, action, label_id=None):
-    lbl = f"{{ id: {label_id}, text: {text_}, align: CENTER }}" if label_id else f"{{ text: {text_}, align: CENTER }}"
+    # A label too long for a narrow button wraps onto two centred lines.
+    fit = "align: CENTER, width: 100%, long_mode: WRAP, text_align: CENTER"
+    lbl = f"{{ id: {label_id}, text: {text_}, {fit} }}" if label_id else f"{{ text: {text_}, {fit} }}"
     return f"""- button:
     id: {p}_btn_{key}
     styles: cmd_button
@@ -189,8 +191,14 @@ def bar(id_):
 
 
 def bar_value(p, field, caption):
-    """A bar on the same row as its caption."""
+    """A bar on the same row as its caption. The boost bar turns red while boost is critical."""
     on(f"state/{field}", bar_update(f"{p}_bar_{field}"))
+    if field == "boost_reserves":
+        on("state/boost_critical", f"""      - lvgl.widget.update:
+          id: {p}_bar_{field}
+          indicator:
+            bg_color: !lambda 'return theme_color(x == "ON" ? ${{c_bad}} : ${{c_accent}});'
+""")
     return bar_row(caption, f"{p}_bar_{field}")
 
 
@@ -312,8 +320,45 @@ def wrapped(id_, field, font="font_small"):
     return text(id_, font, extra=", width: 100%, long_mode: WRAP")
 
 
-def header(p, name_field="veh_name", location=True):
-    """Vehicle (or player) name, location, armistice badge and link status."""
+# Hints in a ship's header: a chip shows only while its setting is on.
+HINTS = [("course_prediction", "CRS PRED"), ("hud_adv_scm", "ADV HUD"), ("hud_adv_nav", "ADV NAV"),
+         ("hud_labels", "HUD LBL"), ("ifcs_spacebrake_boost", "BRAKE BOOST"),
+         ("ifcs_g_safe_boost_off", "BOOST NO G-SAFE")]
+CHIP = "radius: 3, pad_left: 6, pad_right: 6, pad_top: 1, pad_bottom: 1, border_width: 1"
+
+
+def show_if(widget_id, cond):
+    return f"""      - if:
+          condition:
+            lambda: 'return {cond};'
+          then:
+            - lvgl.widget.show: {widget_id}
+          else:
+            - lvgl.widget.hide: {widget_id}
+"""
+
+
+def hints(p):
+    """The operator mode (MINING, COMBAT...) and the setting chips."""
+    on("state/operator_mode", f"""      - lvgl.label.update:
+          id: {p}_opmode
+          text: !lambda |-
+            std::string v = x;
+            for (auto &c : v) if (c == '_') c = ' ';
+            return v;
+""" + show_if(f"{p}_opmode", 'x != "none" && x != "---" && x != "INACTIVE" && !x.empty()'))
+    out = (f'- label: {{ id: {p}_opmode, text: "", hidden: true, {CHIP}, border_color: ${{c_accent}}, '
+           'text_color: ${c_text} }\n')
+    for field, text_ in HINTS:
+        on(f"state/{field}", show_if(f"{p}_hint_{field}", 'x == "ON"'))
+        out += (f'- label: {{ id: {p}_hint_{field}, text: "{text_}", hidden: true, {CHIP}, '
+                'border_color: ${c_frame}, text_color: ${c_muted} }\n')
+    return out
+
+
+def header(p, name_field="veh_name", location=True, ship=False):
+    """Vehicle (or player) name, location, armistice badge and link status; in a ship, also the
+    operator mode and setting hints."""
     on(f"state/{name_field}", label(f"{p}_name", f'return {DASH}x;'))
     on("bridge/status", link_status_paint(f"{p}_status", f"{p}_link_dot"))
     on("state/armistice_zone", f"""      - if:
@@ -328,8 +373,8 @@ def header(p, name_field="veh_name", location=True):
     if location:
         on("state/location", label(f"{p}_location", 'return x == "none" ? std::string("") : x;'))
         extra = '- label: { id: ' + p + '_location, text: "", text_color: ${c_muted} }\n'
-    extra += ('- obj: { styles: bare, flex_grow: 1, height: 1 }\n'
-              '- label: { id: ' + p + '_armistice, text: "ARMISTICE", hidden: true, bg_color: ${c_accent}, '
+    extra += '- obj: { styles: bare, flex_grow: 1, height: 1 }\n' + (hints(p) if ship else "")
+    extra += ('- label: { id: ' + p + '_armistice, text: "ARMISTICE", hidden: true, bg_color: ${c_accent}, '
               'bg_opa: COVER, text_color: ${c_ink}, radius: 3, pad_left: 8, pad_right: 8, pad_top: 2, pad_bottom: 2 }\n')
     body = (text(f"{p}_name", "font_mid", "c_accent") + extra + link_dot(f"{p}_link_dot")
             + text(f"{p}_status", color="c_warn", value="BRIDGE OFFLINE"))
@@ -410,12 +455,13 @@ def wire_veils():
     return globals_, anims
 
 
-def pages(screens, pad, gap, anims=""):
-    """The lvgl block: one page per (id, widgets); the first is shown at boot."""
+def pages(screens, pad, gap, anims="", top=""):
+    """The lvgl block: one page per (id, widgets); the first is shown at boot. `top`: widgets
+    of LVGL's top layer, over every page."""
     out = f"""
 lvgl:
   default_font: ${{font_small}}
-{STYLES}{anims}  pages:
+{STYLES}{anims}{top}  pages:
 """
     for pid, widgets in screens:
         out += f"""    - id: {pid}
@@ -486,9 +532,9 @@ def flight_page():
                + button(p, "quantum", "QUANTUM", "v_toggle_qdrive_engagement")
                + button(p, "doors", "DOORS", "v_toggle_all_doors")
                + button(p, "locks", "LOCKS", "v_toggle_all_doorlocks")
-               + button(p, "atc", "ATC", "v_atc_request"))
+               + button(p, "atc", "ATC", "v_atc_request") + emergency_button(p))
 
-    return ("page_flight", header(p) + main + tile_row("IFCS", ifcs) + tile_row("SYSTEMS", systems)
+    return ("page_flight", header(p, ship=True) + main + tile_row("IFCS", ifcs) + tile_row("SYSTEMS", systems)
             + warn_row(p) + box(buttons, grow=2))
 
 
@@ -559,7 +605,7 @@ def quantum_page():
                + shields_panel(p, grow=4, slots=grid), grow=7)
     buttons = (focus_button(p, "qt_dismissed", "FLIGHT PAGE")
                + button(p, "quantum", "QUANTUM", "v_toggle_qdrive_engagement"))
-    return ("page_quantum", header(p) + main + warn_row(p) + box(buttons, grow=2))
+    return ("page_quantum", header(p, ship=True) + main + warn_row(p) + box(buttons, grow=2))
 
 
 def combat_page():
@@ -584,8 +630,157 @@ def combat_page():
              + toggle(p, "wpn_gimbal", "GIMBAL", "v_weapon_gimbals_state_toggle", on_values=("OFF",))
              + toggle(p, "wpn_stagger", "STAGGER", "v_weapon_staggered_fire_toggle"))
     buttons = (focus_button(p, "combat_dismissed", "FLIGHT PAGE")
-               + button(p, "scm", "SCM", "v_master_mode_set_scm"))
-    return ("page_combat", header(p) + main + tile_row("SYSTEMS", power) + warn_row(p) + box(buttons, grow=2))
+               + button(p, "scm", "SCM", "v_master_mode_set_scm") + emergency_button(p))
+    return ("page_combat", header(p, ship=True) + main + tile_row("SYSTEMS", power) + warn_row(p) + box(buttons, grow=2))
+
+
+# Emergency actions, which the bridge only accepts with "confirmed": true: one EMERGENCY button
+# opens a modal; an action is armed by a first tap and sent by a second within 3 s.
+EMERGENCY = [("eject", "EJECT", "v_eject"), ("exit", "EXIT SEAT", "v_emergency_exit"),
+             ("destruct", "SELF-DESTRUCT", "v_self_destruct"), ("jettison", "JETTISON CARGO", "v_jettison_volatile_cargo")]
+
+
+def emergency_button(p):
+    return f"""- button:
+    id: {p}_btn_emergency
+    styles: cmd_button
+    flex_grow: 1
+    height: 100%
+    border_color: ${{c_bad}}
+    widgets: [label: {{ text: "EMERGENCY", align: CENTER, text_color: ${{c_bad}} }}]
+    on_click:
+      - script.execute: emg_disarm
+      - lvgl.widget.show: emg_modal
+"""
+
+
+def emergency_modal():
+    """The modal on LVGL's top layer, over every page."""
+    def key(k, text_, action):
+        return f"""- button:
+    id: emg_btn_{k}
+    styles: cmd_button
+    flex_grow: 1
+    height: 80
+    border_color: ${{c_bad}}
+    widgets: [label: {{ id: emg_lbl_{k}, text: "{text_}", align: CENTER, text_color: ${{c_bad}} }}]
+    on_click:
+      - if:
+          condition:
+            lambda: 'return id(emg_armed) == "{k}";'
+          then:
+            - mqtt.publish:
+                topic: ${{base}}/cmd/trigger
+                payload: '{{"action":"{action}","source":"${{source}}/emergency/{k}","confirmed":true}}'
+            - script.execute: emg_close
+          else:
+            - script.execute: emg_disarm
+            - lambda: 'id(emg_armed) = "{k}";'
+            - lvgl.widget.update:
+                id: emg_btn_{k}
+                bg_color: !lambda 'return theme_color(${{c_bad}});'
+            - lvgl.label.update:
+                id: emg_lbl_{k}
+                text: "TAP AGAIN: {text_}"
+                text_color: !lambda 'return theme_color(${{c_ink}});'
+            - script.execute: emg_timeout
+"""
+    def pair(a, b):
+        return box(key(*a) + key(*b), grow=0, gap=12).replace("flex_grow: 0", "height: SIZE_CONTENT")
+    body = (text(None, "font_mid", "c_bad", "EMERGENCY")
+            + text(None, color="c_muted", value="Tap an action, then tap it again within 3 s to confirm.",
+                   extra=", width: 100%, long_mode: WRAP, text_align: CENTER")
+            + pair(EMERGENCY[0], EMERGENCY[1]) + pair(EMERGENCY[2], EMERGENCY[3])
+            + """- button:
+    styles: cmd_button
+    width: 100%
+    height: 60
+    widgets: [label: { text: "CANCEL", align: CENTER }]
+    on_click:
+      - script.execute: emg_close
+""")
+    return f"""  top_layer:
+    widgets:
+      - obj:
+          id: emg_modal
+          hidden: true
+          width: 100%
+          height: 100%
+          bg_color: ${{c_bg}}
+          bg_opa: 85%
+          border_width: 0
+          radius: 0
+          pad_all: 0
+          scrollable: false
+          widgets:
+            - obj:
+                styles: panel
+                align: CENTER
+                width: 70%
+                height: SIZE_CONTENT
+                pad_all: 20
+                border_color: ${{c_bad}}
+                scrollable: false
+                layout: {{ type: flex, flex_flow: COLUMN, flex_align_cross: CENTER, pad_row: 14 }}
+                widgets:
+{indent(body, 16)}"""
+
+
+EMERGENCY_SCRIPTS = """  - id: emg_disarm
+    then:
+      - lambda: 'id(emg_armed) = "";'
+""" + "".join(f"""      - lvgl.widget.update:
+          id: emg_btn_{k}
+          bg_color: !lambda 'return theme_color(${{c_panel}});'
+      - lvgl.label.update:
+          id: emg_lbl_{k}
+          text: "{t}"
+          text_color: !lambda 'return theme_color(${{c_bad}});'
+""" for k, t, _ in EMERGENCY) + """  - id: emg_timeout
+    mode: restart
+    then:
+      - delay: 3s
+      - script.execute: emg_disarm
+  - id: emg_close
+    then:
+      - script.execute: emg_disarm
+      - lvgl.widget.hide: emg_modal
+"""
+
+EMERGENCY_GLOBALS = """  - id: emg_armed
+    type: std::string
+    initial_value: '""'
+"""
+
+
+def mining_page():
+    """Shown while the seat is in mining mode. The game's telemetry has no mining data (laser,
+    rock, cargo), so the page keeps the flight data that matters while mining and the mining
+    controls."""
+    p = "mn"
+    on("state/speed", speed_text(f"{p}_speed"))
+    flight = title("FLIGHT") + text(f"{p}_speed", "font_big", "c_accent")
+    flight += "".join(value(p, f, cap, unit) for f, cap, unit in [
+        ("alt", "ALT", "m"), ("radar_alt", "R-ALT", "m"), ("vsi", "VSI", "m/s"),
+        ("heading", "HDG", "deg"), ("g_current", "G", "G")])
+    flight += bar_value(p, "boost_reserves", "BOOST")
+    main = box(shields_panel(p, slots=7) + panel(flight, grow=4, veiled=ship_off(p, "flight"), slots=7)
+               + panel(title("PILOT") + vitals(p, VITALS + DRUGS), grow=4, slots=7), grow=7)
+    systems = (key(p, "pwr_all", "PWR ALL", "v_power_toggle")
+               + toggle(p, "pwr_engines", "ENG", "v_power_toggle_thrusters")
+               + toggle(p, "pwr_shields", "SHLD", "v_power_toggle_shields")
+               + toggle(p, "gear", "GEAR", "v_toggle_landing_system", **DEP)
+               + toggle(p, "lights", "LIGHTS", "v_lights")
+               + toggle(p, "light_amp", "L-AMP", "v_light_amplification_toggle")
+               + toggle(p, "ifcs_coupled", "DECOUPLE", "v_ifcs_vector_decoupling_toggle", on_values=("OFF",))
+               + toggle(p, "ifcs_speed_limiter", "SPD LIM", "v_ifcs_speed_limiter_toggle"))
+    buttons = (button(p, "flight_mode", "FLIGHT MODE", "v_set_flight_mode")
+               + button(p, "scan_mode", "SCAN MODE", "v_set_scan_mode")
+               + button(p, "laser_type", "LASER TYPE", "v_toggle_mining_laser_type")
+               + button(p, "modifier", "MODIFIER", "v_mining_use_permanent_modifier")
+               + emergency_button(p))
+    return ("page_mining", header(p, ship=True) + main + tile_row("SYSTEMS", systems) + warn_row(p)
+            + box(buttons, grow=2))
 
 
 def drive_page():
@@ -671,7 +866,13 @@ CHOOSE_PAGE = choose_page_yaml("""- if:
                 then:
                   - lvgl.page.show: page_quantum
                 else:
-                  - lvgl.page.show: page_flight
+                  - if:
+                      condition:
+                        lambda: 'return id(operator_mode).state == "MINING";'
+                      then:
+                        - lvgl.page.show: page_mining
+                      else:
+                        - lvgl.page.show: page_flight
     else:
       - if:
           condition:
@@ -684,7 +885,7 @@ CHOOSE_PAGE = choose_page_yaml("""- if:
           else:
             - lvgl.page.show: page_foot
 """, "# seated in a spaceship -> combat for 20 s after a hit, a missile or a major shield warning,\n"
-   "# else quantum while the drive aligns or travels, else flight (each focus page can be left\n"
+   "# else quantum while the drive aligns or travels, else mining in mining mode, else flight (each focus page can be left\n"
    "# for flight until its situation ends); seated in a ground vehicle, grav-lev or boat ->\n"
    "# driving; anything else (on foot, EVA, no data) -> on foot.")
 
@@ -710,10 +911,10 @@ def full():
     BLINKERS.clear()
     SUBS.clear()
     VEILS.clear()
-    screens = [flight_page(), quantum_page(), combat_page(), drive_page(), foot_page()]
+    screens = [flight_page(), quantum_page(), combat_page(), mining_page(), drive_page(), foot_page()]
     veil_globals, anims = wire_veils()
     alarm = wire_alarms([pid for pid, _ in screens])
-    for t in ("state/locomotion", "state/veh_type"):
+    for t in ("state/locomotion", "state/veh_type", "state/operator_mode"):
         on(t, "      - script.execute: choose_page\n")
     on("state/qt_state", f"""      - lambda: |-
           if (!({QT_ACTIVE})) {{ id(qt_dismissed) = false; id(qt_total) = 0; }}
@@ -727,10 +928,11 @@ def full():
             - script.execute: combat_hold
 """)
     title_ = ("Full cockpit, landscape: 7\" (1024x600). Design E. Pages chosen automatically: "
-              "OFFLINE (at boot and with no link), FLIGHT, QUANTUM, COMBAT, DRIVING and ON FOOT.")
-    return (HEADER.format(title=title_) + text_sensors() + CHOOSE_PAGE + FOCUS_SCRIPTS
-            + pages(screens, 10, 8, anims)
-            + blink_yaml(extra_globals=FOCUS_GLOBALS + veil_globals + ALARM_GLOBALS, extra_steps=alarm))
+              "OFFLINE (at boot and with no link), FLIGHT, QUANTUM, COMBAT, MINING, DRIVING and ON FOOT.")
+    return (HEADER.format(title=title_) + text_sensors() + CHOOSE_PAGE + FOCUS_SCRIPTS + EMERGENCY_SCRIPTS
+            + pages(screens, 10, 8, anims, top=emergency_modal())
+            + blink_yaml(extra_globals=FOCUS_GLOBALS + veil_globals + ALARM_GLOBALS + EMERGENCY_GLOBALS,
+                         extra_steps=alarm))
 
 
 # ---- 4.3": one page ---------------------------------------------------------------------------

@@ -3,7 +3,7 @@
 # or boat) and ON FOOT (walking, EVA, or anything else). Changing page is a display update
 # only; nothing is sent to the game.
 #
-# Status tiles: blue on, grey off, amber moving, dark not installed or no value. A tile with an
+# Status tiles: amber on, outlined off, dark amber moving, dark not installed or no value. A tile with an
 # action toggles its system when tapped (the action is the one the SDK field catalog gives for
 # that field); PWR ALL and CORE need a long press. Buttons publish a command only when touched,
 # never in reaction to telemetry (Star Citizen Developer Terms); they need
@@ -3641,7 +3641,7 @@ lvgl:
                                   layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }
                                   widgets:
                                     - label: { text: "BOOST", text_color: "${c_muted}" }
-                                    - bar: { id: fl_bar_boost, flex_grow: 1, height: 10, min_value: 0, max_value: 100, value: 0 }
+                                    - bar: { id: fl_bar_boost, flex_grow: 1, height: 10, min_value: 0, max_value: 100, value: 0, radius: 2, bg_color: "${c_dim}", bg_opa: COVER, indicator: { bg_color: "${c_accent}", radius: 2 } }
                         - label: { text: "FLIGHT", text_color: "${c_accent}", floating: true, align: TOP_LEFT, x: 10, y: "${legend_y}", pad_left: 6, pad_right: 6, pad_top: 0, pad_bottom: 0, bg_opa: COVER, bg_color: "${c_bg}", bg_grad_color: "${c_panel}", bg_grad_dir: VER, bg_main_stop: 128, bg_grad_stop: 128 }
                     - obj:
                         styles: bare
@@ -3824,25 +3824,25 @@ lvgl:
                                   layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }
                                   widgets:
                                     - label: { text: "SPOOL", text_color: "${c_muted}" }
-                                    - bar: { id: fl_bar_qt_spool, flex_grow: 1, height: 10, min_value: 0, max_value: 100, value: 0 }
+                                    - bar: { id: fl_bar_qt_spool, flex_grow: 1, height: 10, min_value: 0, max_value: 100, value: 0, radius: 2, bg_color: "${c_dim}", bg_opa: COVER, indicator: { bg_color: "${c_accent}", radius: 2 } }
                               - obj:
                                   styles: row
                                   layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }
                                   widgets:
                                     - label: { text: "CALIBRATION", text_color: "${c_muted}" }
-                                    - bar: { id: fl_bar_qt_calib, flex_grow: 1, height: 10, min_value: 0, max_value: 100, value: 0 }
+                                    - bar: { id: fl_bar_qt_calib, flex_grow: 1, height: 10, min_value: 0, max_value: 100, value: 0, radius: 2, bg_color: "${c_dim}", bg_opa: COVER, indicator: { bg_color: "${c_accent}", radius: 2 } }
                               - obj:
                                   styles: row
                                   layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }
                                   widgets:
                                     - label: { text: "Q FUEL", text_color: "${c_muted}" }
-                                    - bar: { id: fl_bar_qt_fuel, flex_grow: 1, height: 10, min_value: 0, max_value: 100, value: 0 }
+                                    - bar: { id: fl_bar_qt_fuel, flex_grow: 1, height: 10, min_value: 0, max_value: 100, value: 0, radius: 2, bg_color: "${c_dim}", bg_opa: COVER, indicator: { bg_color: "${c_accent}", radius: 2 } }
                               - obj:
                                   styles: row
                                   layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }
                                   widgets:
                                     - label: { text: "H2 FUEL", text_color: "${c_muted}" }
-                                    - bar: { id: fl_bar_h2_fuel, flex_grow: 1, height: 10, min_value: 0, max_value: 100, value: 0 }
+                                    - bar: { id: fl_bar_h2_fuel, flex_grow: 1, height: 10, min_value: 0, max_value: 100, value: 0, radius: 2, bg_color: "${c_dim}", bg_opa: COVER, indicator: { bg_color: "${c_accent}", radius: 2 } }
                         - label: { text: "QUANTUM", text_color: "${c_accent}", floating: true, align: TOP_LEFT, x: 10, y: "${legend_y}", pad_left: 6, pad_right: 6, pad_top: 0, pad_bottom: 0, bg_opa: COVER, bg_color: "${c_bg}", bg_grad_color: "${c_panel}", bg_grad_dir: VER, bg_main_stop: 128, bg_grad_stop: 128 }
                     - obj:
                         styles: bare
@@ -4399,13 +4399,13 @@ lvgl:
                                   layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }
                                   widgets:
                                     - label: { text: "FUEL", text_color: "${c_muted}" }
-                                    - bar: { id: dr_bar_h2_fuel, flex_grow: 1, height: 10, min_value: 0, max_value: 100, value: 0 }
+                                    - bar: { id: dr_bar_h2_fuel, flex_grow: 1, height: 10, min_value: 0, max_value: 100, value: 0, radius: 2, bg_color: "${c_dim}", bg_opa: COVER, indicator: { bg_color: "${c_accent}", radius: 2 } }
                               - obj:
                                   styles: row
                                   layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, flex_align_cross: CENTER, pad_column: 10 }
                                   widgets:
                                     - label: { text: "BOOST", text_color: "${c_muted}" }
-                                    - bar: { id: dr_bar_boost_reserves, flex_grow: 1, height: 10, min_value: 0, max_value: 100, value: 0 }
+                                    - bar: { id: dr_bar_boost_reserves, flex_grow: 1, height: 10, min_value: 0, max_value: 100, value: 0, radius: 2, bg_color: "${c_dim}", bg_opa: COVER, indicator: { bg_color: "${c_accent}", radius: 2 } }
                         - label: { text: "VEHICLE", text_color: "${c_accent}", floating: true, align: TOP_LEFT, x: 10, y: "${legend_y}", pad_left: 6, pad_right: 6, pad_top: 0, pad_bottom: 0, bg_opa: COVER, bg_color: "${c_bg}", bg_grad_color: "${c_panel}", bg_grad_dir: VER, bg_main_stop: 128, bg_grad_stop: 128 }
                     - obj:
                         styles: bare
