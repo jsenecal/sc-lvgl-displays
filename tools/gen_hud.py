@@ -6,7 +6,7 @@ import re
 from collections import defaultdict
 from pathlib import Path
 
-from lvgl_common import SCROLL_FIT, YES_NO_EXPR, clean_text, distance_text, number, power_key, choose_page_yaml, legend_wrap, link_dot, link_hooks, link_status_paint, FACES, ann_paint, blink_yaml, face_update, flag_paint, shield_gauge, speed_text, total_update
+from lvgl_common import LOW_LIMITS, low_colour, SCROLL_FIT, YES_NO_EXPR, clean_text, distance_text, number, power_key, choose_page_yaml, legend_wrap, link_dot, link_hooks, link_status_paint, FACES, ann_paint, blink_yaml, face_update, flag_paint, shield_gauge, speed_text, total_update
 
 ACTIONS = defaultdict(list)   # topic -> list of YAML action blocks (6-space indented)
 ORDER = []
@@ -203,6 +203,8 @@ def rows(p, fields):
             text_value(f, f"{p}_{f}", unit)
         if f in ALERTS:
             alert_colour(f, f"{p}_{f}")
+        if f in LOW_LIMITS:
+            on(f"state/{f}", low_colour(f, f"{p}_{f}"))
         out += row(cap, f"{p}_{f}")
     return out
 

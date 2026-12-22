@@ -305,6 +305,68 @@ text_sensor:
           state:
             checked: !lambda 'return x == "ON";'
 
+  - platform: mqtt_subscribe
+    id: pwr_shields
+    topic: ${base}/state/pwr_shields
+    on_value:
+      - lambda: 'id(last_rx) = millis();'
+      - if:
+          condition:
+            lambda: 'return x == "OFF";'
+          then:
+            - if:
+                condition:
+                  lambda: 'return !id(veil_on_pwr_shields) || id(veil_lifting_pwr_shields);'
+                then:
+                  - lvgl.animation.stop: veil_up_pwr_shields
+                  - lambda: 'id(veil_on_pwr_shields) = true; id(veil_lifting_pwr_shields) = false;'
+                  - lvgl.label.update:
+                      id: c_veil_shields_txt
+                      text: "SHIELDS OFFLINE"
+                  - lvgl.widget.update:
+                      id: c_veil_shields
+                      opa: 0%
+                  - lvgl.widget.show: c_veil_shields
+                  - lvgl.animation.start: veil_down_pwr_shields
+          else:
+            - if:
+                condition:
+                  lambda: 'return x == "ON" && id(veil_on_pwr_shields) && !id(veil_lifting_pwr_shields);'
+                then:
+                  - lambda: 'id(veil_lifting_pwr_shields) = true;'
+                  - lvgl.label.update:
+                      id: c_veil_shields_txt
+                      text: "POWERING UP"
+                  - lvgl.animation.start: veil_up_pwr_shields
+                else:
+                  - if:
+                      condition:
+                        lambda: 'return x != "ON" && id(veil_on_pwr_shields);'
+                      then:
+                        - lvgl.animation.stop: veil_up_pwr_shields
+                        - lambda: 'id(veil_on_pwr_shields) = false; id(veil_lifting_pwr_shields) = false;'
+                        - lvgl.widget.hide: c_veil_shields
+                        - lvgl.widget.update:
+                            id: c_veil_shields
+                            opa: 100%
+                        - lvgl.label.update:
+                            id: c_veil_shields_txt
+                            text: "SHIELDS OFFLINE"
+
+  - platform: mqtt_subscribe
+    id: ann_hit
+    topic: ${base}/state/ann_hit
+    on_value:
+      - lambda: 'id(last_rx) = millis();'
+      - lambda: 'id(alarm_hit) = x.rfind("MAJOR", 0) == 0;'
+
+  - platform: mqtt_subscribe
+    id: ann_misl
+    topic: ${base}/state/ann_misl
+    on_value:
+      - lambda: 'id(last_rx) = millis();'
+      - lambda: 'id(alarm_misl) = x.rfind("MAJOR", 0) == 0;'
+
 # Page choice, a display update only (nothing is sent to the game): no link -> offline;
 # otherwise the cockpit page.
 script:
@@ -360,6 +422,31 @@ lvgl:
         bg_color: ${c_accent}
         border_color: ${c_accent}
         text_color: ${c_ink}
+  animations:
+    - id: veil_down_pwr_shields
+      duration: 400ms
+      widgets:
+      - id: c_veil_shields
+        opa: { from: 0%, to: 100% }
+    - id: veil_up_pwr_shields
+      duration: 1500ms
+      timing: ease_in
+      widgets:
+      - id: c_veil_shields
+        opa: { from: 100%, to: 0% }
+      on_stop:
+        - if:
+            condition:
+              lambda: 'return id(veil_lifting_pwr_shields);'
+            then:
+              - lambda: 'id(veil_on_pwr_shields) = false; id(veil_lifting_pwr_shields) = false;'
+              - lvgl.widget.hide: c_veil_shields
+              - lvgl.widget.update:
+                  id: c_veil_shields
+                  opa: 100%
+              - lvgl.label.update:
+                  id: c_veil_shields_txt
+                  text: "SHIELDS OFFLINE"
   pages:
     - id: cockpit
       bg_color: ${c_bg}
@@ -528,6 +615,21 @@ lvgl:
                           - label: { text: "HULL", text_color: "${c_muted}" }
                           - label: { id: c_hull, text: "-", text_color: "${c_text}" }
                       - bar: { id: c_bar_hull, width: 100%, height: 8, min_value: 0, max_value: 100, value: 0, radius: 2, bg_color: "${c_dim}", bg_opa: COVER, indicator: { bg_color: "${c_accent}", radius: 2 } }
+                  - obj:
+                      id: c_veil_shields
+                      hidden: true
+                      align: TOP_LEFT
+                      width: 100%
+                      height: 100%
+                      radius: 6
+                      bg_color: ${c_bg}
+                      bg_opa: 85%
+                      border_color: ${c_frame}
+                      border_width: 1
+                      pad_all: 0
+                      scrollable: false
+                      widgets:
+                      - label: { id: c_veil_shields_txt, text: "SHIELDS OFFLINE", align: CENTER, width: 90%, long_mode: WRAP, text_align: CENTER, text_font: "${font_mid}", text_color: "${c_muted}" }
                   - label: { text: "SHIELDS", text_color: "${c_accent}", floating: true, align: TOP_LEFT, x: 10, y: "${legend_y}", pad_left: 6, pad_right: 6, pad_top: 0, pad_bottom: 0, bg_opa: COVER, bg_color: "${c_bg}", bg_grad_color: "${c_panel}", bg_grad_dir: VER, bg_main_stop: 128, bg_grad_stop: 128 }
               - obj:
                   styles: bare
@@ -573,9 +675,90 @@ lvgl:
                         - mqtt.publish:
                             topic: ${base}/cmd/trigger
                             payload: '{"action":"v_lights","source":"${source}/lights"}'
+        - obj:
+            id: cockpit_alarm
+            hidden: true
+            align: TOP_LEFT
+            width: 100%
+            height: 100%
+            bg_opa: TRANSP
+            border_width: 0
+            radius: 0
+            pad_all: 0
+            clickable: false
+            scrollable: false
+            widgets:
+            - obj:
+                align: TOP_MID
+                width: 100%
+                height: 3
+                bg_color: ${c_bad}
+                bg_opa: COVER
+                border_width: 0
+                radius: 0
+                shadow_color: ${c_bad}
+                shadow_width: 28
+                shadow_spread: 2
+                shadow_opa: 70%
+                clickable: false
+                scrollable: false
+            - obj:
+                align: BOTTOM_MID
+                width: 100%
+                height: 3
+                bg_color: ${c_bad}
+                bg_opa: COVER
+                border_width: 0
+                radius: 0
+                shadow_color: ${c_bad}
+                shadow_width: 28
+                shadow_spread: 2
+                shadow_opa: 70%
+                clickable: false
+                scrollable: false
+            - obj:
+                align: LEFT_MID
+                width: 3
+                height: 100%
+                bg_color: ${c_bad}
+                bg_opa: COVER
+                border_width: 0
+                radius: 0
+                shadow_color: ${c_bad}
+                shadow_width: 28
+                shadow_spread: 2
+                shadow_opa: 70%
+                clickable: false
+                scrollable: false
+            - obj:
+                align: RIGHT_MID
+                width: 3
+                height: 100%
+                bg_color: ${c_bad}
+                bg_opa: COVER
+                border_width: 0
+                radius: 0
+                shadow_color: ${c_bad}
+                shadow_width: 28
+                shadow_spread: 2
+                shadow_opa: 70%
+                clickable: false
+                scrollable: false
 
 globals:
   - id: blink_phase
+    type: bool
+    initial_value: "false"
+  - id: veil_on_pwr_shields
+    type: bool
+    initial_value: "false"
+  - id: veil_lifting_pwr_shields
+    type: bool
+    initial_value: "false"
+  - id: alarm_hit
+    type: bool
+    initial_value: "false"
+  - id: alarm_misl
     type: bool
     initial_value: "false"
   - id: mv_c_btn_gear
@@ -605,3 +788,10 @@ interval:
                       bg_color: ${c_panel}
                       border_color: ${c_key}
                       text_color: ${c_text}
+      - if:
+          condition:
+            lambda: 'return (id(alarm_hit) || id(alarm_misl)) && id(blink_phase);'
+          then:
+            - lvgl.widget.show: cockpit_alarm
+          else:
+            - lvgl.widget.hide: cockpit_alarm

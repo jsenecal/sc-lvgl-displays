@@ -61,11 +61,13 @@ def blink_paint(widget_id, cases, default, rest="off"):
 """ + paint(widget_id, cases + [(cond, "moving")], default)
 
 
-def blink_yaml(period="400ms"):
-    """The globals and the interval for every widget registered by blink_paint()."""
-    if not BLINKERS:
-        return ""
-    flags = "".join(f"""  - id: mv_{w}
+def blink_yaml(period="400ms", extra_globals="", extra_steps=""):
+    """The globals and the interval for every widget registered by blink_paint(). A screen's
+    other globals (`extra_globals`, list items) go in the same block: a file has one, and so do
+    other actions on the blink (`extra_steps`, run after the phase flips)."""
+    if not BLINKERS and not extra_steps:
+        return f"\nglobals:\n{extra_globals}" if extra_globals else ""
+    flags = extra_globals + "".join(f"""  - id: mv_{w}
     type: bool
     initial_value: "false"
 """ for w, _ in BLINKERS)
@@ -89,7 +91,76 @@ interval:
   - interval: {period}
     then:
       - lambda: 'id(blink_phase) = !id(blink_phase);'
-{steps}"""
+{steps}{extra_steps}"""
+
+
+# Alarm frame: while a hit or an incoming missile is a major warning (ann_hit, ann_misl), a red
+# frame flashes around the screen's edge with the blink, on every page but the offline one.
+ALARMS = ("hit", "misl")
+
+
+# The frame: a thin red strip along each edge of the screen, each with a soft shadow. The half
+# of the shadow past the screen's edge is cut off, which leaves a smooth glow fading inward
+# (LVGL has no inner shadow). (align, width, height) of each strip.
+ALARM_EDGES = [("TOP_MID", "100%", 3), ("BOTTOM_MID", "100%", 3), ("LEFT_MID", 3, "100%"), ("RIGHT_MID", 3, "100%")]
+
+
+def alarm_frame(frame_id):
+    """The frame widget, drawn over a page and letting taps through."""
+    edges = "".join(f"""    - obj:
+        align: {align}
+        width: {w}
+        height: {h}
+        bg_color: ${{c_bad}}
+        bg_opa: COVER
+        border_width: 0
+        radius: 0
+        shadow_color: ${{c_bad}}
+        shadow_width: 28
+        shadow_spread: 2
+        shadow_opa: 70%
+        clickable: false
+        scrollable: false
+""" for align, w, h in ALARM_EDGES)
+    return f"""- obj:
+    id: {frame_id}
+    hidden: true
+    align: TOP_LEFT
+    width: 100%
+    height: 100%
+    bg_opa: TRANSP
+    border_width: 0
+    radius: 0
+    pad_all: 0
+    clickable: false
+    scrollable: false
+    widgets:
+{edges}"""
+
+
+def alarm_actions(field):
+    """Actions for ann_<field>: remember whether it is a major warning."""
+    return f"""      - lambda: 'id(alarm_{field}) = x.rfind("MAJOR", 0) == 0;'
+"""
+
+
+ALARM_GLOBALS = "".join(f"""  - id: alarm_{a}
+    type: bool
+    initial_value: "false"
+""" for a in ALARMS)
+
+
+def alarm_steps(frame_ids):
+    """Interval actions flashing the frames with the blink phase while an alarm is on."""
+    cond = " || ".join(f"id(alarm_{a})" for a in ALARMS)
+    show = "".join(f"            - lvgl.widget.show: {f}\n" for f in frame_ids)
+    hide = "".join(f"            - lvgl.widget.hide: {f}\n" for f in frame_ids)
+    return f"""      - if:
+          condition:
+            lambda: 'return ({cond}) && id(blink_phase);'
+          then:
+{show}          else:
+{hide}"""
 
 
 def indent_(text, n):
@@ -270,11 +341,13 @@ STYLES = """  style_definitions:
 
 
 # The bridge publishes speed in km/h (the SDK catalog's unit); the screens show m/s, as the
-# game's cockpit does.
+# game's cockpit does, and km/s from 10 km/s up (quantum travel), where m/s runs to 8 digits.
 SPEED_MS = """auto v = parse_number<float>(x);
 if (!v.has_value()) return std::string("-");
-char buf[16];
-snprintf(buf, sizeof(buf), "%.0f m/s", *v / 3.6f);
+float ms = *v / 3.6f;
+char buf[24];
+if (ms >= 10000) snprintf(buf, sizeof(buf), "%.0f km/s", ms / 1000);
+else snprintf(buf, sizeof(buf), "%.0f m/s", ms);
 return std::string(buf);"""
 
 
@@ -300,12 +373,13 @@ def split_title(body):
     return None, body
 
 
-def legend_wrap(text, panel, grow, size):
+def legend_wrap(text, panel, grow, size, veil_=""):
     """A panel whose title sits on its top frame line, like a legend. The title is the panel's
     sibling, drawn after it in a frameless wrapper, because LVGL clips a child at its parent's
     edge. The wrapper's pad_top (${legend_gap}, half the label line) leaves room for the half
     above the line; the title's background (page colour above the line, panel colour below)
-    breaks the frame. `panel` is the panel's YAML, filling the wrapper."""
+    breaks the frame. `panel` is the panel's YAML, filling the wrapper; `veil_`, if given, is a
+    veil() drawn over it, under the title."""
     return f"""- obj:
     styles: bare
     flex_grow: {grow}
@@ -313,8 +387,108 @@ def legend_wrap(text, panel, grow, size):
     scrollable: false
     pad_top: ${{legend_gap}}
     widgets:
-{indent_(panel, 4)}    - label: {{ text: "{text}", text_color: ${{c_accent}}, floating: true, align: TOP_LEFT, x: 10, y: ${{legend_y}}, pad_left: 6, pad_right: 6, pad_top: 0, pad_bottom: 0, bg_opa: COVER, bg_color: ${{c_bg}}, bg_grad_color: ${{c_panel}}, bg_grad_dir: VER, bg_main_stop: 128, bg_grad_stop: 128 }}
+{indent_(panel + veil_, 4)}    - label: {{ text: "{text}", text_color: ${{c_accent}}, floating: true, align: TOP_LEFT, x: 10, y: ${{legend_y}}, pad_left: 6, pad_right: 6, pad_top: 0, pad_bottom: 0, bg_opa: COVER, bg_color: ${{c_bg}}, bg_grad_color: ${{c_panel}}, bg_grad_dir: VER, bg_main_stop: 128, bg_grad_stop: 128 }}
 """
+
+
+def veil(veil_id, text):
+    """A dark veil over a panel whose system has no power ("SHIELDS OFFLINE"), hidden until its
+    group's actions (veil_wiring) show it. It also takes the taps meant for what it covers."""
+    return f"""- obj:
+    id: {veil_id}
+    hidden: true
+    align: TOP_LEFT
+    width: 100%
+    height: 100%
+    radius: 6
+    bg_color: ${{c_bg}}
+    bg_opa: 85%
+    border_color: ${{c_frame}}
+    border_width: 1
+    pad_all: 0
+    scrollable: false
+    widgets:
+    - label: {{ id: {veil_id}_txt, text: "{text}", align: CENTER, width: 90%, long_mode: WRAP, text_align: CENTER, text_font: ${{font_mid}}, text_color: ${{c_muted}} }}
+"""
+
+
+POWER_UP_TEXT = "POWERING UP"
+
+
+def veil_wiring(groups):
+    """The veils of a screen, by power topic: {topic: (C++ condition on x for "no power",
+    [(veil id, text)])}. Returns (actions by topic, globals, animations).
+
+    Power coming on ("ON") reads POWERING UP, then the veils fade out; power going off fades
+    them in. The bridge re-sends every value, so each group remembers whether its veils are
+    shown and only animates on a change. Any other value (no vehicle, not installed) hides them
+    at once."""
+    actions, globals_, anims = {}, "", ""
+    for topic, (cond, veils) in groups.items():
+        g = topic.split("/")[-1]
+        ids = [v for v, _ in veils]
+        texts = "".join(f"""  - lvgl.label.update:
+      id: {v}_txt
+      text: "{t}"
+""" for v, t in veils)
+        up_texts = "".join(f"""  - lvgl.label.update:
+      id: {v}_txt
+      text: "{POWER_UP_TEXT}"
+""" for v in ids)
+        opa = lambda value: "".join(f"""  - lvgl.widget.update:
+      id: {v}
+      opa: {value}
+""" for v in ids)
+        show = "".join(f"  - lvgl.widget.show: {v}\n" for v in ids)
+        hide = "".join(f"  - lvgl.widget.hide: {v}\n" for v in ids)
+        actions[topic] = f"""      - if:
+          condition:
+            lambda: 'return {cond};'
+          then:
+            - if:
+                condition:
+                  lambda: 'return !id(veil_on_{g}) || id(veil_lifting_{g});'
+                then:
+                  - lvgl.animation.stop: veil_up_{g}
+                  - lambda: 'id(veil_on_{g}) = true; id(veil_lifting_{g}) = false;'
+{indent_(texts + opa("0%") + show, 16)}                  - lvgl.animation.start: veil_down_{g}
+          else:
+            - if:
+                condition:
+                  lambda: 'return x == "ON" && id(veil_on_{g}) && !id(veil_lifting_{g});'
+                then:
+                  - lambda: 'id(veil_lifting_{g}) = true;'
+{indent_(up_texts, 16)}                  - lvgl.animation.start: veil_up_{g}
+                else:
+                  - if:
+                      condition:
+                        lambda: 'return x != "ON" && id(veil_on_{g});'
+                      then:
+                        - lvgl.animation.stop: veil_up_{g}
+                        - lambda: 'id(veil_on_{g}) = false; id(veil_lifting_{g}) = false;'
+{indent_(hide + opa("100%") + texts, 22)}"""
+        globals_ += "".join(f"""  - id: veil_{k}_{g}
+    type: bool
+    initial_value: "false"
+""" for k in ("on", "lifting"))
+        fade = lambda frm, to: "".join(f"""      - id: {v}
+        opa: {{ from: {frm}, to: {to} }}
+""" for v in ids)
+        anims += f"""    - id: veil_down_{g}
+      duration: 400ms
+      widgets:
+{fade("0%", "100%")}    - id: veil_up_{g}
+      duration: 1500ms
+      timing: ease_in
+      widgets:
+{fade("100%", "0%")}      on_stop:
+        - if:
+            condition:
+              lambda: 'return id(veil_lifting_{g});'
+            then:
+              - lambda: 'id(veil_on_{g}) = false; id(veil_lifting_{g}) = false;'
+{indent_(hide + opa("100%") + texts, 12)}"""
+    return actions, globals_, ("  animations:\n" + anims) if anims else ""
 
 
 # The offline page (common/offline.yaml) is fed from the screen's subscriptions: every message
@@ -410,6 +584,26 @@ def clean_text(label_id):
             while (!v.empty() && bad(v.front())) v.erase(0, 1);
             while (!v.empty() && bad(v.back())) v.pop_back();
             return v.empty() ? std::string("-") : v;
+"""
+
+
+# Vitals that count down and have no alert topic (the catalog gives them no limits): hunger
+# and thirst fall over time and refill by eating and drinking. (warning, danger) limits, at or
+# below which the value turns orange, then red.
+LOW_LIMITS = {"hunger": (30, 15), "thirst": (30, 15)}
+
+
+def low_colour(field, label_id):
+    """lvgl.label.update colouring a LOW_LIMITS value from the topic value `x`."""
+    warn, bad = LOW_LIMITS[field]
+    return f"""      - lvgl.label.update:
+          id: {label_id}
+          text_color: !lambda |-
+            auto v = parse_number<float>(x);
+            if (!v.has_value()) return lv_color_hex(${{c_text}});
+            if (*v <= {bad}) return lv_color_hex(${{c_bad}});
+            if (*v <= {warn}) return lv_color_hex(${{c_warn}});
+            return lv_color_hex(${{c_text}});
 """
 
 

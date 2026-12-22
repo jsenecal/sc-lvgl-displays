@@ -306,6 +306,14 @@ text_sensor:
             }
             return v;
       - lvgl.label.update:
+          id: ft_hunger
+          text_color: !lambda |-
+            auto v = parse_number<float>(x);
+            if (!v.has_value()) return lv_color_hex(${c_text});
+            if (*v <= 15) return lv_color_hex(${c_bad});
+            if (*v <= 30) return lv_color_hex(${c_warn});
+            return lv_color_hex(${c_text});
+      - lvgl.label.update:
           id: fl_hunger
           text: !lambda |-
             if (x == "none") return std::string("-");
@@ -316,6 +324,14 @@ text_sensor:
             }
             return v;
       - lvgl.label.update:
+          id: fl_hunger
+          text_color: !lambda |-
+            auto v = parse_number<float>(x);
+            if (!v.has_value()) return lv_color_hex(${c_text});
+            if (*v <= 15) return lv_color_hex(${c_bad});
+            if (*v <= 30) return lv_color_hex(${c_warn});
+            return lv_color_hex(${c_text});
+      - lvgl.label.update:
           id: dr_hunger
           text: !lambda |-
             if (x == "none") return std::string("-");
@@ -325,6 +341,14 @@ text_sensor:
               if (v.back() == '.') v.pop_back();
             }
             return v;
+      - lvgl.label.update:
+          id: dr_hunger
+          text_color: !lambda |-
+            auto v = parse_number<float>(x);
+            if (!v.has_value()) return lv_color_hex(${c_text});
+            if (*v <= 15) return lv_color_hex(${c_bad});
+            if (*v <= 30) return lv_color_hex(${c_warn});
+            return lv_color_hex(${c_text});
 
   - platform: mqtt_subscribe
     id: t_state_thirst
@@ -342,6 +366,14 @@ text_sensor:
             }
             return v;
       - lvgl.label.update:
+          id: ft_thirst
+          text_color: !lambda |-
+            auto v = parse_number<float>(x);
+            if (!v.has_value()) return lv_color_hex(${c_text});
+            if (*v <= 15) return lv_color_hex(${c_bad});
+            if (*v <= 30) return lv_color_hex(${c_warn});
+            return lv_color_hex(${c_text});
+      - lvgl.label.update:
           id: fl_thirst
           text: !lambda |-
             if (x == "none") return std::string("-");
@@ -352,6 +384,14 @@ text_sensor:
             }
             return v;
       - lvgl.label.update:
+          id: fl_thirst
+          text_color: !lambda |-
+            auto v = parse_number<float>(x);
+            if (!v.has_value()) return lv_color_hex(${c_text});
+            if (*v <= 15) return lv_color_hex(${c_bad});
+            if (*v <= 30) return lv_color_hex(${c_warn});
+            return lv_color_hex(${c_text});
+      - lvgl.label.update:
           id: dr_thirst
           text: !lambda |-
             if (x == "none") return std::string("-");
@@ -361,6 +401,14 @@ text_sensor:
               if (v.back() == '.') v.pop_back();
             }
             return v;
+      - lvgl.label.update:
+          id: dr_thirst
+          text_color: !lambda |-
+            auto v = parse_number<float>(x);
+            if (!v.has_value()) return lv_color_hex(${c_text});
+            if (*v <= 15) return lv_color_hex(${c_bad});
+            if (*v <= 30) return lv_color_hex(${c_warn});
+            return lv_color_hex(${c_text});
 
   - platform: mqtt_subscribe
     id: t_state_intoxication
@@ -956,16 +1004,20 @@ text_sensor:
           text: !lambda |-
             auto v = parse_number<float>(x);
             if (!v.has_value()) return std::string("-");
-            char buf[16];
-            snprintf(buf, sizeof(buf), "%.0f m/s", *v / 3.6f);
+            float ms = *v / 3.6f;
+            char buf[24];
+            if (ms >= 10000) snprintf(buf, sizeof(buf), "%.0f km/s", ms / 1000);
+            else snprintf(buf, sizeof(buf), "%.0f m/s", ms);
             return std::string(buf);
       - lvgl.label.update:
           id: dr_speed
           text: !lambda |-
             auto v = parse_number<float>(x);
             if (!v.has_value()) return std::string("-");
-            char buf[16];
-            snprintf(buf, sizeof(buf), "%.0f m/s", *v / 3.6f);
+            float ms = *v / 3.6f;
+            char buf[24];
+            if (ms >= 10000) snprintf(buf, sizeof(buf), "%.0f km/s", ms / 1000);
+            else snprintf(buf, sizeof(buf), "%.0f m/s", ms);
             return std::string(buf);
 
   - platform: mqtt_subscribe

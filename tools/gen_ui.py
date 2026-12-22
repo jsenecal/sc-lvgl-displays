@@ -5,7 +5,7 @@ Run from anywhere: python3 tools/gen_ui.py
 import re
 from pathlib import Path
 
-from lvgl_common import SCROLL_FIT, YES_NO, YES_NO_EXPR, clean_text, distance_text, number, power_key, BLINKERS, choose_page_yaml, legend_wrap, link_dot, link_hooks, link_status_paint, split_title, FACES, STYLES, ann_paint, blink_paint, blink_yaml, face_update, flag_paint, shield_gauge, speed_text, title, total_update
+from lvgl_common import SCROLL_FIT, YES_NO, YES_NO_EXPR, clean_text, distance_text, number, power_key, veil, veil_wiring, ALARMS, ALARM_GLOBALS, alarm_actions, alarm_frame, alarm_steps, LOW_LIMITS, low_colour, BLINKERS, choose_page_yaml, legend_wrap, link_dot, link_hooks, link_status_paint, split_title, FACES, STYLES, ann_paint, blink_paint, blink_yaml, face_update, flag_paint, shield_gauge, speed_text, title, total_update
 
 UI = Path(__file__).resolve().parent.parent / "ui"
 DASH = 'x == "none" ? std::string("-") : '
@@ -30,6 +30,7 @@ def indent(text, n):
 # are collected here, then written once. Sensor ids: state/x -> x, alert/x -> alert_x.
 
 SUBS = {}
+VEILS = {}  # power topic -> (condition, [(veil id, text)]), see lvgl_common.veil_wiring
 
 
 def on(topic, actions):
@@ -96,6 +97,10 @@ def value(p, field, caption, unit=""):
         on(f"state/{field}", number(f"{p}_{field}", f" {unit}" if unit else ""))
     if field in ALERTS:
         alert_colour(field, f"{p}_{field}")
+    if field in LOW_LIMITS:
+        on(f"state/{field}", low_colour(field, f"{p}_{field}"))
+    if field in STACKED:
+        return row_stacked(caption, f"{p}_{field}")
     return row_kv(caption, f"{p}_{field}", scroll=field in LONG)
 
 
@@ -186,7 +191,14 @@ def bar(id_):
 def bar_value(p, field, caption):
     """A bar on the same row as its caption."""
     on(f"state/{field}", bar_update(f"{p}_bar_{field}"))
-    bar_ = bar(f"{p}_bar_{field}").replace("width: 100%", "flex_grow: 1")
+    return bar_row(caption, f"{p}_bar_{field}")
+
+
+def bar_row(caption, bar_id, value_id=None):
+    """Caption, bar and, if value_id is given, a value label, on one row."""
+    bar_ = bar(bar_id).replace("width: 100%", "flex_grow: 1")
+    if value_id:
+        bar_ += f'- label: {{ id: {value_id}, text: "-", text_color: ${{c_text}} }}\n'
     return f"""- obj:
     styles: bare
     width: 100%
@@ -209,23 +221,70 @@ def box(body, flow="ROW", grow=1, gap=8):
 {indent(body, 4)}"""
 
 
-def panel(body, grow=1, size="height: 100%", align="SPACE_EVENLY", cross="START"):
-    """A framed panel; a title() first in the body becomes a legend on the frame."""
+def items(body):
+    """The top-level widgets of a body, each as its own YAML list item."""
+    parts = re.split(r"(?m)^(?=- )", body)
+    return [part for part in parts if part.strip()]
+
+
+def slotted(body, weights, cross):
+    """Each widget of the body centred in a slot of equal height (times its weight), so panels
+    side by side with as many slots line their rows up."""
+    widgets = items(body)
+    assert len(widgets) == len(weights), (len(widgets), weights)
+    return "".join(f"""- obj:
+    styles: bare
+    width: 100%
+    flex_grow: {w}
+    scrollable: false
+    layout: {{ type: flex, flex_flow: COLUMN, flex_align_main: CENTER, flex_align_cross: {cross} }}
+    widgets:
+{indent(widget, 4)}""" for widget, w in zip(widgets, weights))
+
+
+def panel(body, grow=1, size="height: 100%", align="SPACE_EVENLY", cross="START", veiled=None, slots=None):
+    """A framed panel; a title() first in the body becomes a legend on the frame. veiled: (veil
+    id, text, power topic, C++ condition on x) for a panel whose system can lose power. slots:
+    the number of rows of the page's grid (or a weight per widget), shared by the panels of a
+    row so their rows line up."""
     heading, body = split_title(body)
     fit = "width: 100%\n    height: 100%" if heading else f"flex_grow: {grow}\n    {size}"
+    gap = ""
+    if slots:
+        weights = [1] * slots if isinstance(slots, int) else slots
+        body, align, gap = slotted(body, weights, cross), "START", ", pad_row: 0"
     obj = f"""- obj:
     styles: panel
     {fit}
     scrollable: false
-    layout: {{ type: flex, flex_flow: COLUMN, flex_align_main: {align}, flex_align_cross: {cross} }}
+    layout: {{ type: flex, flex_flow: COLUMN, flex_align_main: {align}, flex_align_cross: {cross}{gap} }}
     widgets:
 {indent(body, 4)}"""
+    if veiled:
+        veil_id, text_, topic, cond = veiled
+        VEILS.setdefault(topic, (cond, []))[1].append((veil_id, text_))
+        return legend_wrap(heading, obj, grow, size, veil(veil_id, text_))
     return legend_wrap(heading, obj, grow, size) if heading else obj
 
 
 # Values that can be long names: they scroll in the space left by the caption instead of running
 # over it.
 LONG = {"qt_dest", "location_system", "jurisdiction"}
+# Long names in a panel with room for them: on the line under their caption, wrapping.
+STACKED = {"location_system", "jurisdiction"}
+
+
+def row_stacked(caption, value_id):
+    return f"""- obj:
+    styles: bare
+    width: 100%
+    height: SIZE_CONTENT
+    scrollable: false
+    layout: {{ type: flex, flex_flow: COLUMN, pad_row: 0 }}
+    widgets:
+    - label: {{ text: "{caption}", text_color: ${{c_muted}} }}
+    - label: {{ id: {value_id}, text: "-", width: 100%, long_mode: WRAP, text_color: ${{c_text}} }}
+"""
 
 
 def row_kv(caption, value_id, value="-", scroll=False):
@@ -284,15 +343,28 @@ def header(p, name_field="veh_name", location=True):
 {indent(body, 4)}"""
 
 
-def shields_panel(p, grow=5, size="height: 100%"):
-    """The four-face gauge, the total and the hull."""
+def shields_panel(p, grow=5, size="height: 100%", slots=None):
+    """The four-face gauge, the total and the hull. slots: the page's grid (see panel()); the
+    hull then takes the last row, its bar beside its caption, and the gauge the others."""
     on("state/shields", label(f"{p}_lbl_shields", f'return {DASH}x + "%";')
        + total_update(f"{p}_", {letter: f"shield_{face}" for face, letter, _ in FACES}))
     for face, letter, _ in FACES:
         on(f"state/shield_{face}", face_update(f"{p}_", letter, "shields"))
     on("state/hull", bar_update(f"{p}_bar_hull") + number(f"{p}_hull", " %"))
-    return panel(title("SHIELDS") + shield_gauge(f"{p}_") + row_kv("HULL", f"{p}_hull") + bar(f"{p}_bar_hull"),
-                 grow=grow, size=size, align="SPACE_BETWEEN", cross="CENTER")
+    hull = row_kv("HULL", f"{p}_hull") + bar(f"{p}_bar_hull")
+    weights = None
+    if slots:
+        hull = bar_row("HULL", f"{p}_bar_hull", f"{p}_hull")
+        rows = slots if isinstance(slots, int) else sum(slots)
+        weights = [rows - 1, 1]
+    return panel(title("SHIELDS") + shield_gauge(f"{p}_") + hull,
+                 grow=grow, size=size, align="SPACE_BETWEEN", cross="CENTER", slots=weights,
+                 veiled=(f"{p}_veil_shields", "SHIELDS OFFLINE", "state/pwr_shields", 'x == "OFF"'))
+
+
+def ship_off(p, name):
+    """The veil of a panel that means nothing while the ship's power is off."""
+    return (f"{p}_veil_{name}", "SHIP POWER OFF", "state/pwr_plants", 'x == "OFF"')
 
 
 def vitals(p, fields):
@@ -310,17 +382,40 @@ def location_panel(p, wallet=False):
     body = (title("LOCATION") + wrapped(f"{p}_location", "location", "font_mid")
             + value(p, "location_system", "SYSTEM") + value(p, "jurisdiction", "JURISDICTION")
             + value(p, "crime_stat", "CRIMESTAT"))
+    # On the 7-row grid: SYSTEM and JURISDICTION take two rows each (caption over value), the
+    # place name the rest.
+    grid = [2, 2, 2, 1]
     if wallet:
         body += value(p, "uec", "WALLET", "aUEC")
-    return panel(body, grow=4)
+        grid = [1, 2, 2, 1, 1]
+    return panel(body, grow=4, slots=grid)
 
 
-def pages(screens, pad, gap):
+# An empty grid row.
+SPACER = "- obj: { styles: bare, width: 100%, height: 1 }\n"
+
+
+def wire_alarms(page_ids):
+    """Adds the alarm topics' actions; returns the interval steps flashing every page's frame."""
+    for a in ALARMS:
+        on(f"state/ann_{a}", alarm_actions(a))
+    return alarm_steps([pid + "_alarm" for pid in page_ids])
+
+
+def wire_veils():
+    """Adds the veils' actions to their topics; returns (globals, animations)."""
+    actions, globals_, anims = veil_wiring(VEILS)
+    for topic, a in actions.items():
+        on(topic, a)
+    return globals_, anims
+
+
+def pages(screens, pad, gap, anims=""):
     """The lvgl block: one page per (id, widgets); the first is shown at boot."""
     out = f"""
 lvgl:
   default_font: ${{font_small}}
-{STYLES}  pages:
+{STYLES}{anims}  pages:
 """
     for pid, widgets in screens:
         out += f"""    - id: {pid}
@@ -336,7 +431,7 @@ lvgl:
             pad_all: {pad}
             layout: {{ type: flex, flex_flow: COLUMN, pad_row: {gap} }}
             widgets:
-{indent(widgets, 14)}"""
+{indent(widgets, 14)}{indent(alarm_frame(pid + "_alarm"), 8)}"""
     return out
 
 
@@ -359,8 +454,9 @@ def flight_page():
                + value(p, "qt_fuel", "Q FUEL", "%")
                + bar_value(p, "qt_spool", "SPOOL") + bar_value(p, "qt_calib", "CALIBRATION"))
 
-    main = box(shields_panel(p) + panel(flight, grow=4) + panel(quantum, grow=4)
-               + panel(title("PILOT") + vitals(p, VITALS + DRUGS), grow=4), grow=7)
+    main = box(shields_panel(p, slots=7) + panel(flight, grow=4, veiled=ship_off(p, "flight"), slots=7)
+               + panel(quantum, grow=4, veiled=ship_off(p, "quantum"), slots=7)
+               + panel(title("PILOT") + vitals(p, VITALS + DRUGS), grow=4, slots=7), grow=7)
 
     # Toggle tiles: tap to toggle (long press for PWR ALL and CORE)
     ifcs = (toggle(p, "ifcs_core", "CORE", "v_ifcs_core_toggle", long_press=True)
@@ -396,12 +492,110 @@ def flight_page():
             + warn_row(p) + box(buttons, grow=2))
 
 
+def focus_button(p, flag, text_):
+    """Leaves a focus page for the flight page until the situation ends: a display update
+    only, nothing is sent to the game."""
+    return f"""- button:
+    id: {p}_btn_back
+    styles: cmd_button
+    flex_grow: 1
+    height: 100%
+    widgets: [label: {{ text: "{text_}", align: CENTER }}]
+    on_click:
+      - lambda: 'id({flag}) = true;'
+      - script.execute: choose_page
+"""
+
+
+def big_stat(caption, id_, value="-"):
+    """A caption above a big value."""
+    return f"""- obj:
+    styles: bare
+    width: SIZE_CONTENT
+    height: SIZE_CONTENT
+    scrollable: false
+    layout: {{ type: flex, flex_flow: COLUMN, flex_align_cross: CENTER, pad_row: 0 }}
+    widgets:
+{indent(text(None, color="c_muted", value=caption) + text(id_, "font_big", "c_accent", value), 4)}"""
+
+
+def stats_row(body):
+    return f"""- obj:
+    styles: bare
+    width: 100%
+    height: SIZE_CONTENT
+    scrollable: false
+    layout: {{ type: flex, flex_flow: ROW, flex_align_main: SPACE_AROUND }}
+    widgets:
+{indent(body, 4)}"""
+
+
+def quantum_page():
+    """Shown while the quantum drive aligns or travels: where to, how long, how far along."""
+    p = "qj"
+    on("state/qt_state", label(f"{p}_state", f'return {DASH}x;'))
+    on("state/qt_dest", clean_text(f"{p}_dest"))
+    eta(f"{p}_eta", prefix="")
+    on("state/qt_dist", distance_text(f"{p}_dist") + f"""      - lambda: |-
+          auto m = parse_number<float>(x);
+          if (m.has_value() && *m > id(qt_total)) id(qt_total) = *m;
+      - lvgl.bar.update:
+          id: {p}_bar_progress
+          value: !lambda |-
+            auto m = parse_number<float>(x);
+            if (!m.has_value() || id(qt_total) <= 0) return 0;
+            return (int) (100 * (1 - *m / id(qt_total)));
+""")
+    on("state/speed", speed_text(f"{p}_speed"))
+    progress = bar(f"{p}_bar_progress").replace("height: 8", "height: 16")
+    jump = (title("QUANTUM") + text(f"{p}_state", "font_mid", "c_accent")
+            + text(f"{p}_dest", "font_big", "c_text", extra=", width: 100%, long_mode: SCROLL_CIRCULAR")
+            + progress
+            + stats_row(big_stat("ETA", f"{p}_eta", "") + big_stat("DISTANCE", f"{p}_dist"))
+            + row_kv("SPEED", f"{p}_speed") + value(p, "qt_fuel", "Q FUEL", "%")
+            + bar_value(p, "qt_spool", "SPOOL") + bar_value(p, "qt_calib", "CALIBRATION"))
+    grid = [1, 1, 1, 2, 1, 1, 1, 1]  # the ETA and distance figures take two rows
+    main = box(panel(jump, grow=6, veiled=ship_off(p, "jump"), slots=grid)
+               + shields_panel(p, grow=4, slots=grid), grow=7)
+    buttons = (focus_button(p, "qt_dismissed", "FLIGHT PAGE")
+               + button(p, "quantum", "QUANTUM", "v_toggle_qdrive_engagement"))
+    return ("page_quantum", header(p) + main + warn_row(p) + box(buttons, grow=2))
+
+
+def combat_page():
+    """Shown for 20 s after a hit, an incoming missile or a major shield warning."""
+    p = "cb"
+    on("state/speed", speed_text(f"{p}_speed"))
+    fight = (title("FLIGHT") + text(f"{p}_speed", "font_big", "c_accent")
+             + value(p, "g_current", "G", "G") + bar_value(p, "boost_reserves", "BOOST")
+             + value(p, "health", "HEALTH") + value(p, "master_mode", "MODE"))
+    on("state/wpn_preset_name", clean_text(f"{p}_wpn_preset"))
+    guns = (title("WEAPONS") + text(f"{p}_wpn_preset", "font_mid", "c_accent")
+            + value(p, "wpn_ready_count", "READY") + value(p, "wpn_total_count", "GUNS")
+            + value(p, "wpn_decoys", "DECOYS") + value(p, "wpn_noise", "NOISE"))
+    main = box(shields_panel(p, slots=5) + panel(fight, grow=4, veiled=ship_off(p, "fight"), slots=5)
+               + panel(guns, grow=4, veiled=(f"{p}_veil_guns", "WEAPONS OFFLINE", "state/pwr_weapons", 'x == "OFF"'),
+                       slots=5), grow=7)
+    power = (key(p, "pwr_all", "PWR ALL", "v_power_toggle")
+             + toggle(p, "pwr_engines", "ENG", "v_power_toggle_thrusters")
+             + toggle(p, "pwr_weapons", "WPN", "v_power_toggle_weapons")
+             + toggle(p, "pwr_shields", "SHLD", "v_power_toggle_shields")
+             + toggle(p, "boost_engaged", "BOOST")
+             + toggle(p, "wpn_gimbal", "GIMBAL", "v_weapon_gimbals_state_toggle", on_values=("OFF",))
+             + toggle(p, "wpn_stagger", "STAGGER", "v_weapon_staggered_fire_toggle"))
+    buttons = (focus_button(p, "combat_dismissed", "FLIGHT PAGE")
+               + button(p, "scm", "SCM", "v_master_mode_set_scm"))
+    return ("page_combat", header(p) + main + tile_row("SYSTEMS", power) + warn_row(p) + box(buttons, grow=2))
+
+
 def drive_page():
     p = "dr"
     on("state/speed", speed_text(f"{p}_speed"))
     vehicle = (title("VEHICLE") + text(f"{p}_speed", "font_big", "c_accent") + value(p, "heading", "HDG", "deg")
                + value(p, "g_current", "G", "G") + bar_value(p, "h2_fuel", "FUEL") + bar_value(p, "boost_reserves", "BOOST"))
-    main = box(shields_panel(p) + panel(vehicle, grow=4) + panel(title("PILOT") + vitals(p, VITALS + DRUGS), grow=4)
+    # 7-row grid: the speed takes three rows, so HDG to BOOST sit level with HEART to DRUGS.
+    main = box(shields_panel(p, slots=7) + panel(vehicle, grow=4, slots=[3, 1, 1, 1, 1])
+               + panel(title("PILOT") + vitals(p, VITALS + DRUGS), grow=4, slots=7)
                + location_panel(p), grow=9)
     power = (key(p, "pwr_all", "PWR ALL", "v_power_toggle")
              + toggle(p, "pwr_engines", "ENG", "v_power_toggle_thrusters")
@@ -443,7 +637,10 @@ def foot_page():
     widgets:
 {indent(stat("HEALTH", f"{p}_health_big") + stat("OXYGEN", f"{p}_oxygen_big"), 4)}"""
     body = title("VITALS") + big + vitals(p, VITALS[2:] + DRUGS)
-    main = box(panel(body, grow=5) + panel(title("ENVIRONMENT") + vitals(p, ENV), grow=4)
+    # 7-row grid: health and oxygen take two rows; the environment's five rows sit level with
+    # BODY TEMP to DRUGS, under an empty one of two rows.
+    main = box(panel(body, grow=5, slots=[2, 1, 1, 1, 1, 1])
+               + panel(title("ENVIRONMENT") + SPACER + vitals(p, ENV), grow=4, slots=[2, 1, 1, 1, 1, 1])
                + location_panel(p, wallet=True), grow=9)
     buttons = (button(p, "helmet", "HELMET", "toggleEquipHelmet")
                + button(p, "flashlight", "FLASHLIGHT", "toggle_flashlight")
@@ -453,11 +650,28 @@ def foot_page():
     return ("page_foot", header(p, name_field="player_name", location=False) + main + box(buttons, grow=2))
 
 
+QT_ACTIVE = 'x == "ALIGNING" || x == "TRAVELING"'
+MAJOR = 'x.rfind("MAJOR", 0) == 0'
+
 CHOOSE_PAGE = choose_page_yaml("""- if:
     condition:
       lambda: 'return id(locomotion).state == "SEATED" && id(veh_type).state == "SPACESHIP";'
     then:
-      - lvgl.page.show: page_flight
+      - if:
+          condition:
+            lambda: 'return id(in_combat) && !id(combat_dismissed);'
+          then:
+            - lvgl.page.show: page_combat
+          else:
+            - if:
+                condition:
+                  lambda: |-
+                    const auto &x = id(qt_state).state;
+                    return (""" + QT_ACTIVE + """) && !id(qt_dismissed);
+                then:
+                  - lvgl.page.show: page_quantum
+                else:
+                  - lvgl.page.show: page_flight
     else:
       - if:
           condition:
@@ -469,19 +683,54 @@ CHOOSE_PAGE = choose_page_yaml("""- if:
             - lvgl.page.show: page_drive
           else:
             - lvgl.page.show: page_foot
-""", "# seated in a spaceship -> flight; seated in a ground vehicle, grav-lev or boat -> driving;\n# anything else (on foot, EVA, no data) -> on foot.")
+""", "# seated in a spaceship -> combat for 20 s after a hit, a missile or a major shield warning,\n"
+   "# else quantum while the drive aligns or travels, else flight (each focus page can be left\n"
+   "# for flight until its situation ends); seated in a ground vehicle, grav-lev or boat ->\n"
+   "# driving; anything else (on foot, EVA, no data) -> on foot.")
+
+# combat_hold: in_combat for 20 s after the last major hit, missile or shield warning.
+FOCUS_SCRIPTS = """  - id: combat_hold
+    mode: restart
+    then:
+      - lambda: 'id(in_combat) = true;'
+      - script.execute: choose_page
+      - delay: 20s
+      - lambda: 'id(in_combat) = false; id(combat_dismissed) = false;'
+      - script.execute: choose_page
+"""
+
+FOCUS_GLOBALS = "".join(f"""  - id: {g}
+    type: {t}
+    initial_value: "{v}"
+""" for g, t, v in [("in_combat", "bool", "false"), ("combat_dismissed", "bool", "false"),
+                    ("qt_dismissed", "bool", "false"), ("qt_total", "float", "0")])
 
 
 def full():
     BLINKERS.clear()
     SUBS.clear()
-    screens = [flight_page(), drive_page(), foot_page()]
+    VEILS.clear()
+    screens = [flight_page(), quantum_page(), combat_page(), drive_page(), foot_page()]
+    veil_globals, anims = wire_veils()
+    alarm = wire_alarms([pid for pid, _ in screens])
     for t in ("state/locomotion", "state/veh_type"):
         on(t, "      - script.execute: choose_page\n")
+    on("state/qt_state", f"""      - lambda: |-
+          if (!({QT_ACTIVE})) {{ id(qt_dismissed) = false; id(qt_total) = 0; }}
+      - script.execute: choose_page
+""")
+    for a in ("hit", "misl", "shld"):
+        on(f"state/ann_{a}", f"""      - if:
+          condition:
+            lambda: 'return {MAJOR};'
+          then:
+            - script.execute: combat_hold
+""")
     title_ = ("Full cockpit, landscape: 7\" (1024x600). Design E. Pages chosen automatically: "
-              "OFFLINE (at boot and with no link), FLIGHT, DRIVING and ON FOOT.")
-    return (HEADER.format(title=title_) + text_sensors() + CHOOSE_PAGE
-            + pages(screens, 10, 8) + blink_yaml())
+              "OFFLINE (at boot and with no link), FLIGHT, QUANTUM, COMBAT, DRIVING and ON FOOT.")
+    return (HEADER.format(title=title_) + text_sensors() + CHOOSE_PAGE + FOCUS_SCRIPTS
+            + pages(screens, 10, 8, anims)
+            + blink_yaml(extra_globals=FOCUS_GLOBALS + veil_globals + ALARM_GLOBALS, extra_steps=alarm))
 
 
 # ---- 4.3": one page ---------------------------------------------------------------------------
@@ -489,6 +738,7 @@ def full():
 def compact():
     BLINKERS.clear()
     SUBS.clear()
+    VEILS.clear()
     p = "c"
     head = header(p, location=False)
     shields = shields_panel(p, size="width: 100%")
@@ -500,9 +750,12 @@ def compact():
     on("state/lights", checked(f"{p}_btn_lights", 'x == "ON"'))
     buttons = box(button(p, "gear", "GEAR", "v_toggle_landing_system") + button(p, "lights", "LIGHTS", "v_lights"))
     title_ = "Compact cockpit, portrait: 4.3\" (480x800). Design E: shields, hull, quantum, gear and lights."
+    veil_globals, anims = wire_veils()
+    alarm = wire_alarms(["cockpit"])
     return (HEADER.format(title=title_) + text_sensors()
             + choose_page_yaml("- lvgl.page.show: cockpit\n", "# otherwise the cockpit page.")
-            + pages([("cockpit", head + shields + quantum + buttons)], 16, 12) + blink_yaml())
+            + pages([("cockpit", head + shields + quantum + buttons)], 16, 12, anims)
+            + blink_yaml(extra_globals=veil_globals + ALARM_GLOBALS, extra_steps=alarm))
 
 
 (UI / "full.yaml").write_text(full())
