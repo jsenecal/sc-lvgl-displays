@@ -10,9 +10,38 @@ manages the display itself (backlight, co-processor firmware) through the ESPHom
 
 | Device file | Board | Screen | Layout |
 |---|---|---|---|
-| `sc-cockpit-7in.yaml` | JC1060P470 | 7", 1024x600 | full, landscape, three pages |
+| `sc-cockpit-7in.yaml` | JC1060P470 | 7", 1024x600 | full, landscape, six pages |
 | `sc-cockpit-10in.yaml` | JC8012P4A1 | 10.1", 1280x800 (panel turned to landscape) | complete HUD, three pages |
 | `sc-cockpit-4in.yaml` | JC4880P443 | 4.3", 480x800 | compact, portrait |
+
+## Screenshots
+
+Rendered from the screen files on a PC (see [Screenshots](#updating-the-screenshots) below), with
+made-up values.
+
+**7"**: flight, quantum travel, combat, mining, the emergency modal, driving and on foot.
+
+<p>
+<img src="docs/screenshots/7in/page_flight.png" width="49%" alt="7-inch flight page">
+<img src="docs/screenshots/7in/page_quantum.png" width="49%" alt="7-inch quantum page">
+<img src="docs/screenshots/7in/page_combat.png" width="49%" alt="7-inch combat page">
+<img src="docs/screenshots/7in/page_mining.png" width="49%" alt="7-inch mining page">
+<img src="docs/screenshots/7in/page_flight_emergency.png" width="49%" alt="7-inch emergency modal">
+<img src="docs/screenshots/7in/page_drive.png" width="49%" alt="7-inch driving page">
+<img src="docs/screenshots/7in/page_foot.png" width="49%" alt="7-inch on-foot page">
+<img src="docs/screenshots/7in/page_offline.png" width="49%" alt="Offline page">
+</p>
+
+**10.1"**: flight, driving and on foot. **4.3"**: the cockpit page.
+
+<p>
+<img src="docs/screenshots/10in/page_flight.png" width="49%" alt="10-inch flight page">
+<img src="docs/screenshots/10in/page_drive.png" width="49%" alt="10-inch driving page">
+<img src="docs/screenshots/10in/page_foot.png" width="49%" alt="10-inch on-foot page">
+<img src="docs/screenshots/4in/cockpit.png" width="24%" alt="4.3-inch cockpit page">
+</p>
+
+## Layouts
 
 **Complete HUD (10.1"):** nearly every field of the SDK catalog, on three pages chosen
 automatically from the telemetry:
@@ -34,9 +63,14 @@ also buttons that send the toggle action the SDK field catalog gives for that fi
 and IFCS CORE need a long press, so a stray touch can't turn the ship off. Vitals and
 environment values turn orange or red at the catalog's warning limits.
 
-**Full layout (7"):** the same three pages as the 10.1", chosen the same way, with less on each.
-Every page has a header with the vehicle (or the player on foot), an armistice badge and the
-bridge status.
+**Full layout (7"):** the same three pages as the 10.1", chosen the same way, with less on each,
+and three focus pages in a spaceship: **combat** for 20 s after a major hit, missile or shield
+warning, **quantum** while the drive aligns or travels, and **mining** while the seat is in
+mining mode, in that order of priority. A FLIGHT PAGE button leaves combat or quantum until the
+situation ends. Every page has a header with the vehicle (or the player on foot), an armistice
+badge and the bridge status; in a ship, also the operator mode and chips for the HUD and assist
+settings that are on (course prediction, advanced HUD, labels, brake boost, boost without
+G-safe). The cards of a page share a row grid, so their rows line up.
 
 - **Flight:** four panels: the shield gauge with hull, flight (speed, altitude, radar altitude,
   vertical speed, heading, G), quantum (state, destination, ETA, fuel, calibration) and the
@@ -49,6 +83,19 @@ bridge status.
   light amplification, boost) and the annunciators.
 - **On foot:** large health and oxygen with the other vitals, the environment, and location
   with CrimeStat and wallet; HELMET, FLASHLIGHT, VISOR WIPE, MOBIGLAS and STARMAP buttons.
+- **Quantum:** destination, a progress bar, ETA and distance in large figures, speed (km/s in
+  quantum), quantum fuel, spool and calibration, beside the shields.
+- **Combat:** shields and hull, speed, G, boost, health and master mode, the weapons (preset,
+  ready guns, decoys, noise), power and weapon tiles, the annunciators; SCM and EMERGENCY.
+- **Mining:** the flight data that matters near a rock, power and assist tiles; FLIGHT MODE,
+  SCAN MODE, LASER TYPE, MODIFIER and EMERGENCY. The game's telemetry has no mining data
+  (laser, rock, cargo) yet.
+
+A panel whose system has no power is veiled (SHIELDS OFFLINE, WEAPONS OFFLINE, SHIP POWER OFF);
+power coming on reads POWERING UP and fades in. While HIT or MISL is a major warning, a red frame
+flashes around the screen. Hunger and thirst, which have no alert limits, turn orange at 30 and
+red at 15. EMERGENCY opens a modal with EJECT, EXIT SEAT, SELF-DESTRUCT and JETTISON CARGO: a
+first tap arms the action, a second within 3 s sends it.
 
 **Compact layout:** vehicle name and status, the shield gauge, hull, quantum state and ETA, and
 two buttons: GEAR and LIGHTS.
@@ -63,7 +110,14 @@ the link returns, the screen goes back to the page for the situation. It is one 
 a caution and red only a major warning. Labels are Rajdhani and big numbers Share Tech Mono
 (fetched from Google Fonts at build time). The shield gauge is a ring of four segments, front on
 top, back below, left and right at the sides; each fills with its face's level and turns orange
-under 50% and red under 25%, with the total in the middle. Colours are in `common/base.yaml`.
+under 50% and red under 25%, with the total in the middle. Colours are in `common/base.yaml`;
+every text colour must reach a contrast of 4.5:1 on its background, which
+`tools/check_contrast.py` checks in CI.
+
+**Theme colour:** each screen has a "Theme colour" picker in Home Assistant (an RGB light). The
+palette is derived from the colour's hue and saturation (`common/theme.h`, generated by
+`tools/gen_theme.py`), keeping each colour's brightness, so the contrast holds for any colour;
+orange and red keep their meaning. A change shows as the screen redraws, without a restart.
 
 A button fills amber while its state is on in the game (gear deployed, lights on, doors open,
 doors locked). "-" means the game has no value (not in a seat, no vehicle).
@@ -74,8 +128,12 @@ doors locked). "-" means the game has no value (not in a seat, no vehicle).
 - `boards/`: hardware only (display, touch, backlight, Wi-Fi co-processor).
 - `ui/hud.yaml`, `ui/full.yaml`, `ui/compact.yaml`: the screens. Sizes are relative, so a layout fits any
   screen of the same orientation. The device files set the fonts and the arc size.
+- `common/offline.yaml`, `common/theme.yaml` (with `common/theme.h`): the offline page and the theme
+  colour, shared by every screen.
 - `tools/`: the scripts that write the screens (`gen_hud.py` for `ui/hud.yaml`, `gen_ui.py` for the
-  other two, `lvgl_common.py` for what they share: state colours, styles, the shield gauge).
+  other two, `lvgl_common.py` for what they share: state colours, styles, the shield gauge),
+  `gen_theme.py` for `common/theme.h`, `check_contrast.py`, and `screenshots/` for the images.
+- `docs/screenshots/`: the rendered pages shown above.
 
 ## Setup
 
@@ -120,10 +178,21 @@ The screens were generated by the scripts in `tools/`, which avoid repeating the
 hand. For a change that touches many widgets, edit the script and run it
 (`python3 tools/gen_hud.py`); it overwrites the YAML, so carry over any hand edits first.
 
+### Updating the screenshots
+
+The images above are rendered, not photographed: `tools/screenshots/run.sh [7in|10in|4in|all]`
+builds each screen as an ESPHome host program (SDL, headless) with the real screen files, plays
+the values of `tools/screenshots/scenario.yaml` through the same handlers as the bridge's
+messages, and saves every page to `docs/screenshots/<board>/`. It needs SDL2 and a C++ compiler.
+
+**Standing rule:** every change to the screens comes with updated screenshots. Run
+`tools/screenshots/run.sh all` and commit the images in the same commit as the change. When a
+change adds a page or a state the scenario doesn't show, add a scene for it.
+
 ## The rule
 
 The buttons send a command only when they are tapped. Never make a display (or anything else)
 send a command in reaction to telemetry: Star Citizen's Developer Terms forbid automated game
-actions. Eject, self-destruct and the other destructive actions are deliberately left off; if
-you add one, the bridge requires `"confirmed": true`, which should only be sent after a long
-press or a confirmation step.
+actions. Eject, self-destruct and the other destructive actions are only behind the 7"'s
+EMERGENCY modal, which needs a second tap to confirm; the bridge requires `"confirmed": true` for
+them, which should only be sent after such a confirmation step or a long press.

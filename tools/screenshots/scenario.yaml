@@ -1,0 +1,254 @@
+# Values for the screenshots, as the bridge would publish them: topic (after the base topic) ->
+# payload, with the bridge's units (speed km/h, distances m, temperatures C, levels %).
+#
+# offline: sent at boot, with the link still down, for page_offline.
+# common:  sent at the start of every scene, then the scene's own values.
+# scenes:  in order; each page of the UI file is captured in the scene that lists it, or in the
+#          first scene. Topics a screen doesn't subscribe to are ignored.
+
+offline:
+  bridge/status: game_offline
+
+common:
+  bridge/status: online
+  state/player_name: CMDR_VOSS
+  state/locomotion: SEATED
+  state/veh_type: SPACESHIP
+  state/veh_name: Cutlass Black
+  state/veh_manufacturer: Drake Interplanetary
+  state/seat_name: Pilot
+  state/crew_role: PILOT
+  state/operator_mode: FLIGHT
+  state/master_mode: SCM
+  state/master_spooled: "ON"
+  state/location: Hurston
+  state/location_system: Stanton
+  state/jurisdiction: Hurston Dynamics
+  state/armistice_zone: "OFF"
+  state/crime_stat: "0"
+  state/uec: "184520"
+  # Ship
+  state/speed: "684"
+  state/alt: "1840.5"
+  state/radar_alt: "912"
+  state/vsi: "12.4"
+  state/heading: "247"
+  state/g_current: "1.4"
+  state/g_max: "3.2"
+  state/hull: "86"
+  state/shields: "62"
+  state/shield_front: "48"
+  state/shield_back: "81"
+  state/shield_left: "64"
+  state/shield_right: "37"
+  state/h2_fuel: "71"
+  state/qt_fuel: "93"
+  state/boost_reserves: "78"
+  state/boost_engaged: "OFF"
+  state/boost_critical: "OFF"
+  state/gear: RETRACTED
+  state/vtol: "OFF"
+  state/transformation: NOT_INSTALLED
+  state/is_landed: "OFF"
+  state/lights: "ON"
+  state/light_amp: "OFF"
+  state/doors_open: CLOSED
+  state/doors_lock: LOCKED
+  state/pwr_plants: "ON"
+  state/pwr_engines: "ON"
+  state/pwr_shields: "ON"
+  state/pwr_shield_emitters: "ON"
+  state/pwr_weapons: "ON"
+  state/pwr_coolers: "ON"
+  state/pwr_sensors: "ON"
+  state/pwr_life_support: "ON"
+  state/pwr_gravity_gen: "ON"
+  state/ifcs_core: "ON"
+  state/ifcs_coupled: "ON"
+  state/ifcs_esp: "ON"
+  state/ifcs_gravity_comp: "ON"
+  state/ifcs_g_safe: "ON"
+  state/ifcs_g_safe_boost_off: "OFF"
+  state/ifcs_prox_assist: "ON"
+  state/ifcs_prox_assist_landing: "OFF"
+  state/ifcs_spacebrake_boost: "OFF"
+  state/ifcs_speed_limiter: "ON"
+  state/ifcs_stability: "ON"
+  state/ifcs_cruise: "OFF"
+  state/ifcs_wind_comp: "ON"
+  state/ifcs_command_behaviour: "OFF"
+  state/hud_adv_nav: "OFF"
+  state/hud_adv_scm: "ON"
+  state/hud_labels: "ON"
+  state/course_prediction: "ON"
+  # Annunciators
+  state/ann_hit: NOMINAL
+  state/ann_misl: NOMINAL
+  state/ann_prox: NOMINAL
+  state/ann_pwr: NOMINAL
+  state/ann_qdrv: NOMINAL
+  state/ann_radr: NOMINAL
+  state/ann_shld: MINOR_STEADY
+  state/ann_thr: NOMINAL
+  state/ann_wpn: NOMINAL
+  state/ann_cool: NOMINAL
+  # Weapons
+  state/wpn_preset_name: Forward guns
+  state/wpn_ready_count: "6"
+  state/wpn_total_count: "6"
+  state/wpn_gimbal: "ON"
+  state/wpn_stagger: "OFF"
+  state/wpn_decoys: "24"
+  state/wpn_noise: "12"
+  state/wpn_lag_pip: "ON"
+  state/wpn_magnified: "OFF"
+  state/wpn_pip_fade: "ON"
+  state/wpn_prec_lines: "OFF"
+  state/wpn_single_pip: "OFF"
+  # Quantum drive, idle
+  state/qt_state: IDLE
+  state/qt_dest: none
+  state/qt_dist: "0"
+  state/qt_eta: "0"
+  state/qt_spool: "0"
+  state/qt_calib: "0"
+  # Body and environment
+  state/health: "92"
+  state/heart_rate: "84"
+  state/body_temp: "36.9"
+  state/oxygen: "100"
+  state/hunger: "64"
+  state/thirst: "41"
+  state/intoxication: "0"
+  state/gravity: "1.0"
+  state/pressure: "1013"
+  state/ext_temp: "21"
+  state/atmo_density: "1.2"
+  state/ambient_radiation: "0.02"
+  state/breathable: "ON"
+  alert/health: normal
+  alert/oxygen: normal
+  alert/body_temp: normal
+  alert/ext_temp: normal
+  alert/ambient_radiation: normal
+
+scenes:
+  # Cutlass Black climbing out of Lorville, shields partly down.
+  - name: flight
+    pages: [page_flight, cockpit]
+
+  # Quantum travel to ArcCorp, halfway there.
+  - name: quantum
+    pages: [page_quantum]
+    set:
+      state/speed: "99000000"
+      state/alt: none
+      state/radar_alt: none
+      state/vsi: none
+      state/g_current: "1.0"
+      state/master_mode: NAVIGATION
+      state/qt_state: TRAVELING
+      state/qt_dest: ArcCorp
+      state/qt_dist: "18400000000"
+      state/qt_eta: "212"
+      state/qt_spool: "100"
+      state/qt_calib: "100"
+      state/qt_fuel: "68"
+      state/location: Stanton
+      state/ann_shld: NOMINAL
+
+  # Taking hits from a fighter: front shield nearly gone, hull damaged.
+  - name: combat
+    pages: [page_combat]
+    set:
+      state/speed: "792"
+      state/alt: none
+      state/radar_alt: none
+      state/vsi: none
+      state/g_current: "4.6"
+      state/hull: "58"
+      state/shields: "31"
+      state/shield_front: "9"
+      state/shield_back: "55"
+      state/shield_left: "22"
+      state/shield_right: "40"
+      state/boost_reserves: "34"
+      state/boost_engaged: "ON"
+      state/wpn_ready_count: "4"
+      state/wpn_decoys: "16"
+      state/ann_hit: MAJOR_FLASHING
+      state/ann_shld: MAJOR_STEADY
+      state/ann_radr: MINOR_STEADY
+      state/ann_wpn: MINOR_STEADY
+      state/location: Yela
+
+  # A Prospector in mining mode over Aberdeen.
+  - name: mining
+    pages: [page_mining]
+    set:
+      state/veh_name: Prospector
+      state/veh_manufacturer: MISC
+      state/operator_mode: MINING
+      state/speed: "4"
+      state/alt: "312.4"
+      state/radar_alt: "38"
+      state/vsi: "-0.6"
+      state/heading: "92"
+      state/g_current: "1.0"
+      state/hull: "100"
+      state/shields: "100"
+      state/shield_front: "100"
+      state/shield_back: "100"
+      state/shield_left: "100"
+      state/shield_right: "100"
+      state/location: Aberdeen
+      state/ext_temp: "142"
+      state/pressure: "320"
+      state/breathable: "OFF"
+      state/ann_shld: NOMINAL
+
+  # Walking in Lorville.
+  - name: foot
+    pages: [page_foot]
+    set:
+      state/locomotion: WALKING
+      state/veh_type: none
+      state/veh_name: none
+      state/seat_name: none
+      state/crew_role: none
+      state/operator_mode: none
+      state/speed: "5"
+      state/location: Lorville
+      state/armistice_zone: "ON"
+      state/health: "78"
+      state/heart_rate: "96"
+      state/oxygen: "100"
+      state/hunger: "28"
+      state/thirst: "14"
+      state/ext_temp: "31"
+      alert/health: warning
+
+  # Driving a Ursa across Daymar.
+  - name: drive
+    pages: [page_drive]
+    set:
+      state/veh_type: GROUND
+      state/veh_name: Ursa
+      state/veh_manufacturer: RSI
+      state/seat_name: Driver
+      state/crew_role: DRIVER
+      state/operator_mode: none
+      state/speed: "74"
+      state/heading: "118"
+      state/g_current: "1.1"
+      state/hull: "94"
+      state/h2_fuel: "52"
+      state/boost_reserves: "90"
+      state/location: Daymar
+      state/jurisdiction: Crusader Industries
+      state/ann_shld: NOMINAL
+      state/gravity: "0.32"
+      state/pressure: "0"
+      state/ext_temp: "-48"
+      state/breathable: "OFF"
+      alert/ext_temp: warning
