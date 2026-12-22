@@ -17,7 +17,8 @@ manages the display itself (backlight, co-processor firmware) through the ESPHom
 ## Screenshots
 
 Rendered from the screen files on a PC (see [Screenshots](#updating-the-screenshots) below), with
-made-up values.
+made-up values. The pages are a work in progress: they change as the screens get used and
+improved, and the screenshots follow.
 
 **7"**: flight, quantum travel, combat, mining, the emergency modal, driving and on foot.
 
@@ -99,6 +100,11 @@ first tap arms the action, a second within 3 s sends it.
 
 **Compact layout:** vehicle name and status, the shield gauge, hull, quantum state and ETA, and
 two buttons: GEAR and LIGHTS.
+
+**Page lock (7" and 10.1"):** Home Assistant has an "Auto page" switch and a "Page" select per
+screen. With the switch on, the situation picks the page as above; picking a page turns it off
+and keeps the screen on that page until it is turned back on. The offline page still shows while
+the link is down.
 
 **Offline page (every screen):** shown at boot and when the link is down: after 60 s without
 a message, or 60 s of a bridge status other than online. It shows what is missing (Wi-Fi, the
@@ -186,8 +192,10 @@ the values of `tools/screenshots/scenario.yaml` through the same handlers as the
 messages, and saves every page to `docs/screenshots/<board>/`. It needs SDL2 and a C++ compiler.
 
 **Standing rule:** every change to the screens comes with updated screenshots. Run
-`tools/screenshots/run.sh all` and commit the images in the same commit as the change. When a
-change adds a page or a state the scenario doesn't show, add a scene for it.
+`tools/screenshots/run.sh all` and commit, in the same commit as the change, only the images of
+the pages that change shows on; discard the others (`git checkout -- docs/screenshots/...`): the
+offline page's uptime and the blinking alarm frame differ on every run. When a change adds a
+page or a state the scenario doesn't show, add a scene for it.
 
 ## The rule
 

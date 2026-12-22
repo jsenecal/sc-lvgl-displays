@@ -6,7 +6,7 @@ import re
 from collections import defaultdict
 from pathlib import Path
 
-from lvgl_common import LOW_LIMITS, low_colour, SCROLL_FIT, YES_NO_EXPR, clean_text, distance_text, number, power_key, choose_page_yaml, legend_wrap, link_dot, link_hooks, link_status_paint, FACES, ann_paint, blink_yaml, face_update, flag_paint, shield_gauge, speed_text, total_update
+from lvgl_common import LOW_LIMITS, low_colour, SCROLL_FIT, YES_NO_EXPR, clean_text, distance_text, number, power_key, choose_page_yaml, page_lock_yaml, legend_wrap, link_dot, link_hooks, link_status_paint, FACES, ann_paint, blink_yaml, face_update, flag_paint, shield_gauge, speed_text, total_update
 
 ACTIONS = defaultdict(list)   # topic -> list of YAML action blocks (6-space indented)
 ORDER = []
@@ -354,6 +354,9 @@ for t in ORDER:
     on_value:
 {link_hooks(t)}{"".join(ACTIONS[t])}""")
 
+# The pages Home Assistant can lock the 10" to.
+LOCK = [("Flight", "page_flight"), ("Driving", "page_drive"), ("On foot", "page_foot")]
+
 CHOOSE = choose_page_yaml("""- if:
     condition:
       lambda: 'return id(t_state_locomotion).state == "SEATED" && id(t_state_veh_type).state == "SPACESHIP";'
@@ -370,7 +373,8 @@ CHOOSE = choose_page_yaml("""- if:
             - lvgl.page.show: page_drive
           else:
             - lvgl.page.show: page_foot
-""", "# seated in a spaceship -> flight; seated in a ground vehicle, grav-lev or boat -> driving;\n# anything else (on foot, EVA, no data) -> on foot.")
+""", "# seated in a spaceship -> flight; seated in a ground vehicle, grav-lev or boat -> driving;\n# anything else (on foot, EVA, no data) -> on foot.", lock=LOCK)
+CHOOSE += page_lock_yaml(LOCK)
 
 doc = f"""# Complete HUD for the 10.1" (1280x800, landscape), with one page per situation, chosen
 # automatically: FLIGHT (seated in a spaceship), DRIVING (seated in a ground vehicle, grav-lev

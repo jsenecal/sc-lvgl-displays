@@ -505,10 +505,27 @@ def link_hooks(topic):
     return out
 
 
-def choose_page_yaml(rule, comment):
+def choose_page_yaml(rule, comment, lock=None):
     """The script choose_page: page_offline while the link is down (common/offline.yaml), else
-    `rule` (actions, unindented). Changing page is a display update only."""
-    return f"""
+    `rule` (actions, unindented). Changing page is a display update only.
+
+    lock: [(name, page id)] adds an "Auto page" switch and a "Page" select in Home Assistant:
+    with the switch off, the screen stays on the selected page (the offline page still shows
+    while the link is down). Picking a page turns the switch off."""
+    if lock:
+        picked = "".join(f"""- if:
+    condition:
+      lambda: 'return id(page_pick).current_option() == "{name}";'
+    then:
+      - lvgl.page.show: {page}
+""" for name, page in lock)
+        rule = f"""- if:
+    condition:
+      lambda: 'return id(page_auto).state;'
+    then:
+{indent_(rule, 6)}    else:
+{indent_(picked, 6)}"""
+    out = f"""
 # Page choice, a display update only (nothing is sent to the game): no link -> offline;
 {comment}
 script:
@@ -521,6 +538,43 @@ script:
             - lvgl.page.show: page_offline
           else:
 {indent_(rule, 12)}"""
+    return out
+
+
+def page_lock_yaml(lock):
+    """The Home Assistant controls of choose_page_yaml's lock. Restoring the select at boot
+    must not turn the switch off, hence the uptime check."""
+    options = "".join(f"      - \"{name}\"\n" for name, _ in lock)
+    return f"""
+# Home Assistant: "Auto page" on lets the situation pick the page; off locks the screen to "Page".
+switch:
+  - platform: template
+    id: page_auto
+    name: Auto page
+    icon: mdi:page-next-outline
+    optimistic: true
+    restore_mode: RESTORE_DEFAULT_ON
+    on_turn_on:
+      - script.execute: choose_page
+    on_turn_off:
+      - script.execute: choose_page
+
+select:
+  - platform: template
+    id: page_pick
+    name: Page
+    icon: mdi:monitor-dashboard
+    optimistic: true
+    restore_value: true
+    options:
+{options}    on_value:
+      - if:
+          condition:
+            lambda: 'return millis() > 10000;'
+          then:
+            - switch.turn_off: page_auto
+      - script.execute: choose_page
+"""
 
 
 def link_status_paint(label_id, dot_id=None, src="x"):

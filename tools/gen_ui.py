@@ -5,7 +5,7 @@ Run from anywhere: python3 tools/gen_ui.py
 import re
 from pathlib import Path
 
-from lvgl_common import SCROLL_FIT, YES_NO, YES_NO_EXPR, clean_text, distance_text, number, power_key, veil, veil_wiring, ALARMS, ALARM_GLOBALS, alarm_actions, alarm_frame, alarm_steps, LOW_LIMITS, low_colour, BLINKERS, choose_page_yaml, legend_wrap, link_dot, link_hooks, link_status_paint, split_title, FACES, STYLES, ann_paint, blink_paint, blink_yaml, face_update, flag_paint, shield_gauge, speed_text, title, total_update
+from lvgl_common import SCROLL_FIT, YES_NO, YES_NO_EXPR, clean_text, distance_text, number, power_key, veil, veil_wiring, ALARMS, ALARM_GLOBALS, alarm_actions, alarm_frame, alarm_steps, LOW_LIMITS, low_colour, BLINKERS, choose_page_yaml, page_lock_yaml, legend_wrap, link_dot, link_hooks, link_status_paint, split_title, FACES, STYLES, ann_paint, blink_paint, blink_yaml, face_update, flag_paint, shield_gauge, speed_text, title, total_update
 
 UI = Path(__file__).resolve().parent.parent / "ui"
 DASH = 'x == "none" ? std::string("-") : '
@@ -846,6 +846,9 @@ def foot_page():
 
 
 QT_ACTIVE = 'x == "ALIGNING" || x == "TRAVELING"'
+# The pages Home Assistant can lock the 7" to.
+LOCK_7IN = [("Flight", "page_flight"), ("Quantum", "page_quantum"), ("Combat", "page_combat"),
+            ("Mining", "page_mining"), ("Driving", "page_drive"), ("On foot", "page_foot")]
 MAJOR = 'x.rfind("MAJOR", 0) == 0'
 
 CHOOSE_PAGE = choose_page_yaml("""- if:
@@ -887,7 +890,7 @@ CHOOSE_PAGE = choose_page_yaml("""- if:
 """, "# seated in a spaceship -> combat for 20 s after a hit, a missile or a major shield warning,\n"
    "# else quantum while the drive aligns or travels, else mining in mining mode, else flight (each focus page can be left\n"
    "# for flight until its situation ends); seated in a ground vehicle, grav-lev or boat ->\n"
-   "# driving; anything else (on foot, EVA, no data) -> on foot.")
+   "# driving; anything else (on foot, EVA, no data) -> on foot.", lock=LOCK_7IN)
 
 # combat_hold: in_combat for 20 s after the last major hit, missile or shield warning.
 FOCUS_SCRIPTS = """  - id: combat_hold
@@ -930,6 +933,7 @@ def full():
     title_ = ("Full cockpit, landscape: 7\" (1024x600). Design E. Pages chosen automatically: "
               "OFFLINE (at boot and with no link), FLIGHT, QUANTUM, COMBAT, MINING, DRIVING and ON FOOT.")
     return (HEADER.format(title=title_) + text_sensors() + CHOOSE_PAGE + FOCUS_SCRIPTS + EMERGENCY_SCRIPTS
+            + page_lock_yaml(LOCK_7IN)
             + pages(screens, 10, 8, anims, top=emergency_modal())
             + blink_yaml(extra_globals=FOCUS_GLOBALS + veil_globals + ALARM_GLOBALS + EMERGENCY_GLOBALS,
                          extra_steps=alarm))

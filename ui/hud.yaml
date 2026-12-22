@@ -3230,20 +3230,72 @@ script:
           else:
             - if:
                 condition:
-                  lambda: 'return id(t_state_locomotion).state == "SEATED" && id(t_state_veh_type).state == "SPACESHIP";'
+                  lambda: 'return id(page_auto).state;'
                 then:
-                  - lvgl.page.show: page_flight
+                  - if:
+                      condition:
+                        lambda: 'return id(t_state_locomotion).state == "SEATED" && id(t_state_veh_type).state == "SPACESHIP";'
+                      then:
+                        - lvgl.page.show: page_flight
+                      else:
+                        - if:
+                            condition:
+                              lambda: |-
+                                const auto &t = id(t_state_veh_type).state;
+                                return id(t_state_locomotion).state == "SEATED" &&
+                                       (t == "GROUND" || t == "GRAVLEV" || t == "BOAT");
+                            then:
+                              - lvgl.page.show: page_drive
+                            else:
+                              - lvgl.page.show: page_foot
                 else:
                   - if:
                       condition:
-                        lambda: |-
-                          const auto &t = id(t_state_veh_type).state;
-                          return id(t_state_locomotion).state == "SEATED" &&
-                                 (t == "GROUND" || t == "GRAVLEV" || t == "BOAT");
+                        lambda: 'return id(page_pick).current_option() == "Flight";'
+                      then:
+                        - lvgl.page.show: page_flight
+                  - if:
+                      condition:
+                        lambda: 'return id(page_pick).current_option() == "Driving";'
                       then:
                         - lvgl.page.show: page_drive
-                      else:
+                  - if:
+                      condition:
+                        lambda: 'return id(page_pick).current_option() == "On foot";'
+                      then:
                         - lvgl.page.show: page_foot
+
+# Home Assistant: "Auto page" on lets the situation pick the page; off locks the screen to "Page".
+switch:
+  - platform: template
+    id: page_auto
+    name: Auto page
+    icon: mdi:page-next-outline
+    optimistic: true
+    restore_mode: RESTORE_DEFAULT_ON
+    on_turn_on:
+      - script.execute: choose_page
+    on_turn_off:
+      - script.execute: choose_page
+
+select:
+  - platform: template
+    id: page_pick
+    name: Page
+    icon: mdi:monitor-dashboard
+    optimistic: true
+    restore_value: true
+    options:
+      - "Flight"
+      - "Driving"
+      - "On foot"
+    on_value:
+      - if:
+          condition:
+            lambda: 'return millis() > 10000;'
+          then:
+            - switch.turn_off: page_auto
+      - script.execute: choose_page
 
 lvgl:
   default_font: ${font_small}
