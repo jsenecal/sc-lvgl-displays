@@ -14,6 +14,14 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  contrast:
+    name: Text contrast
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Every text colour reaches 4.5:1 on its background
+        run: python3 tools/check_contrast.py
+
   build:
     name: ${{ matrix.device }}
     runs-on: ubuntu-latest

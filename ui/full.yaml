@@ -1485,7 +1485,7 @@ text_sensor:
           text_color: !lambda |-
             if (x == "NOMINAL") return lv_color_hex(${c_text});
             if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_ink});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_white});
+            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_ink});
             return lv_color_hex(${c_faint});
       - lvgl.widget.update:
           id: dr_tile_pwr
@@ -1502,7 +1502,7 @@ text_sensor:
           text_color: !lambda |-
             if (x == "NOMINAL") return lv_color_hex(${c_text});
             if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_ink});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_white});
+            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_ink});
             return lv_color_hex(${c_faint});
 
   - platform: mqtt_subscribe
@@ -1525,7 +1525,7 @@ text_sensor:
           text_color: !lambda |-
             if (x == "NOMINAL") return lv_color_hex(${c_text});
             if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_ink});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_white});
+            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_ink});
             return lv_color_hex(${c_faint});
       - lvgl.widget.update:
           id: dr_tile_wpn
@@ -1542,7 +1542,7 @@ text_sensor:
           text_color: !lambda |-
             if (x == "NOMINAL") return lv_color_hex(${c_text});
             if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_ink});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_white});
+            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_ink});
             return lv_color_hex(${c_faint});
 
   - platform: mqtt_subscribe
@@ -1565,7 +1565,7 @@ text_sensor:
           text_color: !lambda |-
             if (x == "NOMINAL") return lv_color_hex(${c_text});
             if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_ink});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_white});
+            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_ink});
             return lv_color_hex(${c_faint});
       - lvgl.widget.update:
           id: dr_tile_thr
@@ -1582,7 +1582,7 @@ text_sensor:
           text_color: !lambda |-
             if (x == "NOMINAL") return lv_color_hex(${c_text});
             if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_ink});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_white});
+            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_ink});
             return lv_color_hex(${c_faint});
 
   - platform: mqtt_subscribe
@@ -1605,7 +1605,7 @@ text_sensor:
           text_color: !lambda |-
             if (x == "NOMINAL") return lv_color_hex(${c_text});
             if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_ink});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_white});
+            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_ink});
             return lv_color_hex(${c_faint});
       - lvgl.widget.update:
           id: dr_tile_shld
@@ -1622,7 +1622,7 @@ text_sensor:
           text_color: !lambda |-
             if (x == "NOMINAL") return lv_color_hex(${c_text});
             if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_ink});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_white});
+            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_ink});
             return lv_color_hex(${c_faint});
 
   - platform: mqtt_subscribe
@@ -1645,7 +1645,7 @@ text_sensor:
           text_color: !lambda |-
             if (x == "NOMINAL") return lv_color_hex(${c_text});
             if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_ink});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_white});
+            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_ink});
             return lv_color_hex(${c_faint});
       - lvgl.widget.update:
           id: dr_tile_cool
@@ -1662,7 +1662,7 @@ text_sensor:
           text_color: !lambda |-
             if (x == "NOMINAL") return lv_color_hex(${c_text});
             if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_ink});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_white});
+            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_ink});
             return lv_color_hex(${c_faint});
 
   - platform: mqtt_subscribe
@@ -1685,7 +1685,7 @@ text_sensor:
           text_color: !lambda |-
             if (x == "NOMINAL") return lv_color_hex(${c_text});
             if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_ink});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_white});
+            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_ink});
             return lv_color_hex(${c_faint});
       - lvgl.widget.update:
           id: dr_tile_qdrv
@@ -1702,7 +1702,7 @@ text_sensor:
           text_color: !lambda |-
             if (x == "NOMINAL") return lv_color_hex(${c_text});
             if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_ink});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_white});
+            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_ink});
             return lv_color_hex(${c_faint});
 
   - platform: mqtt_subscribe
@@ -1725,7 +1725,7 @@ text_sensor:
           text_color: !lambda |-
             if (x == "NOMINAL") return lv_color_hex(${c_text});
             if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_ink});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_white});
+            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_ink});
             return lv_color_hex(${c_faint});
       - lvgl.widget.update:
           id: dr_tile_radr
@@ -1742,7 +1742,7 @@ text_sensor:
           text_color: !lambda |-
             if (x == "NOMINAL") return lv_color_hex(${c_text});
             if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_ink});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_white});
+            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_ink});
             return lv_color_hex(${c_faint});
 
   - platform: mqtt_subscribe
@@ -1765,7 +1765,7 @@ text_sensor:
           text_color: !lambda |-
             if (x == "NOMINAL") return lv_color_hex(${c_text});
             if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_ink});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_white});
+            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_ink});
             return lv_color_hex(${c_faint});
       - lvgl.widget.update:
           id: dr_tile_prox
@@ -1782,7 +1782,7 @@ text_sensor:
           text_color: !lambda |-
             if (x == "NOMINAL") return lv_color_hex(${c_text});
             if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_ink});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_white});
+            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_ink});
             return lv_color_hex(${c_faint});
 
   - platform: mqtt_subscribe
@@ -1805,7 +1805,7 @@ text_sensor:
           text_color: !lambda |-
             if (x == "NOMINAL") return lv_color_hex(${c_text});
             if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_ink});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_white});
+            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_ink});
             return lv_color_hex(${c_faint});
       - lvgl.widget.update:
           id: dr_tile_hit
@@ -1822,7 +1822,7 @@ text_sensor:
           text_color: !lambda |-
             if (x == "NOMINAL") return lv_color_hex(${c_text});
             if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_ink});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_white});
+            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_ink});
             return lv_color_hex(${c_faint});
 
   - platform: mqtt_subscribe
@@ -1845,7 +1845,7 @@ text_sensor:
           text_color: !lambda |-
             if (x == "NOMINAL") return lv_color_hex(${c_text});
             if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_ink});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_white});
+            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_ink});
             return lv_color_hex(${c_faint});
       - lvgl.widget.update:
           id: dr_tile_misl
@@ -1862,7 +1862,7 @@ text_sensor:
           text_color: !lambda |-
             if (x == "NOMINAL") return lv_color_hex(${c_text});
             if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_ink});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_white});
+            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_ink});
             return lv_color_hex(${c_faint});
 
   - platform: mqtt_subscribe

@@ -11,14 +11,13 @@ substitutions:
   c_text: "0xFFD9A0"     # values
   c_muted: "0x9A8460"    # captions
   c_accent: "0xFFB000"   # amber: on, titles, gauges
-  c_ink: "0x0A0907"      # text on amber
+  c_ink: "0x0A0907"      # text on amber and red
   c_move: "0x3A2A08"     # moving (gear, VTOL): dark amber
   c_dim: "0x221B10"      # gauge tracks, inactive outlines
   c_void: "0x0E0C09"     # not installed or no value
   c_faint: "0x4A3E2A"    # text with no value
   c_warn: "0xFF7A1A"     # caution
   c_bad: "0xE5484D"      # major warning
-  c_white: "0xFFFFFF"    # text on red
   c_ok: "0x4A3A1A"       # nominal (an outline, as the frames)
 
 esphome:

@@ -14,7 +14,7 @@ STATES = {
     "na": ("c_void", "c_dim", "c_faint"),
     "nominal": ("c_panel", "c_frame", "c_text"),
     "minor": ("c_accent", "c_accent", "c_ink"),
-    "major": ("c_bad", "c_bad", "c_white"),
+    "major": ("c_bad", "c_bad", "c_ink"),
 }
 
 
