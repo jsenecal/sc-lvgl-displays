@@ -28,11 +28,11 @@ def paint(widget_id, cases, default):
 """
     for i, prop in enumerate(("bg_color", "border_color", "text_color")):
         body = "".join(
-            f"\n            if ({cond}) return lv_color_hex(${{{STATES[state][i]}}});"
+            f"\n            if ({cond}) return theme_color(${{{STATES[state][i]}}});"
             for cond, state in cases
         )
         out += f"""          {prop}: !lambda |-{body}
-            return lv_color_hex(${{{STATES[default][i]}}});
+            return theme_color(${{{STATES[default][i]}}});
 """
     return out
 
@@ -47,9 +47,9 @@ BLINKERS = []  # (widget_id, resting state)
 def _colours(widget_id, state):
     return f"""          - lvgl.widget.update:
               id: {widget_id}
-              bg_color: ${{{STATES[state][0]}}}
-              border_color: ${{{STATES[state][1]}}}
-              text_color: ${{{STATES[state][2]}}}
+              bg_color: !lambda 'return theme_color(${{{STATES[state][0]}}});'
+              border_color: !lambda 'return theme_color(${{{STATES[state][1]}}});'
+              text_color: !lambda 'return theme_color(${{{STATES[state][2]}}});'
 """
 
 
@@ -199,9 +199,9 @@ def _segment(prefix, letter, value_expr):
     indicator:
       arc_color: !lambda |-
         float v = parse_number<float>({value_expr}).value_or(0);
-        if (v < 25) return lv_color_hex(${{c_bad}});
-        if (v < 50) return lv_color_hex(${{c_warn}});
-        return lv_color_hex(${{c_accent}});
+        if (v < 25) return theme_color(${{c_bad}});
+        if (v < 50) return theme_color(${{c_warn}});
+        return theme_color(${{c_accent}});
 """
 
 
@@ -525,8 +525,8 @@ def link_status_paint(label_id, dot_id=None, src="x"):
     """Actions showing a bridge status (common/link_status.h) on a label, and on a dot if given:
     LINK OK muted with an amber dot, a caution in orange, AUTH FAILED in red."""
     level = f"link_level({src})"
-    text_colour = (f"return {level} == 0 ? lv_color_hex(${{c_muted}}) : {level} == 1 ? "
-                   f"lv_color_hex(${{c_warn}}) : lv_color_hex(${{c_bad}});")
+    text_colour = (f"return {level} == 0 ? theme_color(${{c_muted}}) : {level} == 1 ? "
+                   f"theme_color(${{c_warn}}) : theme_color(${{c_bad}});")
     out = f"""      - lvgl.label.update:
           id: {label_id}
           text: !lambda 'return link_text({src});'
@@ -600,10 +600,10 @@ def low_colour(field, label_id):
           id: {label_id}
           text_color: !lambda |-
             auto v = parse_number<float>(x);
-            if (!v.has_value()) return lv_color_hex(${{c_text}});
-            if (*v <= {bad}) return lv_color_hex(${{c_bad}});
-            if (*v <= {warn}) return lv_color_hex(${{c_warn}});
-            return lv_color_hex(${{c_text}});
+            if (!v.has_value()) return theme_color(${{c_text}});
+            if (*v <= {bad}) return theme_color(${{c_bad}});
+            if (*v <= {warn}) return theme_color(${{c_warn}});
+            return theme_color(${{c_text}});
 """
 
 

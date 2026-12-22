@@ -25,10 +25,10 @@ text_sensor:
       - lvgl.label.update:
           id: c_status
           text: !lambda 'return link_text(x);'
-          text_color: !lambda 'return link_level(x) == 0 ? lv_color_hex(${c_muted}) : link_level(x) == 1 ? lv_color_hex(${c_warn}) : lv_color_hex(${c_bad});'
+          text_color: !lambda 'return link_level(x) == 0 ? theme_color(${c_muted}) : link_level(x) == 1 ? theme_color(${c_warn}) : theme_color(${c_bad});'
       - lvgl.widget.update:
           id: c_link_dot
-          bg_color: !lambda 'return link_level(x) == 0 ? lv_color_hex(${c_accent}) : link_level(x) == 1 ? lv_color_hex(${c_warn}) : lv_color_hex(${c_bad});'
+          bg_color: !lambda 'return link_level(x) == 0 ? theme_color(${c_accent}) : link_level(x) == 1 ? theme_color(${c_warn}) : theme_color(${c_bad});'
 
   - platform: mqtt_subscribe
     id: armistice_zone
@@ -61,9 +61,9 @@ text_sensor:
                 indicator:
                   arc_color: !lambda |-
                     float v = parse_number<float>(x).value_or(0);
-                    if (v < 25) return lv_color_hex(${c_bad});
-                    if (v < 50) return lv_color_hex(${c_warn});
-                    return lv_color_hex(${c_accent});
+                    if (v < 25) return theme_color(${c_bad});
+                    if (v < 50) return theme_color(${c_warn});
+                    return theme_color(${c_accent});
       - if:
           condition:
             lambda: 'return id(shield_right).state == "none" || id(shield_right).state.empty();'
@@ -74,9 +74,9 @@ text_sensor:
                 indicator:
                   arc_color: !lambda |-
                     float v = parse_number<float>(x).value_or(0);
-                    if (v < 25) return lv_color_hex(${c_bad});
-                    if (v < 50) return lv_color_hex(${c_warn});
-                    return lv_color_hex(${c_accent});
+                    if (v < 25) return theme_color(${c_bad});
+                    if (v < 50) return theme_color(${c_warn});
+                    return theme_color(${c_accent});
       - if:
           condition:
             lambda: 'return id(shield_back).state == "none" || id(shield_back).state.empty();'
@@ -87,9 +87,9 @@ text_sensor:
                 indicator:
                   arc_color: !lambda |-
                     float v = parse_number<float>(x).value_or(0);
-                    if (v < 25) return lv_color_hex(${c_bad});
-                    if (v < 50) return lv_color_hex(${c_warn});
-                    return lv_color_hex(${c_accent});
+                    if (v < 25) return theme_color(${c_bad});
+                    if (v < 50) return theme_color(${c_warn});
+                    return theme_color(${c_accent});
       - if:
           condition:
             lambda: 'return id(shield_left).state == "none" || id(shield_left).state.empty();'
@@ -100,9 +100,9 @@ text_sensor:
                 indicator:
                   arc_color: !lambda |-
                     float v = parse_number<float>(x).value_or(0);
-                    if (v < 25) return lv_color_hex(${c_bad});
-                    if (v < 50) return lv_color_hex(${c_warn});
-                    return lv_color_hex(${c_accent});
+                    if (v < 25) return theme_color(${c_bad});
+                    if (v < 50) return theme_color(${c_warn});
+                    return theme_color(${c_accent});
 
   - platform: mqtt_subscribe
     id: shield_front
@@ -119,9 +119,9 @@ text_sensor:
                 indicator:
                   arc_color: !lambda |-
                     float v = parse_number<float>(id(shields).state).value_or(0);
-                    if (v < 25) return lv_color_hex(${c_bad});
-                    if (v < 50) return lv_color_hex(${c_warn});
-                    return lv_color_hex(${c_accent});
+                    if (v < 25) return theme_color(${c_bad});
+                    if (v < 50) return theme_color(${c_warn});
+                    return theme_color(${c_accent});
           else:
             - lvgl.arc.update:
                 id: c_arc_sf
@@ -129,9 +129,9 @@ text_sensor:
                 indicator:
                   arc_color: !lambda |-
                     float v = parse_number<float>(x).value_or(0);
-                    if (v < 25) return lv_color_hex(${c_bad});
-                    if (v < 50) return lv_color_hex(${c_warn});
-                    return lv_color_hex(${c_accent});
+                    if (v < 25) return theme_color(${c_bad});
+                    if (v < 50) return theme_color(${c_warn});
+                    return theme_color(${c_accent});
       - lvgl.label.update:
           id: c_lbl_sf
           text: !lambda 'return x == "none" ? std::string("") : std::string("F ") + x;'
@@ -151,9 +151,9 @@ text_sensor:
                 indicator:
                   arc_color: !lambda |-
                     float v = parse_number<float>(id(shields).state).value_or(0);
-                    if (v < 25) return lv_color_hex(${c_bad});
-                    if (v < 50) return lv_color_hex(${c_warn});
-                    return lv_color_hex(${c_accent});
+                    if (v < 25) return theme_color(${c_bad});
+                    if (v < 50) return theme_color(${c_warn});
+                    return theme_color(${c_accent});
           else:
             - lvgl.arc.update:
                 id: c_arc_sr
@@ -161,9 +161,9 @@ text_sensor:
                 indicator:
                   arc_color: !lambda |-
                     float v = parse_number<float>(x).value_or(0);
-                    if (v < 25) return lv_color_hex(${c_bad});
-                    if (v < 50) return lv_color_hex(${c_warn});
-                    return lv_color_hex(${c_accent});
+                    if (v < 25) return theme_color(${c_bad});
+                    if (v < 50) return theme_color(${c_warn});
+                    return theme_color(${c_accent});
       - lvgl.label.update:
           id: c_lbl_sr
           text: !lambda 'return x == "none" ? std::string("") : std::string("R\n") + x;'
@@ -183,9 +183,9 @@ text_sensor:
                 indicator:
                   arc_color: !lambda |-
                     float v = parse_number<float>(id(shields).state).value_or(0);
-                    if (v < 25) return lv_color_hex(${c_bad});
-                    if (v < 50) return lv_color_hex(${c_warn});
-                    return lv_color_hex(${c_accent});
+                    if (v < 25) return theme_color(${c_bad});
+                    if (v < 50) return theme_color(${c_warn});
+                    return theme_color(${c_accent});
           else:
             - lvgl.arc.update:
                 id: c_arc_sb
@@ -193,9 +193,9 @@ text_sensor:
                 indicator:
                   arc_color: !lambda |-
                     float v = parse_number<float>(x).value_or(0);
-                    if (v < 25) return lv_color_hex(${c_bad});
-                    if (v < 50) return lv_color_hex(${c_warn});
-                    return lv_color_hex(${c_accent});
+                    if (v < 25) return theme_color(${c_bad});
+                    if (v < 50) return theme_color(${c_warn});
+                    return theme_color(${c_accent});
       - lvgl.label.update:
           id: c_lbl_sb
           text: !lambda 'return x == "none" ? std::string("") : std::string("B ") + x;'
@@ -215,9 +215,9 @@ text_sensor:
                 indicator:
                   arc_color: !lambda |-
                     float v = parse_number<float>(id(shields).state).value_or(0);
-                    if (v < 25) return lv_color_hex(${c_bad});
-                    if (v < 50) return lv_color_hex(${c_warn});
-                    return lv_color_hex(${c_accent});
+                    if (v < 25) return theme_color(${c_bad});
+                    if (v < 50) return theme_color(${c_warn});
+                    return theme_color(${c_accent});
           else:
             - lvgl.arc.update:
                 id: c_arc_sl
@@ -225,9 +225,9 @@ text_sensor:
                 indicator:
                   arc_color: !lambda |-
                     float v = parse_number<float>(x).value_or(0);
-                    if (v < 25) return lv_color_hex(${c_bad});
-                    if (v < 50) return lv_color_hex(${c_warn});
-                    return lv_color_hex(${c_accent});
+                    if (v < 25) return theme_color(${c_bad});
+                    if (v < 50) return theme_color(${c_warn});
+                    return theme_color(${c_accent});
       - lvgl.label.update:
           id: c_lbl_sl
           text: !lambda 'return x == "none" ? std::string("") : std::string("L\n") + x;'
@@ -283,17 +283,17 @@ text_sensor:
       - lvgl.widget.update:
           id: c_btn_gear
           bg_color: !lambda |-
-            if (x == "DEPLOYED") return lv_color_hex(${c_accent});
-            if (x == "DEPLOYING" || x == "RETRACTING") return lv_color_hex(${c_move});
-            return lv_color_hex(${c_panel});
+            if (x == "DEPLOYED") return theme_color(${c_accent});
+            if (x == "DEPLOYING" || x == "RETRACTING") return theme_color(${c_move});
+            return theme_color(${c_panel});
           border_color: !lambda |-
-            if (x == "DEPLOYED") return lv_color_hex(${c_accent});
-            if (x == "DEPLOYING" || x == "RETRACTING") return lv_color_hex(${c_accent});
-            return lv_color_hex(${c_key});
+            if (x == "DEPLOYED") return theme_color(${c_accent});
+            if (x == "DEPLOYING" || x == "RETRACTING") return theme_color(${c_accent});
+            return theme_color(${c_key});
           text_color: !lambda |-
-            if (x == "DEPLOYED") return lv_color_hex(${c_ink});
-            if (x == "DEPLOYING" || x == "RETRACTING") return lv_color_hex(${c_text});
-            return lv_color_hex(${c_text});
+            if (x == "DEPLOYED") return theme_color(${c_ink});
+            if (x == "DEPLOYING" || x == "RETRACTING") return theme_color(${c_text});
+            return theme_color(${c_text});
 
   - platform: mqtt_subscribe
     id: lights
@@ -779,15 +779,15 @@ interval:
                 then:
                   - lvgl.widget.update:
                       id: c_btn_gear
-                      bg_color: ${c_move}
-                      border_color: ${c_accent}
-                      text_color: ${c_text}
+                      bg_color: !lambda 'return theme_color(${c_move});'
+                      border_color: !lambda 'return theme_color(${c_accent});'
+                      text_color: !lambda 'return theme_color(${c_text});'
                 else:
                   - lvgl.widget.update:
                       id: c_btn_gear
-                      bg_color: ${c_panel}
-                      border_color: ${c_key}
-                      text_color: ${c_text}
+                      bg_color: !lambda 'return theme_color(${c_panel});'
+                      border_color: !lambda 'return theme_color(${c_key});'
+                      text_color: !lambda 'return theme_color(${c_text});'
       - if:
           condition:
             lambda: 'return (id(alarm_hit) || id(alarm_misl)) && id(blink_phase);'

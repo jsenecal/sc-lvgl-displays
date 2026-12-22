@@ -78,9 +78,9 @@ def alert_colour(field, label_id):
     on(f"alert/{field}", f"""      - lvgl.label.update:
           id: {label_id}
           text_color: !lambda |-
-            if (x == "warning") return lv_color_hex(${{c_warn}});
-            if (x == "danger" || x == "critical") return lv_color_hex(${{c_bad}});
-            return lv_color_hex(${{c_text}});
+            if (x == "warning") return theme_color(${{c_warn}});
+            if (x == "danger" || x == "critical") return theme_color(${{c_bad}});
+            return theme_color(${{c_text}});
 """)
 
 

@@ -343,9 +343,9 @@ text_sensor:
                 indicator:
                   arc_color: !lambda |-
                     float v = parse_number<float>(x).value_or(0);
-                    if (v < 25) return lv_color_hex(${c_bad});
-                    if (v < 50) return lv_color_hex(${c_warn});
-                    return lv_color_hex(${c_accent});
+                    if (v < 25) return theme_color(${c_bad});
+                    if (v < 50) return theme_color(${c_warn});
+                    return theme_color(${c_accent});
       - if:
           condition:
             lambda: 'return id(shield_right).state == "none" || id(shield_right).state.empty();'
@@ -356,9 +356,9 @@ text_sensor:
                 indicator:
                   arc_color: !lambda |-
                     float v = parse_number<float>(x).value_or(0);
-                    if (v < 25) return lv_color_hex(${c_bad});
-                    if (v < 50) return lv_color_hex(${c_warn});
-                    return lv_color_hex(${c_accent});
+                    if (v < 25) return theme_color(${c_bad});
+                    if (v < 50) return theme_color(${c_warn});
+                    return theme_color(${c_accent});
       - if:
           condition:
             lambda: 'return id(shield_back).state == "none" || id(shield_back).state.empty();'
@@ -369,9 +369,9 @@ text_sensor:
                 indicator:
                   arc_color: !lambda |-
                     float v = parse_number<float>(x).value_or(0);
-                    if (v < 25) return lv_color_hex(${c_bad});
-                    if (v < 50) return lv_color_hex(${c_warn});
-                    return lv_color_hex(${c_accent});
+                    if (v < 25) return theme_color(${c_bad});
+                    if (v < 50) return theme_color(${c_warn});
+                    return theme_color(${c_accent});
       - if:
           condition:
             lambda: 'return id(shield_left).state == "none" || id(shield_left).state.empty();'
@@ -382,9 +382,9 @@ text_sensor:
                 indicator:
                   arc_color: !lambda |-
                     float v = parse_number<float>(x).value_or(0);
-                    if (v < 25) return lv_color_hex(${c_bad});
-                    if (v < 50) return lv_color_hex(${c_warn});
-                    return lv_color_hex(${c_accent});
+                    if (v < 25) return theme_color(${c_bad});
+                    if (v < 50) return theme_color(${c_warn});
+                    return theme_color(${c_accent});
       - lvgl.label.update:
           id: qj_lbl_shields
           text: !lambda 'return x == "none" ? std::string("-") : x + "%";'
@@ -398,9 +398,9 @@ text_sensor:
                 indicator:
                   arc_color: !lambda |-
                     float v = parse_number<float>(x).value_or(0);
-                    if (v < 25) return lv_color_hex(${c_bad});
-                    if (v < 50) return lv_color_hex(${c_warn});
-                    return lv_color_hex(${c_accent});
+                    if (v < 25) return theme_color(${c_bad});
+                    if (v < 50) return theme_color(${c_warn});
+                    return theme_color(${c_accent});
       - if:
           condition:
             lambda: 'return id(shield_right).state == "none" || id(shield_right).state.empty();'
@@ -411,9 +411,9 @@ text_sensor:
                 indicator:
                   arc_color: !lambda |-
                     float v = parse_number<float>(x).value_or(0);
-                    if (v < 25) return lv_color_hex(${c_bad});
-                    if (v < 50) return lv_color_hex(${c_warn});
-                    return lv_color_hex(${c_accent});
+                    if (v < 25) return theme_color(${c_bad});
+                    if (v < 50) return theme_color(${c_warn});
+                    return theme_color(${c_accent});
       - if:
           condition:
             lambda: 'return id(shield_back).state == "none" || id(shield_back).state.empty();'
@@ -424,9 +424,9 @@ text_sensor:
                 indicator:
                   arc_color: !lambda |-
                     float v = parse_number<float>(x).value_or(0);
-                    if (v < 25) return lv_color_hex(${c_bad});
-                    if (v < 50) return lv_color_hex(${c_warn});
-                    return lv_color_hex(${c_accent});
+                    if (v < 25) return theme_color(${c_bad});
+                    if (v < 50) return theme_color(${c_warn});
+                    return theme_color(${c_accent});
       - if:
           condition:
             lambda: 'return id(shield_left).state == "none" || id(shield_left).state.empty();'
@@ -437,9 +437,9 @@ text_sensor:
                 indicator:
                   arc_color: !lambda |-
                     float v = parse_number<float>(x).value_or(0);
-                    if (v < 25) return lv_color_hex(${c_bad});
-                    if (v < 50) return lv_color_hex(${c_warn});
-                    return lv_color_hex(${c_accent});
+                    if (v < 25) return theme_color(${c_bad});
+                    if (v < 50) return theme_color(${c_warn});
+                    return theme_color(${c_accent});
       - lvgl.label.update:
           id: cb_lbl_shields
           text: !lambda 'return x == "none" ? std::string("-") : x + "%";'
@@ -453,9 +453,9 @@ text_sensor:
                 indicator:
                   arc_color: !lambda |-
                     float v = parse_number<float>(x).value_or(0);
-                    if (v < 25) return lv_color_hex(${c_bad});
-                    if (v < 50) return lv_color_hex(${c_warn});
-                    return lv_color_hex(${c_accent});
+                    if (v < 25) return theme_color(${c_bad});
+                    if (v < 50) return theme_color(${c_warn});
+                    return theme_color(${c_accent});
       - if:
           condition:
             lambda: 'return id(shield_right).state == "none" || id(shield_right).state.empty();'
@@ -466,9 +466,9 @@ text_sensor:
                 indicator:
                   arc_color: !lambda |-
                     float v = parse_number<float>(x).value_or(0);
-                    if (v < 25) return lv_color_hex(${c_bad});
-                    if (v < 50) return lv_color_hex(${c_warn});
-                    return lv_color_hex(${c_accent});
+                    if (v < 25) return theme_color(${c_bad});
+                    if (v < 50) return theme_color(${c_warn});
+                    return theme_color(${c_accent});
       - if:
           condition:
             lambda: 'return id(shield_back).state == "none" || id(shield_back).state.empty();'
@@ -479,9 +479,9 @@ text_sensor:
                 indicator:
                   arc_color: !lambda |-
                     float v = parse_number<float>(x).value_or(0);
-                    if (v < 25) return lv_color_hex(${c_bad});
-                    if (v < 50) return lv_color_hex(${c_warn});
-                    return lv_color_hex(${c_accent});
+                    if (v < 25) return theme_color(${c_bad});
+                    if (v < 50) return theme_color(${c_warn});
+                    return theme_color(${c_accent});
       - if:
           condition:
             lambda: 'return id(shield_left).state == "none" || id(shield_left).state.empty();'
@@ -492,9 +492,9 @@ text_sensor:
                 indicator:
                   arc_color: !lambda |-
                     float v = parse_number<float>(x).value_or(0);
-                    if (v < 25) return lv_color_hex(${c_bad});
-                    if (v < 50) return lv_color_hex(${c_warn});
-                    return lv_color_hex(${c_accent});
+                    if (v < 25) return theme_color(${c_bad});
+                    if (v < 50) return theme_color(${c_warn});
+                    return theme_color(${c_accent});
       - lvgl.label.update:
           id: dr_lbl_shields
           text: !lambda 'return x == "none" ? std::string("-") : x + "%";'
@@ -508,9 +508,9 @@ text_sensor:
                 indicator:
                   arc_color: !lambda |-
                     float v = parse_number<float>(x).value_or(0);
-                    if (v < 25) return lv_color_hex(${c_bad});
-                    if (v < 50) return lv_color_hex(${c_warn});
-                    return lv_color_hex(${c_accent});
+                    if (v < 25) return theme_color(${c_bad});
+                    if (v < 50) return theme_color(${c_warn});
+                    return theme_color(${c_accent});
       - if:
           condition:
             lambda: 'return id(shield_right).state == "none" || id(shield_right).state.empty();'
@@ -521,9 +521,9 @@ text_sensor:
                 indicator:
                   arc_color: !lambda |-
                     float v = parse_number<float>(x).value_or(0);
-                    if (v < 25) return lv_color_hex(${c_bad});
-                    if (v < 50) return lv_color_hex(${c_warn});
-                    return lv_color_hex(${c_accent});
+                    if (v < 25) return theme_color(${c_bad});
+                    if (v < 50) return theme_color(${c_warn});
+                    return theme_color(${c_accent});
       - if:
           condition:
             lambda: 'return id(shield_back).state == "none" || id(shield_back).state.empty();'
@@ -534,9 +534,9 @@ text_sensor:
                 indicator:
                   arc_color: !lambda |-
                     float v = parse_number<float>(x).value_or(0);
-                    if (v < 25) return lv_color_hex(${c_bad});
-                    if (v < 50) return lv_color_hex(${c_warn});
-                    return lv_color_hex(${c_accent});
+                    if (v < 25) return theme_color(${c_bad});
+                    if (v < 50) return theme_color(${c_warn});
+                    return theme_color(${c_accent});
       - if:
           condition:
             lambda: 'return id(shield_left).state == "none" || id(shield_left).state.empty();'
@@ -547,9 +547,9 @@ text_sensor:
                 indicator:
                   arc_color: !lambda |-
                     float v = parse_number<float>(x).value_or(0);
-                    if (v < 25) return lv_color_hex(${c_bad});
-                    if (v < 50) return lv_color_hex(${c_warn});
-                    return lv_color_hex(${c_accent});
+                    if (v < 25) return theme_color(${c_bad});
+                    if (v < 50) return theme_color(${c_warn});
+                    return theme_color(${c_accent});
 
   - platform: mqtt_subscribe
     id: shield_front
@@ -566,9 +566,9 @@ text_sensor:
                 indicator:
                   arc_color: !lambda |-
                     float v = parse_number<float>(id(shields).state).value_or(0);
-                    if (v < 25) return lv_color_hex(${c_bad});
-                    if (v < 50) return lv_color_hex(${c_warn});
-                    return lv_color_hex(${c_accent});
+                    if (v < 25) return theme_color(${c_bad});
+                    if (v < 50) return theme_color(${c_warn});
+                    return theme_color(${c_accent});
           else:
             - lvgl.arc.update:
                 id: fl_arc_sf
@@ -576,9 +576,9 @@ text_sensor:
                 indicator:
                   arc_color: !lambda |-
                     float v = parse_number<float>(x).value_or(0);
-                    if (v < 25) return lv_color_hex(${c_bad});
-                    if (v < 50) return lv_color_hex(${c_warn});
-                    return lv_color_hex(${c_accent});
+                    if (v < 25) return theme_color(${c_bad});
+                    if (v < 50) return theme_color(${c_warn});
+                    return theme_color(${c_accent});
       - lvgl.label.update:
           id: fl_lbl_sf
           text: !lambda 'return x == "none" ? std::string("") : std::string("F ") + x;'
@@ -592,9 +592,9 @@ text_sensor:
                 indicator:
                   arc_color: !lambda |-
                     float v = parse_number<float>(id(shields).state).value_or(0);
-                    if (v < 25) return lv_color_hex(${c_bad});
-                    if (v < 50) return lv_color_hex(${c_warn});
-                    return lv_color_hex(${c_accent});
+                    if (v < 25) return theme_color(${c_bad});
+                    if (v < 50) return theme_color(${c_warn});
+                    return theme_color(${c_accent});
           else:
             - lvgl.arc.update:
                 id: qj_arc_sf
@@ -602,9 +602,9 @@ text_sensor:
                 indicator:
                   arc_color: !lambda |-
                     float v = parse_number<float>(x).value_or(0);
-                    if (v < 25) return lv_color_hex(${c_bad});
-                    if (v < 50) return lv_color_hex(${c_warn});
-                    return lv_color_hex(${c_accent});
+                    if (v < 25) return theme_color(${c_bad});
+                    if (v < 50) return theme_color(${c_warn});
+                    return theme_color(${c_accent});
       - lvgl.label.update:
           id: qj_lbl_sf
           text: !lambda 'return x == "none" ? std::string("") : std::string("F ") + x;'
@@ -618,9 +618,9 @@ text_sensor:
                 indicator:
                   arc_color: !lambda |-
                     float v = parse_number<float>(id(shields).state).value_or(0);
-                    if (v < 25) return lv_color_hex(${c_bad});
-                    if (v < 50) return lv_color_hex(${c_warn});
-                    return lv_color_hex(${c_accent});
+                    if (v < 25) return theme_color(${c_bad});
+                    if (v < 50) return theme_color(${c_warn});
+                    return theme_color(${c_accent});
           else:
             - lvgl.arc.update:
                 id: cb_arc_sf
@@ -628,9 +628,9 @@ text_sensor:
                 indicator:
                   arc_color: !lambda |-
                     float v = parse_number<float>(x).value_or(0);
-                    if (v < 25) return lv_color_hex(${c_bad});
-                    if (v < 50) return lv_color_hex(${c_warn});
-                    return lv_color_hex(${c_accent});
+                    if (v < 25) return theme_color(${c_bad});
+                    if (v < 50) return theme_color(${c_warn});
+                    return theme_color(${c_accent});
       - lvgl.label.update:
           id: cb_lbl_sf
           text: !lambda 'return x == "none" ? std::string("") : std::string("F ") + x;'
@@ -644,9 +644,9 @@ text_sensor:
                 indicator:
                   arc_color: !lambda |-
                     float v = parse_number<float>(id(shields).state).value_or(0);
-                    if (v < 25) return lv_color_hex(${c_bad});
-                    if (v < 50) return lv_color_hex(${c_warn});
-                    return lv_color_hex(${c_accent});
+                    if (v < 25) return theme_color(${c_bad});
+                    if (v < 50) return theme_color(${c_warn});
+                    return theme_color(${c_accent});
           else:
             - lvgl.arc.update:
                 id: dr_arc_sf
@@ -654,9 +654,9 @@ text_sensor:
                 indicator:
                   arc_color: !lambda |-
                     float v = parse_number<float>(x).value_or(0);
-                    if (v < 25) return lv_color_hex(${c_bad});
-                    if (v < 50) return lv_color_hex(${c_warn});
-                    return lv_color_hex(${c_accent});
+                    if (v < 25) return theme_color(${c_bad});
+                    if (v < 50) return theme_color(${c_warn});
+                    return theme_color(${c_accent});
       - lvgl.label.update:
           id: dr_lbl_sf
           text: !lambda 'return x == "none" ? std::string("") : std::string("F ") + x;'
@@ -676,9 +676,9 @@ text_sensor:
                 indicator:
                   arc_color: !lambda |-
                     float v = parse_number<float>(id(shields).state).value_or(0);
-                    if (v < 25) return lv_color_hex(${c_bad});
-                    if (v < 50) return lv_color_hex(${c_warn});
-                    return lv_color_hex(${c_accent});
+                    if (v < 25) return theme_color(${c_bad});
+                    if (v < 50) return theme_color(${c_warn});
+                    return theme_color(${c_accent});
           else:
             - lvgl.arc.update:
                 id: fl_arc_sr
@@ -686,9 +686,9 @@ text_sensor:
                 indicator:
                   arc_color: !lambda |-
                     float v = parse_number<float>(x).value_or(0);
-                    if (v < 25) return lv_color_hex(${c_bad});
-                    if (v < 50) return lv_color_hex(${c_warn});
-                    return lv_color_hex(${c_accent});
+                    if (v < 25) return theme_color(${c_bad});
+                    if (v < 50) return theme_color(${c_warn});
+                    return theme_color(${c_accent});
       - lvgl.label.update:
           id: fl_lbl_sr
           text: !lambda 'return x == "none" ? std::string("") : std::string("R\n") + x;'
@@ -702,9 +702,9 @@ text_sensor:
                 indicator:
                   arc_color: !lambda |-
                     float v = parse_number<float>(id(shields).state).value_or(0);
-                    if (v < 25) return lv_color_hex(${c_bad});
-                    if (v < 50) return lv_color_hex(${c_warn});
-                    return lv_color_hex(${c_accent});
+                    if (v < 25) return theme_color(${c_bad});
+                    if (v < 50) return theme_color(${c_warn});
+                    return theme_color(${c_accent});
           else:
             - lvgl.arc.update:
                 id: qj_arc_sr
@@ -712,9 +712,9 @@ text_sensor:
                 indicator:
                   arc_color: !lambda |-
                     float v = parse_number<float>(x).value_or(0);
-                    if (v < 25) return lv_color_hex(${c_bad});
-                    if (v < 50) return lv_color_hex(${c_warn});
-                    return lv_color_hex(${c_accent});
+                    if (v < 25) return theme_color(${c_bad});
+                    if (v < 50) return theme_color(${c_warn});
+                    return theme_color(${c_accent});
       - lvgl.label.update:
           id: qj_lbl_sr
           text: !lambda 'return x == "none" ? std::string("") : std::string("R\n") + x;'
@@ -728,9 +728,9 @@ text_sensor:
                 indicator:
                   arc_color: !lambda |-
                     float v = parse_number<float>(id(shields).state).value_or(0);
-                    if (v < 25) return lv_color_hex(${c_bad});
-                    if (v < 50) return lv_color_hex(${c_warn});
-                    return lv_color_hex(${c_accent});
+                    if (v < 25) return theme_color(${c_bad});
+                    if (v < 50) return theme_color(${c_warn});
+                    return theme_color(${c_accent});
           else:
             - lvgl.arc.update:
                 id: cb_arc_sr
@@ -738,9 +738,9 @@ text_sensor:
                 indicator:
                   arc_color: !lambda |-
                     float v = parse_number<float>(x).value_or(0);
-                    if (v < 25) return lv_color_hex(${c_bad});
-                    if (v < 50) return lv_color_hex(${c_warn});
-                    return lv_color_hex(${c_accent});
+                    if (v < 25) return theme_color(${c_bad});
+                    if (v < 50) return theme_color(${c_warn});
+                    return theme_color(${c_accent});
       - lvgl.label.update:
           id: cb_lbl_sr
           text: !lambda 'return x == "none" ? std::string("") : std::string("R\n") + x;'
@@ -754,9 +754,9 @@ text_sensor:
                 indicator:
                   arc_color: !lambda |-
                     float v = parse_number<float>(id(shields).state).value_or(0);
-                    if (v < 25) return lv_color_hex(${c_bad});
-                    if (v < 50) return lv_color_hex(${c_warn});
-                    return lv_color_hex(${c_accent});
+                    if (v < 25) return theme_color(${c_bad});
+                    if (v < 50) return theme_color(${c_warn});
+                    return theme_color(${c_accent});
           else:
             - lvgl.arc.update:
                 id: dr_arc_sr
@@ -764,9 +764,9 @@ text_sensor:
                 indicator:
                   arc_color: !lambda |-
                     float v = parse_number<float>(x).value_or(0);
-                    if (v < 25) return lv_color_hex(${c_bad});
-                    if (v < 50) return lv_color_hex(${c_warn});
-                    return lv_color_hex(${c_accent});
+                    if (v < 25) return theme_color(${c_bad});
+                    if (v < 50) return theme_color(${c_warn});
+                    return theme_color(${c_accent});
       - lvgl.label.update:
           id: dr_lbl_sr
           text: !lambda 'return x == "none" ? std::string("") : std::string("R\n") + x;'
@@ -786,9 +786,9 @@ text_sensor:
                 indicator:
                   arc_color: !lambda |-
                     float v = parse_number<float>(id(shields).state).value_or(0);
-                    if (v < 25) return lv_color_hex(${c_bad});
-                    if (v < 50) return lv_color_hex(${c_warn});
-                    return lv_color_hex(${c_accent});
+                    if (v < 25) return theme_color(${c_bad});
+                    if (v < 50) return theme_color(${c_warn});
+                    return theme_color(${c_accent});
           else:
             - lvgl.arc.update:
                 id: fl_arc_sb
@@ -796,9 +796,9 @@ text_sensor:
                 indicator:
                   arc_color: !lambda |-
                     float v = parse_number<float>(x).value_or(0);
-                    if (v < 25) return lv_color_hex(${c_bad});
-                    if (v < 50) return lv_color_hex(${c_warn});
-                    return lv_color_hex(${c_accent});
+                    if (v < 25) return theme_color(${c_bad});
+                    if (v < 50) return theme_color(${c_warn});
+                    return theme_color(${c_accent});
       - lvgl.label.update:
           id: fl_lbl_sb
           text: !lambda 'return x == "none" ? std::string("") : std::string("B ") + x;'
@@ -812,9 +812,9 @@ text_sensor:
                 indicator:
                   arc_color: !lambda |-
                     float v = parse_number<float>(id(shields).state).value_or(0);
-                    if (v < 25) return lv_color_hex(${c_bad});
-                    if (v < 50) return lv_color_hex(${c_warn});
-                    return lv_color_hex(${c_accent});
+                    if (v < 25) return theme_color(${c_bad});
+                    if (v < 50) return theme_color(${c_warn});
+                    return theme_color(${c_accent});
           else:
             - lvgl.arc.update:
                 id: qj_arc_sb
@@ -822,9 +822,9 @@ text_sensor:
                 indicator:
                   arc_color: !lambda |-
                     float v = parse_number<float>(x).value_or(0);
-                    if (v < 25) return lv_color_hex(${c_bad});
-                    if (v < 50) return lv_color_hex(${c_warn});
-                    return lv_color_hex(${c_accent});
+                    if (v < 25) return theme_color(${c_bad});
+                    if (v < 50) return theme_color(${c_warn});
+                    return theme_color(${c_accent});
       - lvgl.label.update:
           id: qj_lbl_sb
           text: !lambda 'return x == "none" ? std::string("") : std::string("B ") + x;'
@@ -838,9 +838,9 @@ text_sensor:
                 indicator:
                   arc_color: !lambda |-
                     float v = parse_number<float>(id(shields).state).value_or(0);
-                    if (v < 25) return lv_color_hex(${c_bad});
-                    if (v < 50) return lv_color_hex(${c_warn});
-                    return lv_color_hex(${c_accent});
+                    if (v < 25) return theme_color(${c_bad});
+                    if (v < 50) return theme_color(${c_warn});
+                    return theme_color(${c_accent});
           else:
             - lvgl.arc.update:
                 id: cb_arc_sb
@@ -848,9 +848,9 @@ text_sensor:
                 indicator:
                   arc_color: !lambda |-
                     float v = parse_number<float>(x).value_or(0);
-                    if (v < 25) return lv_color_hex(${c_bad});
-                    if (v < 50) return lv_color_hex(${c_warn});
-                    return lv_color_hex(${c_accent});
+                    if (v < 25) return theme_color(${c_bad});
+                    if (v < 50) return theme_color(${c_warn});
+                    return theme_color(${c_accent});
       - lvgl.label.update:
           id: cb_lbl_sb
           text: !lambda 'return x == "none" ? std::string("") : std::string("B ") + x;'
@@ -864,9 +864,9 @@ text_sensor:
                 indicator:
                   arc_color: !lambda |-
                     float v = parse_number<float>(id(shields).state).value_or(0);
-                    if (v < 25) return lv_color_hex(${c_bad});
-                    if (v < 50) return lv_color_hex(${c_warn});
-                    return lv_color_hex(${c_accent});
+                    if (v < 25) return theme_color(${c_bad});
+                    if (v < 50) return theme_color(${c_warn});
+                    return theme_color(${c_accent});
           else:
             - lvgl.arc.update:
                 id: dr_arc_sb
@@ -874,9 +874,9 @@ text_sensor:
                 indicator:
                   arc_color: !lambda |-
                     float v = parse_number<float>(x).value_or(0);
-                    if (v < 25) return lv_color_hex(${c_bad});
-                    if (v < 50) return lv_color_hex(${c_warn});
-                    return lv_color_hex(${c_accent});
+                    if (v < 25) return theme_color(${c_bad});
+                    if (v < 50) return theme_color(${c_warn});
+                    return theme_color(${c_accent});
       - lvgl.label.update:
           id: dr_lbl_sb
           text: !lambda 'return x == "none" ? std::string("") : std::string("B ") + x;'
@@ -896,9 +896,9 @@ text_sensor:
                 indicator:
                   arc_color: !lambda |-
                     float v = parse_number<float>(id(shields).state).value_or(0);
-                    if (v < 25) return lv_color_hex(${c_bad});
-                    if (v < 50) return lv_color_hex(${c_warn});
-                    return lv_color_hex(${c_accent});
+                    if (v < 25) return theme_color(${c_bad});
+                    if (v < 50) return theme_color(${c_warn});
+                    return theme_color(${c_accent});
           else:
             - lvgl.arc.update:
                 id: fl_arc_sl
@@ -906,9 +906,9 @@ text_sensor:
                 indicator:
                   arc_color: !lambda |-
                     float v = parse_number<float>(x).value_or(0);
-                    if (v < 25) return lv_color_hex(${c_bad});
-                    if (v < 50) return lv_color_hex(${c_warn});
-                    return lv_color_hex(${c_accent});
+                    if (v < 25) return theme_color(${c_bad});
+                    if (v < 50) return theme_color(${c_warn});
+                    return theme_color(${c_accent});
       - lvgl.label.update:
           id: fl_lbl_sl
           text: !lambda 'return x == "none" ? std::string("") : std::string("L\n") + x;'
@@ -922,9 +922,9 @@ text_sensor:
                 indicator:
                   arc_color: !lambda |-
                     float v = parse_number<float>(id(shields).state).value_or(0);
-                    if (v < 25) return lv_color_hex(${c_bad});
-                    if (v < 50) return lv_color_hex(${c_warn});
-                    return lv_color_hex(${c_accent});
+                    if (v < 25) return theme_color(${c_bad});
+                    if (v < 50) return theme_color(${c_warn});
+                    return theme_color(${c_accent});
           else:
             - lvgl.arc.update:
                 id: qj_arc_sl
@@ -932,9 +932,9 @@ text_sensor:
                 indicator:
                   arc_color: !lambda |-
                     float v = parse_number<float>(x).value_or(0);
-                    if (v < 25) return lv_color_hex(${c_bad});
-                    if (v < 50) return lv_color_hex(${c_warn});
-                    return lv_color_hex(${c_accent});
+                    if (v < 25) return theme_color(${c_bad});
+                    if (v < 50) return theme_color(${c_warn});
+                    return theme_color(${c_accent});
       - lvgl.label.update:
           id: qj_lbl_sl
           text: !lambda 'return x == "none" ? std::string("") : std::string("L\n") + x;'
@@ -948,9 +948,9 @@ text_sensor:
                 indicator:
                   arc_color: !lambda |-
                     float v = parse_number<float>(id(shields).state).value_or(0);
-                    if (v < 25) return lv_color_hex(${c_bad});
-                    if (v < 50) return lv_color_hex(${c_warn});
-                    return lv_color_hex(${c_accent});
+                    if (v < 25) return theme_color(${c_bad});
+                    if (v < 50) return theme_color(${c_warn});
+                    return theme_color(${c_accent});
           else:
             - lvgl.arc.update:
                 id: cb_arc_sl
@@ -958,9 +958,9 @@ text_sensor:
                 indicator:
                   arc_color: !lambda |-
                     float v = parse_number<float>(x).value_or(0);
-                    if (v < 25) return lv_color_hex(${c_bad});
-                    if (v < 50) return lv_color_hex(${c_warn});
-                    return lv_color_hex(${c_accent});
+                    if (v < 25) return theme_color(${c_bad});
+                    if (v < 50) return theme_color(${c_warn});
+                    return theme_color(${c_accent});
       - lvgl.label.update:
           id: cb_lbl_sl
           text: !lambda 'return x == "none" ? std::string("") : std::string("L\n") + x;'
@@ -974,9 +974,9 @@ text_sensor:
                 indicator:
                   arc_color: !lambda |-
                     float v = parse_number<float>(id(shields).state).value_or(0);
-                    if (v < 25) return lv_color_hex(${c_bad});
-                    if (v < 50) return lv_color_hex(${c_warn});
-                    return lv_color_hex(${c_accent});
+                    if (v < 25) return theme_color(${c_bad});
+                    if (v < 50) return theme_color(${c_warn});
+                    return theme_color(${c_accent});
           else:
             - lvgl.arc.update:
                 id: dr_arc_sl
@@ -984,9 +984,9 @@ text_sensor:
                 indicator:
                   arc_color: !lambda |-
                     float v = parse_number<float>(x).value_or(0);
-                    if (v < 25) return lv_color_hex(${c_bad});
-                    if (v < 50) return lv_color_hex(${c_warn});
-                    return lv_color_hex(${c_accent});
+                    if (v < 25) return theme_color(${c_bad});
+                    if (v < 50) return theme_color(${c_warn});
+                    return theme_color(${c_accent});
       - lvgl.label.update:
           id: dr_lbl_sl
           text: !lambda 'return x == "none" ? std::string("") : std::string("L\n") + x;'
@@ -1103,27 +1103,27 @@ text_sensor:
       - lvgl.label.update:
           id: fl_health
           text_color: !lambda |-
-            if (x == "warning") return lv_color_hex(${c_warn});
-            if (x == "danger" || x == "critical") return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_text});
+            if (x == "warning") return theme_color(${c_warn});
+            if (x == "danger" || x == "critical") return theme_color(${c_bad});
+            return theme_color(${c_text});
       - lvgl.label.update:
           id: cb_health
           text_color: !lambda |-
-            if (x == "warning") return lv_color_hex(${c_warn});
-            if (x == "danger" || x == "critical") return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_text});
+            if (x == "warning") return theme_color(${c_warn});
+            if (x == "danger" || x == "critical") return theme_color(${c_bad});
+            return theme_color(${c_text});
       - lvgl.label.update:
           id: dr_health
           text_color: !lambda |-
-            if (x == "warning") return lv_color_hex(${c_warn});
-            if (x == "danger" || x == "critical") return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_text});
+            if (x == "warning") return theme_color(${c_warn});
+            if (x == "danger" || x == "critical") return theme_color(${c_bad});
+            return theme_color(${c_text});
       - lvgl.label.update:
           id: ft_health_big
           text_color: !lambda |-
-            if (x == "warning") return lv_color_hex(${c_warn});
-            if (x == "danger" || x == "critical") return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_text});
+            if (x == "warning") return theme_color(${c_warn});
+            if (x == "danger" || x == "critical") return theme_color(${c_bad});
+            return theme_color(${c_text});
 
   - platform: mqtt_subscribe
     id: oxygen
@@ -1169,21 +1169,21 @@ text_sensor:
       - lvgl.label.update:
           id: fl_oxygen
           text_color: !lambda |-
-            if (x == "warning") return lv_color_hex(${c_warn});
-            if (x == "danger" || x == "critical") return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_text});
+            if (x == "warning") return theme_color(${c_warn});
+            if (x == "danger" || x == "critical") return theme_color(${c_bad});
+            return theme_color(${c_text});
       - lvgl.label.update:
           id: dr_oxygen
           text_color: !lambda |-
-            if (x == "warning") return lv_color_hex(${c_warn});
-            if (x == "danger" || x == "critical") return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_text});
+            if (x == "warning") return theme_color(${c_warn});
+            if (x == "danger" || x == "critical") return theme_color(${c_bad});
+            return theme_color(${c_text});
       - lvgl.label.update:
           id: ft_oxygen_big
           text_color: !lambda |-
-            if (x == "warning") return lv_color_hex(${c_warn});
-            if (x == "danger" || x == "critical") return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_text});
+            if (x == "warning") return theme_color(${c_warn});
+            if (x == "danger" || x == "critical") return theme_color(${c_bad});
+            return theme_color(${c_text});
 
   - platform: mqtt_subscribe
     id: body_temp
@@ -1229,21 +1229,21 @@ text_sensor:
       - lvgl.label.update:
           id: fl_body_temp
           text_color: !lambda |-
-            if (x == "warning") return lv_color_hex(${c_warn});
-            if (x == "danger" || x == "critical") return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_text});
+            if (x == "warning") return theme_color(${c_warn});
+            if (x == "danger" || x == "critical") return theme_color(${c_bad});
+            return theme_color(${c_text});
       - lvgl.label.update:
           id: dr_body_temp
           text_color: !lambda |-
-            if (x == "warning") return lv_color_hex(${c_warn});
-            if (x == "danger" || x == "critical") return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_text});
+            if (x == "warning") return theme_color(${c_warn});
+            if (x == "danger" || x == "critical") return theme_color(${c_bad});
+            return theme_color(${c_text});
       - lvgl.label.update:
           id: ft_body_temp
           text_color: !lambda |-
-            if (x == "warning") return lv_color_hex(${c_warn});
-            if (x == "danger" || x == "critical") return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_text});
+            if (x == "warning") return theme_color(${c_warn});
+            if (x == "danger" || x == "critical") return theme_color(${c_bad});
+            return theme_color(${c_text});
 
   - platform: mqtt_subscribe
     id: heart_rate
@@ -1300,10 +1300,10 @@ text_sensor:
           id: fl_hunger
           text_color: !lambda |-
             auto v = parse_number<float>(x);
-            if (!v.has_value()) return lv_color_hex(${c_text});
-            if (*v <= 15) return lv_color_hex(${c_bad});
-            if (*v <= 30) return lv_color_hex(${c_warn});
-            return lv_color_hex(${c_text});
+            if (!v.has_value()) return theme_color(${c_text});
+            if (*v <= 15) return theme_color(${c_bad});
+            if (*v <= 30) return theme_color(${c_warn});
+            return theme_color(${c_text});
       - lvgl.label.update:
           id: dr_hunger
           text: !lambda |-
@@ -1318,10 +1318,10 @@ text_sensor:
           id: dr_hunger
           text_color: !lambda |-
             auto v = parse_number<float>(x);
-            if (!v.has_value()) return lv_color_hex(${c_text});
-            if (*v <= 15) return lv_color_hex(${c_bad});
-            if (*v <= 30) return lv_color_hex(${c_warn});
-            return lv_color_hex(${c_text});
+            if (!v.has_value()) return theme_color(${c_text});
+            if (*v <= 15) return theme_color(${c_bad});
+            if (*v <= 30) return theme_color(${c_warn});
+            return theme_color(${c_text});
       - lvgl.label.update:
           id: ft_hunger
           text: !lambda |-
@@ -1336,10 +1336,10 @@ text_sensor:
           id: ft_hunger
           text_color: !lambda |-
             auto v = parse_number<float>(x);
-            if (!v.has_value()) return lv_color_hex(${c_text});
-            if (*v <= 15) return lv_color_hex(${c_bad});
-            if (*v <= 30) return lv_color_hex(${c_warn});
-            return lv_color_hex(${c_text});
+            if (!v.has_value()) return theme_color(${c_text});
+            if (*v <= 15) return theme_color(${c_bad});
+            if (*v <= 30) return theme_color(${c_warn});
+            return theme_color(${c_text});
 
   - platform: mqtt_subscribe
     id: thirst
@@ -1360,10 +1360,10 @@ text_sensor:
           id: fl_thirst
           text_color: !lambda |-
             auto v = parse_number<float>(x);
-            if (!v.has_value()) return lv_color_hex(${c_text});
-            if (*v <= 15) return lv_color_hex(${c_bad});
-            if (*v <= 30) return lv_color_hex(${c_warn});
-            return lv_color_hex(${c_text});
+            if (!v.has_value()) return theme_color(${c_text});
+            if (*v <= 15) return theme_color(${c_bad});
+            if (*v <= 30) return theme_color(${c_warn});
+            return theme_color(${c_text});
       - lvgl.label.update:
           id: dr_thirst
           text: !lambda |-
@@ -1378,10 +1378,10 @@ text_sensor:
           id: dr_thirst
           text_color: !lambda |-
             auto v = parse_number<float>(x);
-            if (!v.has_value()) return lv_color_hex(${c_text});
-            if (*v <= 15) return lv_color_hex(${c_bad});
-            if (*v <= 30) return lv_color_hex(${c_warn});
-            return lv_color_hex(${c_text});
+            if (!v.has_value()) return theme_color(${c_text});
+            if (*v <= 15) return theme_color(${c_bad});
+            if (*v <= 30) return theme_color(${c_warn});
+            return theme_color(${c_text});
       - lvgl.label.update:
           id: ft_thirst
           text: !lambda |-
@@ -1396,10 +1396,10 @@ text_sensor:
           id: ft_thirst
           text_color: !lambda |-
             auto v = parse_number<float>(x);
-            if (!v.has_value()) return lv_color_hex(${c_text});
-            if (*v <= 15) return lv_color_hex(${c_bad});
-            if (*v <= 30) return lv_color_hex(${c_warn});
-            return lv_color_hex(${c_text});
+            if (!v.has_value()) return theme_color(${c_text});
+            if (*v <= 15) return theme_color(${c_bad});
+            if (*v <= 30) return theme_color(${c_warn});
+            return theme_color(${c_text});
 
   - platform: mqtt_subscribe
     id: intoxication
@@ -1445,17 +1445,17 @@ text_sensor:
       - lvgl.widget.update:
           id: fl_tile_ifcs_core
           bg_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_accent});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_void});
-            return lv_color_hex(${c_panel});
+            if (x == "ON") return theme_color(${c_accent});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_void});
+            return theme_color(${c_panel});
           border_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_accent});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_dim});
-            return lv_color_hex(${c_frame});
+            if (x == "ON") return theme_color(${c_accent});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_dim});
+            return theme_color(${c_frame});
           text_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_ink});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_faint});
-            return lv_color_hex(${c_muted});
+            if (x == "ON") return theme_color(${c_ink});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_faint});
+            return theme_color(${c_muted});
 
   - platform: mqtt_subscribe
     id: ifcs_stability
@@ -1465,17 +1465,17 @@ text_sensor:
       - lvgl.widget.update:
           id: fl_tile_ifcs_stability
           bg_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_accent});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_void});
-            return lv_color_hex(${c_panel});
+            if (x == "ON") return theme_color(${c_accent});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_void});
+            return theme_color(${c_panel});
           border_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_accent});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_dim});
-            return lv_color_hex(${c_frame});
+            if (x == "ON") return theme_color(${c_accent});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_dim});
+            return theme_color(${c_frame});
           text_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_ink});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_faint});
-            return lv_color_hex(${c_muted});
+            if (x == "ON") return theme_color(${c_ink});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_faint});
+            return theme_color(${c_muted});
 
   - platform: mqtt_subscribe
     id: ifcs_coupled
@@ -1485,17 +1485,17 @@ text_sensor:
       - lvgl.widget.update:
           id: fl_tile_ifcs_coupled
           bg_color: !lambda |-
-            if (x == "OFF") return lv_color_hex(${c_accent});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_void});
-            return lv_color_hex(${c_panel});
+            if (x == "OFF") return theme_color(${c_accent});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_void});
+            return theme_color(${c_panel});
           border_color: !lambda |-
-            if (x == "OFF") return lv_color_hex(${c_accent});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_dim});
-            return lv_color_hex(${c_frame});
+            if (x == "OFF") return theme_color(${c_accent});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_dim});
+            return theme_color(${c_frame});
           text_color: !lambda |-
-            if (x == "OFF") return lv_color_hex(${c_ink});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_faint});
-            return lv_color_hex(${c_muted});
+            if (x == "OFF") return theme_color(${c_ink});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_faint});
+            return theme_color(${c_muted});
 
   - platform: mqtt_subscribe
     id: ifcs_esp
@@ -1505,17 +1505,17 @@ text_sensor:
       - lvgl.widget.update:
           id: fl_tile_ifcs_esp
           bg_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_accent});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_void});
-            return lv_color_hex(${c_panel});
+            if (x == "ON") return theme_color(${c_accent});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_void});
+            return theme_color(${c_panel});
           border_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_accent});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_dim});
-            return lv_color_hex(${c_frame});
+            if (x == "ON") return theme_color(${c_accent});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_dim});
+            return theme_color(${c_frame});
           text_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_ink});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_faint});
-            return lv_color_hex(${c_muted});
+            if (x == "ON") return theme_color(${c_ink});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_faint});
+            return theme_color(${c_muted});
 
   - platform: mqtt_subscribe
     id: ifcs_gravity_comp
@@ -1525,17 +1525,17 @@ text_sensor:
       - lvgl.widget.update:
           id: fl_tile_ifcs_gravity_comp
           bg_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_accent});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_void});
-            return lv_color_hex(${c_panel});
+            if (x == "ON") return theme_color(${c_accent});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_void});
+            return theme_color(${c_panel});
           border_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_accent});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_dim});
-            return lv_color_hex(${c_frame});
+            if (x == "ON") return theme_color(${c_accent});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_dim});
+            return theme_color(${c_frame});
           text_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_ink});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_faint});
-            return lv_color_hex(${c_muted});
+            if (x == "ON") return theme_color(${c_ink});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_faint});
+            return theme_color(${c_muted});
 
   - platform: mqtt_subscribe
     id: ifcs_g_safe
@@ -1545,17 +1545,17 @@ text_sensor:
       - lvgl.widget.update:
           id: fl_tile_ifcs_g_safe
           bg_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_accent});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_void});
-            return lv_color_hex(${c_panel});
+            if (x == "ON") return theme_color(${c_accent});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_void});
+            return theme_color(${c_panel});
           border_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_accent});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_dim});
-            return lv_color_hex(${c_frame});
+            if (x == "ON") return theme_color(${c_accent});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_dim});
+            return theme_color(${c_frame});
           text_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_ink});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_faint});
-            return lv_color_hex(${c_muted});
+            if (x == "ON") return theme_color(${c_ink});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_faint});
+            return theme_color(${c_muted});
 
   - platform: mqtt_subscribe
     id: ifcs_speed_limiter
@@ -1565,17 +1565,17 @@ text_sensor:
       - lvgl.widget.update:
           id: fl_tile_ifcs_speed_limiter
           bg_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_accent});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_void});
-            return lv_color_hex(${c_panel});
+            if (x == "ON") return theme_color(${c_accent});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_void});
+            return theme_color(${c_panel});
           border_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_accent});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_dim});
-            return lv_color_hex(${c_frame});
+            if (x == "ON") return theme_color(${c_accent});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_dim});
+            return theme_color(${c_frame});
           text_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_ink});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_faint});
-            return lv_color_hex(${c_muted});
+            if (x == "ON") return theme_color(${c_ink});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_faint});
+            return theme_color(${c_muted});
 
   - platform: mqtt_subscribe
     id: ifcs_prox_assist
@@ -1585,17 +1585,17 @@ text_sensor:
       - lvgl.widget.update:
           id: fl_tile_ifcs_prox_assist
           bg_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_accent});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_void});
-            return lv_color_hex(${c_panel});
+            if (x == "ON") return theme_color(${c_accent});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_void});
+            return theme_color(${c_panel});
           border_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_accent});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_dim});
-            return lv_color_hex(${c_frame});
+            if (x == "ON") return theme_color(${c_accent});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_dim});
+            return theme_color(${c_frame});
           text_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_ink});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_faint});
-            return lv_color_hex(${c_muted});
+            if (x == "ON") return theme_color(${c_ink});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_faint});
+            return theme_color(${c_muted});
 
   - platform: mqtt_subscribe
     id: pwr_engines
@@ -1605,45 +1605,45 @@ text_sensor:
       - lvgl.widget.update:
           id: fl_tile_pwr_engines
           bg_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_accent});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_void});
-            return lv_color_hex(${c_panel});
+            if (x == "ON") return theme_color(${c_accent});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_void});
+            return theme_color(${c_panel});
           border_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_accent});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_dim});
-            return lv_color_hex(${c_frame});
+            if (x == "ON") return theme_color(${c_accent});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_dim});
+            return theme_color(${c_frame});
           text_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_ink});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_faint});
-            return lv_color_hex(${c_muted});
+            if (x == "ON") return theme_color(${c_ink});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_faint});
+            return theme_color(${c_muted});
       - lvgl.widget.update:
           id: cb_tile_pwr_engines
           bg_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_accent});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_void});
-            return lv_color_hex(${c_panel});
+            if (x == "ON") return theme_color(${c_accent});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_void});
+            return theme_color(${c_panel});
           border_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_accent});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_dim});
-            return lv_color_hex(${c_frame});
+            if (x == "ON") return theme_color(${c_accent});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_dim});
+            return theme_color(${c_frame});
           text_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_ink});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_faint});
-            return lv_color_hex(${c_muted});
+            if (x == "ON") return theme_color(${c_ink});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_faint});
+            return theme_color(${c_muted});
       - lvgl.widget.update:
           id: dr_tile_pwr_engines
           bg_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_accent});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_void});
-            return lv_color_hex(${c_panel});
+            if (x == "ON") return theme_color(${c_accent});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_void});
+            return theme_color(${c_panel});
           border_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_accent});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_dim});
-            return lv_color_hex(${c_frame});
+            if (x == "ON") return theme_color(${c_accent});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_dim});
+            return theme_color(${c_frame});
           text_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_ink});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_faint});
-            return lv_color_hex(${c_muted});
+            if (x == "ON") return theme_color(${c_ink});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_faint});
+            return theme_color(${c_muted});
 
   - platform: mqtt_subscribe
     id: pwr_weapons
@@ -1653,45 +1653,45 @@ text_sensor:
       - lvgl.widget.update:
           id: fl_tile_pwr_weapons
           bg_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_accent});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_void});
-            return lv_color_hex(${c_panel});
+            if (x == "ON") return theme_color(${c_accent});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_void});
+            return theme_color(${c_panel});
           border_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_accent});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_dim});
-            return lv_color_hex(${c_frame});
+            if (x == "ON") return theme_color(${c_accent});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_dim});
+            return theme_color(${c_frame});
           text_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_ink});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_faint});
-            return lv_color_hex(${c_muted});
+            if (x == "ON") return theme_color(${c_ink});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_faint});
+            return theme_color(${c_muted});
       - lvgl.widget.update:
           id: cb_tile_pwr_weapons
           bg_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_accent});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_void});
-            return lv_color_hex(${c_panel});
+            if (x == "ON") return theme_color(${c_accent});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_void});
+            return theme_color(${c_panel});
           border_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_accent});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_dim});
-            return lv_color_hex(${c_frame});
+            if (x == "ON") return theme_color(${c_accent});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_dim});
+            return theme_color(${c_frame});
           text_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_ink});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_faint});
-            return lv_color_hex(${c_muted});
+            if (x == "ON") return theme_color(${c_ink});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_faint});
+            return theme_color(${c_muted});
       - lvgl.widget.update:
           id: dr_tile_pwr_weapons
           bg_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_accent});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_void});
-            return lv_color_hex(${c_panel});
+            if (x == "ON") return theme_color(${c_accent});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_void});
+            return theme_color(${c_panel});
           border_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_accent});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_dim});
-            return lv_color_hex(${c_frame});
+            if (x == "ON") return theme_color(${c_accent});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_dim});
+            return theme_color(${c_frame});
           text_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_ink});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_faint});
-            return lv_color_hex(${c_muted});
+            if (x == "ON") return theme_color(${c_ink});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_faint});
+            return theme_color(${c_muted});
       - if:
           condition:
             lambda: 'return x == "OFF";'
@@ -1743,45 +1743,45 @@ text_sensor:
       - lvgl.widget.update:
           id: fl_tile_pwr_shields
           bg_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_accent});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_void});
-            return lv_color_hex(${c_panel});
+            if (x == "ON") return theme_color(${c_accent});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_void});
+            return theme_color(${c_panel});
           border_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_accent});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_dim});
-            return lv_color_hex(${c_frame});
+            if (x == "ON") return theme_color(${c_accent});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_dim});
+            return theme_color(${c_frame});
           text_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_ink});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_faint});
-            return lv_color_hex(${c_muted});
+            if (x == "ON") return theme_color(${c_ink});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_faint});
+            return theme_color(${c_muted});
       - lvgl.widget.update:
           id: cb_tile_pwr_shields
           bg_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_accent});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_void});
-            return lv_color_hex(${c_panel});
+            if (x == "ON") return theme_color(${c_accent});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_void});
+            return theme_color(${c_panel});
           border_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_accent});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_dim});
-            return lv_color_hex(${c_frame});
+            if (x == "ON") return theme_color(${c_accent});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_dim});
+            return theme_color(${c_frame});
           text_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_ink});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_faint});
-            return lv_color_hex(${c_muted});
+            if (x == "ON") return theme_color(${c_ink});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_faint});
+            return theme_color(${c_muted});
       - lvgl.widget.update:
           id: dr_tile_pwr_shields
           bg_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_accent});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_void});
-            return lv_color_hex(${c_panel});
+            if (x == "ON") return theme_color(${c_accent});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_void});
+            return theme_color(${c_panel});
           border_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_accent});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_dim});
-            return lv_color_hex(${c_frame});
+            if (x == "ON") return theme_color(${c_accent});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_dim});
+            return theme_color(${c_frame});
           text_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_ink});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_faint});
-            return lv_color_hex(${c_muted});
+            if (x == "ON") return theme_color(${c_ink});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_faint});
+            return theme_color(${c_muted});
       - if:
           condition:
             lambda: 'return x == "OFF";'
@@ -1885,20 +1885,20 @@ text_sensor:
       - lvgl.widget.update:
           id: fl_tile_gear
           bg_color: !lambda |-
-            if (x == "DEPLOYED") return lv_color_hex(${c_accent});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_void});
-            if (x == "DEPLOYING" || x == "RETRACTING") return lv_color_hex(${c_move});
-            return lv_color_hex(${c_panel});
+            if (x == "DEPLOYED") return theme_color(${c_accent});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_void});
+            if (x == "DEPLOYING" || x == "RETRACTING") return theme_color(${c_move});
+            return theme_color(${c_panel});
           border_color: !lambda |-
-            if (x == "DEPLOYED") return lv_color_hex(${c_accent});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_dim});
-            if (x == "DEPLOYING" || x == "RETRACTING") return lv_color_hex(${c_accent});
-            return lv_color_hex(${c_frame});
+            if (x == "DEPLOYED") return theme_color(${c_accent});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_dim});
+            if (x == "DEPLOYING" || x == "RETRACTING") return theme_color(${c_accent});
+            return theme_color(${c_frame});
           text_color: !lambda |-
-            if (x == "DEPLOYED") return lv_color_hex(${c_ink});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_faint});
-            if (x == "DEPLOYING" || x == "RETRACTING") return lv_color_hex(${c_text});
-            return lv_color_hex(${c_muted});
+            if (x == "DEPLOYED") return theme_color(${c_ink});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_faint});
+            if (x == "DEPLOYING" || x == "RETRACTING") return theme_color(${c_text});
+            return theme_color(${c_muted});
 
   - platform: mqtt_subscribe
     id: vtol
@@ -1909,20 +1909,20 @@ text_sensor:
       - lvgl.widget.update:
           id: fl_tile_vtol
           bg_color: !lambda |-
-            if (x == "DEPLOYED") return lv_color_hex(${c_accent});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_void});
-            if (x == "DEPLOYING" || x == "RETRACTING") return lv_color_hex(${c_move});
-            return lv_color_hex(${c_panel});
+            if (x == "DEPLOYED") return theme_color(${c_accent});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_void});
+            if (x == "DEPLOYING" || x == "RETRACTING") return theme_color(${c_move});
+            return theme_color(${c_panel});
           border_color: !lambda |-
-            if (x == "DEPLOYED") return lv_color_hex(${c_accent});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_dim});
-            if (x == "DEPLOYING" || x == "RETRACTING") return lv_color_hex(${c_accent});
-            return lv_color_hex(${c_frame});
+            if (x == "DEPLOYED") return theme_color(${c_accent});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_dim});
+            if (x == "DEPLOYING" || x == "RETRACTING") return theme_color(${c_accent});
+            return theme_color(${c_frame});
           text_color: !lambda |-
-            if (x == "DEPLOYED") return lv_color_hex(${c_ink});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_faint});
-            if (x == "DEPLOYING" || x == "RETRACTING") return lv_color_hex(${c_text});
-            return lv_color_hex(${c_muted});
+            if (x == "DEPLOYED") return theme_color(${c_ink});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_faint});
+            if (x == "DEPLOYING" || x == "RETRACTING") return theme_color(${c_text});
+            return theme_color(${c_muted});
 
   - platform: mqtt_subscribe
     id: lights
@@ -1932,31 +1932,31 @@ text_sensor:
       - lvgl.widget.update:
           id: fl_tile_lights
           bg_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_accent});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_void});
-            return lv_color_hex(${c_panel});
+            if (x == "ON") return theme_color(${c_accent});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_void});
+            return theme_color(${c_panel});
           border_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_accent});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_dim});
-            return lv_color_hex(${c_frame});
+            if (x == "ON") return theme_color(${c_accent});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_dim});
+            return theme_color(${c_frame});
           text_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_ink});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_faint});
-            return lv_color_hex(${c_muted});
+            if (x == "ON") return theme_color(${c_ink});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_faint});
+            return theme_color(${c_muted});
       - lvgl.widget.update:
           id: dr_tile_lights
           bg_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_accent});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_void});
-            return lv_color_hex(${c_panel});
+            if (x == "ON") return theme_color(${c_accent});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_void});
+            return theme_color(${c_panel});
           border_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_accent});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_dim});
-            return lv_color_hex(${c_frame});
+            if (x == "ON") return theme_color(${c_accent});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_dim});
+            return theme_color(${c_frame});
           text_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_ink});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_faint});
-            return lv_color_hex(${c_muted});
+            if (x == "ON") return theme_color(${c_ink});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_faint});
+            return theme_color(${c_muted});
 
   - platform: mqtt_subscribe
     id: light_amp
@@ -1966,31 +1966,31 @@ text_sensor:
       - lvgl.widget.update:
           id: fl_tile_light_amp
           bg_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_accent});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_void});
-            return lv_color_hex(${c_panel});
+            if (x == "ON") return theme_color(${c_accent});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_void});
+            return theme_color(${c_panel});
           border_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_accent});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_dim});
-            return lv_color_hex(${c_frame});
+            if (x == "ON") return theme_color(${c_accent});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_dim});
+            return theme_color(${c_frame});
           text_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_ink});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_faint});
-            return lv_color_hex(${c_muted});
+            if (x == "ON") return theme_color(${c_ink});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_faint});
+            return theme_color(${c_muted});
       - lvgl.widget.update:
           id: dr_tile_light_amp
           bg_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_accent});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_void});
-            return lv_color_hex(${c_panel});
+            if (x == "ON") return theme_color(${c_accent});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_void});
+            return theme_color(${c_panel});
           border_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_accent});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_dim});
-            return lv_color_hex(${c_frame});
+            if (x == "ON") return theme_color(${c_accent});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_dim});
+            return theme_color(${c_frame});
           text_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_ink});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_faint});
-            return lv_color_hex(${c_muted});
+            if (x == "ON") return theme_color(${c_ink});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_faint});
+            return theme_color(${c_muted});
 
   - platform: mqtt_subscribe
     id: master_mode
@@ -2023,17 +2023,17 @@ text_sensor:
       - lvgl.widget.update:
           id: dr_tile_doors_open
           bg_color: !lambda |-
-            if (x == "OPENED") return lv_color_hex(${c_accent});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_void});
-            return lv_color_hex(${c_panel});
+            if (x == "OPENED") return theme_color(${c_accent});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_void});
+            return theme_color(${c_panel});
           border_color: !lambda |-
-            if (x == "OPENED") return lv_color_hex(${c_accent});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_dim});
-            return lv_color_hex(${c_frame});
+            if (x == "OPENED") return theme_color(${c_accent});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_dim});
+            return theme_color(${c_frame});
           text_color: !lambda |-
-            if (x == "OPENED") return lv_color_hex(${c_ink});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_faint});
-            return lv_color_hex(${c_muted});
+            if (x == "OPENED") return theme_color(${c_ink});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_faint});
+            return theme_color(${c_muted});
 
   - platform: mqtt_subscribe
     id: doors_lock
@@ -2047,17 +2047,17 @@ text_sensor:
       - lvgl.widget.update:
           id: dr_tile_doors_lock
           bg_color: !lambda |-
-            if (x == "LOCKED") return lv_color_hex(${c_accent});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_void});
-            return lv_color_hex(${c_panel});
+            if (x == "LOCKED") return theme_color(${c_accent});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_void});
+            return theme_color(${c_panel});
           border_color: !lambda |-
-            if (x == "LOCKED") return lv_color_hex(${c_accent});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_dim});
-            return lv_color_hex(${c_frame});
+            if (x == "LOCKED") return theme_color(${c_accent});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_dim});
+            return theme_color(${c_frame});
           text_color: !lambda |-
-            if (x == "LOCKED") return lv_color_hex(${c_ink});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_faint});
-            return lv_color_hex(${c_muted});
+            if (x == "LOCKED") return theme_color(${c_ink});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_faint});
+            return theme_color(${c_muted});
 
   - platform: mqtt_subscribe
     id: veh_name
@@ -2087,38 +2087,38 @@ text_sensor:
       - lvgl.label.update:
           id: fl_status
           text: !lambda 'return link_text(x);'
-          text_color: !lambda 'return link_level(x) == 0 ? lv_color_hex(${c_muted}) : link_level(x) == 1 ? lv_color_hex(${c_warn}) : lv_color_hex(${c_bad});'
+          text_color: !lambda 'return link_level(x) == 0 ? theme_color(${c_muted}) : link_level(x) == 1 ? theme_color(${c_warn}) : theme_color(${c_bad});'
       - lvgl.widget.update:
           id: fl_link_dot
-          bg_color: !lambda 'return link_level(x) == 0 ? lv_color_hex(${c_accent}) : link_level(x) == 1 ? lv_color_hex(${c_warn}) : lv_color_hex(${c_bad});'
+          bg_color: !lambda 'return link_level(x) == 0 ? theme_color(${c_accent}) : link_level(x) == 1 ? theme_color(${c_warn}) : theme_color(${c_bad});'
       - lvgl.label.update:
           id: qj_status
           text: !lambda 'return link_text(x);'
-          text_color: !lambda 'return link_level(x) == 0 ? lv_color_hex(${c_muted}) : link_level(x) == 1 ? lv_color_hex(${c_warn}) : lv_color_hex(${c_bad});'
+          text_color: !lambda 'return link_level(x) == 0 ? theme_color(${c_muted}) : link_level(x) == 1 ? theme_color(${c_warn}) : theme_color(${c_bad});'
       - lvgl.widget.update:
           id: qj_link_dot
-          bg_color: !lambda 'return link_level(x) == 0 ? lv_color_hex(${c_accent}) : link_level(x) == 1 ? lv_color_hex(${c_warn}) : lv_color_hex(${c_bad});'
+          bg_color: !lambda 'return link_level(x) == 0 ? theme_color(${c_accent}) : link_level(x) == 1 ? theme_color(${c_warn}) : theme_color(${c_bad});'
       - lvgl.label.update:
           id: cb_status
           text: !lambda 'return link_text(x);'
-          text_color: !lambda 'return link_level(x) == 0 ? lv_color_hex(${c_muted}) : link_level(x) == 1 ? lv_color_hex(${c_warn}) : lv_color_hex(${c_bad});'
+          text_color: !lambda 'return link_level(x) == 0 ? theme_color(${c_muted}) : link_level(x) == 1 ? theme_color(${c_warn}) : theme_color(${c_bad});'
       - lvgl.widget.update:
           id: cb_link_dot
-          bg_color: !lambda 'return link_level(x) == 0 ? lv_color_hex(${c_accent}) : link_level(x) == 1 ? lv_color_hex(${c_warn}) : lv_color_hex(${c_bad});'
+          bg_color: !lambda 'return link_level(x) == 0 ? theme_color(${c_accent}) : link_level(x) == 1 ? theme_color(${c_warn}) : theme_color(${c_bad});'
       - lvgl.label.update:
           id: dr_status
           text: !lambda 'return link_text(x);'
-          text_color: !lambda 'return link_level(x) == 0 ? lv_color_hex(${c_muted}) : link_level(x) == 1 ? lv_color_hex(${c_warn}) : lv_color_hex(${c_bad});'
+          text_color: !lambda 'return link_level(x) == 0 ? theme_color(${c_muted}) : link_level(x) == 1 ? theme_color(${c_warn}) : theme_color(${c_bad});'
       - lvgl.widget.update:
           id: dr_link_dot
-          bg_color: !lambda 'return link_level(x) == 0 ? lv_color_hex(${c_accent}) : link_level(x) == 1 ? lv_color_hex(${c_warn}) : lv_color_hex(${c_bad});'
+          bg_color: !lambda 'return link_level(x) == 0 ? theme_color(${c_accent}) : link_level(x) == 1 ? theme_color(${c_warn}) : theme_color(${c_bad});'
       - lvgl.label.update:
           id: ft_status
           text: !lambda 'return link_text(x);'
-          text_color: !lambda 'return link_level(x) == 0 ? lv_color_hex(${c_muted}) : link_level(x) == 1 ? lv_color_hex(${c_warn}) : lv_color_hex(${c_bad});'
+          text_color: !lambda 'return link_level(x) == 0 ? theme_color(${c_muted}) : link_level(x) == 1 ? theme_color(${c_warn}) : theme_color(${c_bad});'
       - lvgl.widget.update:
           id: ft_link_dot
-          bg_color: !lambda 'return link_level(x) == 0 ? lv_color_hex(${c_accent}) : link_level(x) == 1 ? lv_color_hex(${c_warn}) : lv_color_hex(${c_bad});'
+          bg_color: !lambda 'return link_level(x) == 0 ? theme_color(${c_accent}) : link_level(x) == 1 ? theme_color(${c_warn}) : theme_color(${c_bad});'
 
   - platform: mqtt_subscribe
     id: armistice_zone
@@ -2204,71 +2204,71 @@ text_sensor:
       - lvgl.widget.update:
           id: fl_tile_pwr
           bg_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_panel});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_void});
+            if (x == "NOMINAL") return theme_color(${c_panel});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_void});
           border_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_frame});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_dim});
+            if (x == "NOMINAL") return theme_color(${c_frame});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_dim});
           text_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_text});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_ink});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_ink});
-            return lv_color_hex(${c_faint});
+            if (x == "NOMINAL") return theme_color(${c_text});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_ink});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_ink});
+            return theme_color(${c_faint});
       - lvgl.widget.update:
           id: qj_tile_pwr
           bg_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_panel});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_void});
+            if (x == "NOMINAL") return theme_color(${c_panel});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_void});
           border_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_frame});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_dim});
+            if (x == "NOMINAL") return theme_color(${c_frame});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_dim});
           text_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_text});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_ink});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_ink});
-            return lv_color_hex(${c_faint});
+            if (x == "NOMINAL") return theme_color(${c_text});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_ink});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_ink});
+            return theme_color(${c_faint});
       - lvgl.widget.update:
           id: cb_tile_pwr
           bg_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_panel});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_void});
+            if (x == "NOMINAL") return theme_color(${c_panel});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_void});
           border_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_frame});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_dim});
+            if (x == "NOMINAL") return theme_color(${c_frame});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_dim});
           text_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_text});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_ink});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_ink});
-            return lv_color_hex(${c_faint});
+            if (x == "NOMINAL") return theme_color(${c_text});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_ink});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_ink});
+            return theme_color(${c_faint});
       - lvgl.widget.update:
           id: dr_tile_pwr
           bg_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_panel});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_void});
+            if (x == "NOMINAL") return theme_color(${c_panel});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_void});
           border_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_frame});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_dim});
+            if (x == "NOMINAL") return theme_color(${c_frame});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_dim});
           text_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_text});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_ink});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_ink});
-            return lv_color_hex(${c_faint});
+            if (x == "NOMINAL") return theme_color(${c_text});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_ink});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_ink});
+            return theme_color(${c_faint});
 
   - platform: mqtt_subscribe
     id: ann_wpn
@@ -2278,71 +2278,71 @@ text_sensor:
       - lvgl.widget.update:
           id: fl_tile_wpn
           bg_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_panel});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_void});
+            if (x == "NOMINAL") return theme_color(${c_panel});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_void});
           border_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_frame});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_dim});
+            if (x == "NOMINAL") return theme_color(${c_frame});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_dim});
           text_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_text});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_ink});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_ink});
-            return lv_color_hex(${c_faint});
+            if (x == "NOMINAL") return theme_color(${c_text});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_ink});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_ink});
+            return theme_color(${c_faint});
       - lvgl.widget.update:
           id: qj_tile_wpn
           bg_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_panel});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_void});
+            if (x == "NOMINAL") return theme_color(${c_panel});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_void});
           border_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_frame});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_dim});
+            if (x == "NOMINAL") return theme_color(${c_frame});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_dim});
           text_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_text});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_ink});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_ink});
-            return lv_color_hex(${c_faint});
+            if (x == "NOMINAL") return theme_color(${c_text});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_ink});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_ink});
+            return theme_color(${c_faint});
       - lvgl.widget.update:
           id: cb_tile_wpn
           bg_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_panel});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_void});
+            if (x == "NOMINAL") return theme_color(${c_panel});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_void});
           border_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_frame});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_dim});
+            if (x == "NOMINAL") return theme_color(${c_frame});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_dim});
           text_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_text});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_ink});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_ink});
-            return lv_color_hex(${c_faint});
+            if (x == "NOMINAL") return theme_color(${c_text});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_ink});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_ink});
+            return theme_color(${c_faint});
       - lvgl.widget.update:
           id: dr_tile_wpn
           bg_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_panel});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_void});
+            if (x == "NOMINAL") return theme_color(${c_panel});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_void});
           border_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_frame});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_dim});
+            if (x == "NOMINAL") return theme_color(${c_frame});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_dim});
           text_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_text});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_ink});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_ink});
-            return lv_color_hex(${c_faint});
+            if (x == "NOMINAL") return theme_color(${c_text});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_ink});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_ink});
+            return theme_color(${c_faint});
 
   - platform: mqtt_subscribe
     id: ann_thr
@@ -2352,71 +2352,71 @@ text_sensor:
       - lvgl.widget.update:
           id: fl_tile_thr
           bg_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_panel});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_void});
+            if (x == "NOMINAL") return theme_color(${c_panel});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_void});
           border_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_frame});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_dim});
+            if (x == "NOMINAL") return theme_color(${c_frame});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_dim});
           text_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_text});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_ink});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_ink});
-            return lv_color_hex(${c_faint});
+            if (x == "NOMINAL") return theme_color(${c_text});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_ink});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_ink});
+            return theme_color(${c_faint});
       - lvgl.widget.update:
           id: qj_tile_thr
           bg_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_panel});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_void});
+            if (x == "NOMINAL") return theme_color(${c_panel});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_void});
           border_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_frame});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_dim});
+            if (x == "NOMINAL") return theme_color(${c_frame});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_dim});
           text_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_text});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_ink});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_ink});
-            return lv_color_hex(${c_faint});
+            if (x == "NOMINAL") return theme_color(${c_text});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_ink});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_ink});
+            return theme_color(${c_faint});
       - lvgl.widget.update:
           id: cb_tile_thr
           bg_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_panel});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_void});
+            if (x == "NOMINAL") return theme_color(${c_panel});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_void});
           border_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_frame});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_dim});
+            if (x == "NOMINAL") return theme_color(${c_frame});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_dim});
           text_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_text});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_ink});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_ink});
-            return lv_color_hex(${c_faint});
+            if (x == "NOMINAL") return theme_color(${c_text});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_ink});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_ink});
+            return theme_color(${c_faint});
       - lvgl.widget.update:
           id: dr_tile_thr
           bg_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_panel});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_void});
+            if (x == "NOMINAL") return theme_color(${c_panel});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_void});
           border_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_frame});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_dim});
+            if (x == "NOMINAL") return theme_color(${c_frame});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_dim});
           text_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_text});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_ink});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_ink});
-            return lv_color_hex(${c_faint});
+            if (x == "NOMINAL") return theme_color(${c_text});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_ink});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_ink});
+            return theme_color(${c_faint});
 
   - platform: mqtt_subscribe
     id: ann_shld
@@ -2426,71 +2426,71 @@ text_sensor:
       - lvgl.widget.update:
           id: fl_tile_shld
           bg_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_panel});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_void});
+            if (x == "NOMINAL") return theme_color(${c_panel});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_void});
           border_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_frame});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_dim});
+            if (x == "NOMINAL") return theme_color(${c_frame});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_dim});
           text_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_text});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_ink});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_ink});
-            return lv_color_hex(${c_faint});
+            if (x == "NOMINAL") return theme_color(${c_text});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_ink});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_ink});
+            return theme_color(${c_faint});
       - lvgl.widget.update:
           id: qj_tile_shld
           bg_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_panel});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_void});
+            if (x == "NOMINAL") return theme_color(${c_panel});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_void});
           border_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_frame});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_dim});
+            if (x == "NOMINAL") return theme_color(${c_frame});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_dim});
           text_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_text});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_ink});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_ink});
-            return lv_color_hex(${c_faint});
+            if (x == "NOMINAL") return theme_color(${c_text});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_ink});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_ink});
+            return theme_color(${c_faint});
       - lvgl.widget.update:
           id: cb_tile_shld
           bg_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_panel});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_void});
+            if (x == "NOMINAL") return theme_color(${c_panel});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_void});
           border_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_frame});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_dim});
+            if (x == "NOMINAL") return theme_color(${c_frame});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_dim});
           text_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_text});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_ink});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_ink});
-            return lv_color_hex(${c_faint});
+            if (x == "NOMINAL") return theme_color(${c_text});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_ink});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_ink});
+            return theme_color(${c_faint});
       - lvgl.widget.update:
           id: dr_tile_shld
           bg_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_panel});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_void});
+            if (x == "NOMINAL") return theme_color(${c_panel});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_void});
           border_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_frame});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_dim});
+            if (x == "NOMINAL") return theme_color(${c_frame});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_dim});
           text_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_text});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_ink});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_ink});
-            return lv_color_hex(${c_faint});
+            if (x == "NOMINAL") return theme_color(${c_text});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_ink});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_ink});
+            return theme_color(${c_faint});
       - if:
           condition:
             lambda: 'return x.rfind("MAJOR", 0) == 0;'
@@ -2505,71 +2505,71 @@ text_sensor:
       - lvgl.widget.update:
           id: fl_tile_cool
           bg_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_panel});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_void});
+            if (x == "NOMINAL") return theme_color(${c_panel});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_void});
           border_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_frame});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_dim});
+            if (x == "NOMINAL") return theme_color(${c_frame});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_dim});
           text_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_text});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_ink});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_ink});
-            return lv_color_hex(${c_faint});
+            if (x == "NOMINAL") return theme_color(${c_text});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_ink});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_ink});
+            return theme_color(${c_faint});
       - lvgl.widget.update:
           id: qj_tile_cool
           bg_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_panel});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_void});
+            if (x == "NOMINAL") return theme_color(${c_panel});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_void});
           border_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_frame});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_dim});
+            if (x == "NOMINAL") return theme_color(${c_frame});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_dim});
           text_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_text});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_ink});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_ink});
-            return lv_color_hex(${c_faint});
+            if (x == "NOMINAL") return theme_color(${c_text});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_ink});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_ink});
+            return theme_color(${c_faint});
       - lvgl.widget.update:
           id: cb_tile_cool
           bg_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_panel});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_void});
+            if (x == "NOMINAL") return theme_color(${c_panel});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_void});
           border_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_frame});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_dim});
+            if (x == "NOMINAL") return theme_color(${c_frame});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_dim});
           text_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_text});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_ink});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_ink});
-            return lv_color_hex(${c_faint});
+            if (x == "NOMINAL") return theme_color(${c_text});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_ink});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_ink});
+            return theme_color(${c_faint});
       - lvgl.widget.update:
           id: dr_tile_cool
           bg_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_panel});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_void});
+            if (x == "NOMINAL") return theme_color(${c_panel});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_void});
           border_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_frame});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_dim});
+            if (x == "NOMINAL") return theme_color(${c_frame});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_dim});
           text_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_text});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_ink});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_ink});
-            return lv_color_hex(${c_faint});
+            if (x == "NOMINAL") return theme_color(${c_text});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_ink});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_ink});
+            return theme_color(${c_faint});
 
   - platform: mqtt_subscribe
     id: ann_qdrv
@@ -2579,71 +2579,71 @@ text_sensor:
       - lvgl.widget.update:
           id: fl_tile_qdrv
           bg_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_panel});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_void});
+            if (x == "NOMINAL") return theme_color(${c_panel});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_void});
           border_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_frame});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_dim});
+            if (x == "NOMINAL") return theme_color(${c_frame});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_dim});
           text_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_text});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_ink});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_ink});
-            return lv_color_hex(${c_faint});
+            if (x == "NOMINAL") return theme_color(${c_text});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_ink});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_ink});
+            return theme_color(${c_faint});
       - lvgl.widget.update:
           id: qj_tile_qdrv
           bg_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_panel});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_void});
+            if (x == "NOMINAL") return theme_color(${c_panel});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_void});
           border_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_frame});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_dim});
+            if (x == "NOMINAL") return theme_color(${c_frame});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_dim});
           text_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_text});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_ink});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_ink});
-            return lv_color_hex(${c_faint});
+            if (x == "NOMINAL") return theme_color(${c_text});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_ink});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_ink});
+            return theme_color(${c_faint});
       - lvgl.widget.update:
           id: cb_tile_qdrv
           bg_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_panel});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_void});
+            if (x == "NOMINAL") return theme_color(${c_panel});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_void});
           border_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_frame});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_dim});
+            if (x == "NOMINAL") return theme_color(${c_frame});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_dim});
           text_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_text});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_ink});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_ink});
-            return lv_color_hex(${c_faint});
+            if (x == "NOMINAL") return theme_color(${c_text});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_ink});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_ink});
+            return theme_color(${c_faint});
       - lvgl.widget.update:
           id: dr_tile_qdrv
           bg_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_panel});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_void});
+            if (x == "NOMINAL") return theme_color(${c_panel});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_void});
           border_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_frame});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_dim});
+            if (x == "NOMINAL") return theme_color(${c_frame});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_dim});
           text_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_text});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_ink});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_ink});
-            return lv_color_hex(${c_faint});
+            if (x == "NOMINAL") return theme_color(${c_text});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_ink});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_ink});
+            return theme_color(${c_faint});
 
   - platform: mqtt_subscribe
     id: ann_radr
@@ -2653,71 +2653,71 @@ text_sensor:
       - lvgl.widget.update:
           id: fl_tile_radr
           bg_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_panel});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_void});
+            if (x == "NOMINAL") return theme_color(${c_panel});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_void});
           border_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_frame});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_dim});
+            if (x == "NOMINAL") return theme_color(${c_frame});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_dim});
           text_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_text});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_ink});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_ink});
-            return lv_color_hex(${c_faint});
+            if (x == "NOMINAL") return theme_color(${c_text});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_ink});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_ink});
+            return theme_color(${c_faint});
       - lvgl.widget.update:
           id: qj_tile_radr
           bg_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_panel});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_void});
+            if (x == "NOMINAL") return theme_color(${c_panel});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_void});
           border_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_frame});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_dim});
+            if (x == "NOMINAL") return theme_color(${c_frame});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_dim});
           text_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_text});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_ink});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_ink});
-            return lv_color_hex(${c_faint});
+            if (x == "NOMINAL") return theme_color(${c_text});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_ink});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_ink});
+            return theme_color(${c_faint});
       - lvgl.widget.update:
           id: cb_tile_radr
           bg_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_panel});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_void});
+            if (x == "NOMINAL") return theme_color(${c_panel});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_void});
           border_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_frame});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_dim});
+            if (x == "NOMINAL") return theme_color(${c_frame});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_dim});
           text_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_text});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_ink});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_ink});
-            return lv_color_hex(${c_faint});
+            if (x == "NOMINAL") return theme_color(${c_text});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_ink});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_ink});
+            return theme_color(${c_faint});
       - lvgl.widget.update:
           id: dr_tile_radr
           bg_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_panel});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_void});
+            if (x == "NOMINAL") return theme_color(${c_panel});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_void});
           border_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_frame});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_dim});
+            if (x == "NOMINAL") return theme_color(${c_frame});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_dim});
           text_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_text});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_ink});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_ink});
-            return lv_color_hex(${c_faint});
+            if (x == "NOMINAL") return theme_color(${c_text});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_ink});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_ink});
+            return theme_color(${c_faint});
 
   - platform: mqtt_subscribe
     id: ann_prox
@@ -2727,71 +2727,71 @@ text_sensor:
       - lvgl.widget.update:
           id: fl_tile_prox
           bg_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_panel});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_void});
+            if (x == "NOMINAL") return theme_color(${c_panel});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_void});
           border_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_frame});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_dim});
+            if (x == "NOMINAL") return theme_color(${c_frame});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_dim});
           text_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_text});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_ink});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_ink});
-            return lv_color_hex(${c_faint});
+            if (x == "NOMINAL") return theme_color(${c_text});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_ink});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_ink});
+            return theme_color(${c_faint});
       - lvgl.widget.update:
           id: qj_tile_prox
           bg_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_panel});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_void});
+            if (x == "NOMINAL") return theme_color(${c_panel});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_void});
           border_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_frame});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_dim});
+            if (x == "NOMINAL") return theme_color(${c_frame});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_dim});
           text_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_text});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_ink});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_ink});
-            return lv_color_hex(${c_faint});
+            if (x == "NOMINAL") return theme_color(${c_text});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_ink});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_ink});
+            return theme_color(${c_faint});
       - lvgl.widget.update:
           id: cb_tile_prox
           bg_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_panel});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_void});
+            if (x == "NOMINAL") return theme_color(${c_panel});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_void});
           border_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_frame});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_dim});
+            if (x == "NOMINAL") return theme_color(${c_frame});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_dim});
           text_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_text});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_ink});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_ink});
-            return lv_color_hex(${c_faint});
+            if (x == "NOMINAL") return theme_color(${c_text});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_ink});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_ink});
+            return theme_color(${c_faint});
       - lvgl.widget.update:
           id: dr_tile_prox
           bg_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_panel});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_void});
+            if (x == "NOMINAL") return theme_color(${c_panel});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_void});
           border_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_frame});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_dim});
+            if (x == "NOMINAL") return theme_color(${c_frame});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_dim});
           text_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_text});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_ink});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_ink});
-            return lv_color_hex(${c_faint});
+            if (x == "NOMINAL") return theme_color(${c_text});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_ink});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_ink});
+            return theme_color(${c_faint});
 
   - platform: mqtt_subscribe
     id: ann_hit
@@ -2801,71 +2801,71 @@ text_sensor:
       - lvgl.widget.update:
           id: fl_tile_hit
           bg_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_panel});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_void});
+            if (x == "NOMINAL") return theme_color(${c_panel});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_void});
           border_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_frame});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_dim});
+            if (x == "NOMINAL") return theme_color(${c_frame});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_dim});
           text_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_text});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_ink});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_ink});
-            return lv_color_hex(${c_faint});
+            if (x == "NOMINAL") return theme_color(${c_text});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_ink});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_ink});
+            return theme_color(${c_faint});
       - lvgl.widget.update:
           id: qj_tile_hit
           bg_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_panel});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_void});
+            if (x == "NOMINAL") return theme_color(${c_panel});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_void});
           border_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_frame});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_dim});
+            if (x == "NOMINAL") return theme_color(${c_frame});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_dim});
           text_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_text});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_ink});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_ink});
-            return lv_color_hex(${c_faint});
+            if (x == "NOMINAL") return theme_color(${c_text});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_ink});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_ink});
+            return theme_color(${c_faint});
       - lvgl.widget.update:
           id: cb_tile_hit
           bg_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_panel});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_void});
+            if (x == "NOMINAL") return theme_color(${c_panel});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_void});
           border_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_frame});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_dim});
+            if (x == "NOMINAL") return theme_color(${c_frame});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_dim});
           text_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_text});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_ink});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_ink});
-            return lv_color_hex(${c_faint});
+            if (x == "NOMINAL") return theme_color(${c_text});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_ink});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_ink});
+            return theme_color(${c_faint});
       - lvgl.widget.update:
           id: dr_tile_hit
           bg_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_panel});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_void});
+            if (x == "NOMINAL") return theme_color(${c_panel});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_void});
           border_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_frame});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_dim});
+            if (x == "NOMINAL") return theme_color(${c_frame});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_dim});
           text_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_text});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_ink});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_ink});
-            return lv_color_hex(${c_faint});
+            if (x == "NOMINAL") return theme_color(${c_text});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_ink});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_ink});
+            return theme_color(${c_faint});
       - lambda: 'id(alarm_hit) = x.rfind("MAJOR", 0) == 0;'
       - if:
           condition:
@@ -2881,71 +2881,71 @@ text_sensor:
       - lvgl.widget.update:
           id: fl_tile_misl
           bg_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_panel});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_void});
+            if (x == "NOMINAL") return theme_color(${c_panel});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_void});
           border_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_frame});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_dim});
+            if (x == "NOMINAL") return theme_color(${c_frame});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_dim});
           text_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_text});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_ink});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_ink});
-            return lv_color_hex(${c_faint});
+            if (x == "NOMINAL") return theme_color(${c_text});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_ink});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_ink});
+            return theme_color(${c_faint});
       - lvgl.widget.update:
           id: qj_tile_misl
           bg_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_panel});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_void});
+            if (x == "NOMINAL") return theme_color(${c_panel});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_void});
           border_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_frame});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_dim});
+            if (x == "NOMINAL") return theme_color(${c_frame});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_dim});
           text_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_text});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_ink});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_ink});
-            return lv_color_hex(${c_faint});
+            if (x == "NOMINAL") return theme_color(${c_text});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_ink});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_ink});
+            return theme_color(${c_faint});
       - lvgl.widget.update:
           id: cb_tile_misl
           bg_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_panel});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_void});
+            if (x == "NOMINAL") return theme_color(${c_panel});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_void});
           border_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_frame});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_dim});
+            if (x == "NOMINAL") return theme_color(${c_frame});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_dim});
           text_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_text});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_ink});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_ink});
-            return lv_color_hex(${c_faint});
+            if (x == "NOMINAL") return theme_color(${c_text});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_ink});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_ink});
+            return theme_color(${c_faint});
       - lvgl.widget.update:
           id: dr_tile_misl
           bg_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_panel});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_void});
+            if (x == "NOMINAL") return theme_color(${c_panel});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_void});
           border_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_frame});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_accent});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_dim});
+            if (x == "NOMINAL") return theme_color(${c_frame});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_accent});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_bad});
+            return theme_color(${c_dim});
           text_color: !lambda |-
-            if (x == "NOMINAL") return lv_color_hex(${c_text});
-            if (x.rfind("MINOR", 0) == 0) return lv_color_hex(${c_ink});
-            if (x.rfind("MAJOR", 0) == 0) return lv_color_hex(${c_ink});
-            return lv_color_hex(${c_faint});
+            if (x == "NOMINAL") return theme_color(${c_text});
+            if (x.rfind("MINOR", 0) == 0) return theme_color(${c_ink});
+            if (x.rfind("MAJOR", 0) == 0) return theme_color(${c_ink});
+            return theme_color(${c_faint});
       - lambda: 'id(alarm_misl) = x.rfind("MAJOR", 0) == 0;'
       - if:
           condition:
@@ -3041,31 +3041,31 @@ text_sensor:
       - lvgl.widget.update:
           id: cb_tile_boost_engaged
           bg_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_accent});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_void});
-            return lv_color_hex(${c_panel});
+            if (x == "ON") return theme_color(${c_accent});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_void});
+            return theme_color(${c_panel});
           border_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_accent});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_dim});
-            return lv_color_hex(${c_frame});
+            if (x == "ON") return theme_color(${c_accent});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_dim});
+            return theme_color(${c_frame});
           text_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_ink});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_faint});
-            return lv_color_hex(${c_muted});
+            if (x == "ON") return theme_color(${c_ink});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_faint});
+            return theme_color(${c_muted});
       - lvgl.widget.update:
           id: dr_tile_boost_engaged
           bg_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_accent});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_void});
-            return lv_color_hex(${c_panel});
+            if (x == "ON") return theme_color(${c_accent});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_void});
+            return theme_color(${c_panel});
           border_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_accent});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_dim});
-            return lv_color_hex(${c_frame});
+            if (x == "ON") return theme_color(${c_accent});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_dim});
+            return theme_color(${c_frame});
           text_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_ink});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_faint});
-            return lv_color_hex(${c_muted});
+            if (x == "ON") return theme_color(${c_ink});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_faint});
+            return theme_color(${c_muted});
 
   - platform: mqtt_subscribe
     id: wpn_gimbal
@@ -3075,17 +3075,17 @@ text_sensor:
       - lvgl.widget.update:
           id: cb_tile_wpn_gimbal
           bg_color: !lambda |-
-            if (x == "OFF") return lv_color_hex(${c_accent});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_void});
-            return lv_color_hex(${c_panel});
+            if (x == "OFF") return theme_color(${c_accent});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_void});
+            return theme_color(${c_panel});
           border_color: !lambda |-
-            if (x == "OFF") return lv_color_hex(${c_accent});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_dim});
-            return lv_color_hex(${c_frame});
+            if (x == "OFF") return theme_color(${c_accent});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_dim});
+            return theme_color(${c_frame});
           text_color: !lambda |-
-            if (x == "OFF") return lv_color_hex(${c_ink});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_faint});
-            return lv_color_hex(${c_muted});
+            if (x == "OFF") return theme_color(${c_ink});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_faint});
+            return theme_color(${c_muted});
 
   - platform: mqtt_subscribe
     id: wpn_stagger
@@ -3095,17 +3095,17 @@ text_sensor:
       - lvgl.widget.update:
           id: cb_tile_wpn_stagger
           bg_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_accent});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_void});
-            return lv_color_hex(${c_panel});
+            if (x == "ON") return theme_color(${c_accent});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_void});
+            return theme_color(${c_panel});
           border_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_accent});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_dim});
-            return lv_color_hex(${c_frame});
+            if (x == "ON") return theme_color(${c_accent});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_dim});
+            return theme_color(${c_frame});
           text_color: !lambda |-
-            if (x == "ON") return lv_color_hex(${c_ink});
-            if (x == "NOT_INSTALLED" || x == "none") return lv_color_hex(${c_faint});
-            return lv_color_hex(${c_muted});
+            if (x == "ON") return theme_color(${c_ink});
+            if (x == "NOT_INSTALLED" || x == "none") return theme_color(${c_faint});
+            return theme_color(${c_muted});
 
   - platform: mqtt_subscribe
     id: h2_fuel
@@ -3250,9 +3250,9 @@ text_sensor:
       - lvgl.label.update:
           id: ft_ext_temp
           text_color: !lambda |-
-            if (x == "warning") return lv_color_hex(${c_warn});
-            if (x == "danger" || x == "critical") return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_text});
+            if (x == "warning") return theme_color(${c_warn});
+            if (x == "danger" || x == "critical") return theme_color(${c_bad});
+            return theme_color(${c_text});
 
   - platform: mqtt_subscribe
     id: ambient_radiation
@@ -3278,9 +3278,9 @@ text_sensor:
       - lvgl.label.update:
           id: ft_ambient_radiation
           text_color: !lambda |-
-            if (x == "warning") return lv_color_hex(${c_warn});
-            if (x == "danger" || x == "critical") return lv_color_hex(${c_bad});
-            return lv_color_hex(${c_text});
+            if (x == "warning") return theme_color(${c_warn});
+            if (x == "danger" || x == "critical") return theme_color(${c_bad});
+            return theme_color(${c_text});
 
   - platform: mqtt_subscribe
     id: breathable
@@ -6872,15 +6872,15 @@ interval:
                 then:
                   - lvgl.widget.update:
                       id: fl_tile_gear
-                      bg_color: ${c_move}
-                      border_color: ${c_accent}
-                      text_color: ${c_text}
+                      bg_color: !lambda 'return theme_color(${c_move});'
+                      border_color: !lambda 'return theme_color(${c_accent});'
+                      text_color: !lambda 'return theme_color(${c_text});'
                 else:
                   - lvgl.widget.update:
                       id: fl_tile_gear
-                      bg_color: ${c_panel}
-                      border_color: ${c_frame}
-                      text_color: ${c_muted}
+                      bg_color: !lambda 'return theme_color(${c_panel});'
+                      border_color: !lambda 'return theme_color(${c_frame});'
+                      text_color: !lambda 'return theme_color(${c_muted});'
       - if:
           condition:
             lambda: 'return id(mv_fl_tile_vtol);'
@@ -6891,15 +6891,15 @@ interval:
                 then:
                   - lvgl.widget.update:
                       id: fl_tile_vtol
-                      bg_color: ${c_move}
-                      border_color: ${c_accent}
-                      text_color: ${c_text}
+                      bg_color: !lambda 'return theme_color(${c_move});'
+                      border_color: !lambda 'return theme_color(${c_accent});'
+                      text_color: !lambda 'return theme_color(${c_text});'
                 else:
                   - lvgl.widget.update:
                       id: fl_tile_vtol
-                      bg_color: ${c_panel}
-                      border_color: ${c_frame}
-                      text_color: ${c_muted}
+                      bg_color: !lambda 'return theme_color(${c_panel});'
+                      border_color: !lambda 'return theme_color(${c_frame});'
+                      text_color: !lambda 'return theme_color(${c_muted});'
       - if:
           condition:
             lambda: 'return (id(alarm_hit) || id(alarm_misl)) && id(blink_phase);'
