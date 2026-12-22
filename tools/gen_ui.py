@@ -823,19 +823,33 @@ def foot_page():
     widgets:
 {indent(text(None, color="c_muted", value=caption) + text(id_, "font_big", "c_accent"), 4)}"""
 
-    big = f"""- obj:
+    def pair(a, b):
+        return f"""- obj:
     styles: bare
     width: 100%
     height: SIZE_CONTENT
     scrollable: false
     layout: {{ type: flex, flex_flow: ROW, flex_align_main: SPACE_AROUND }}
     widgets:
-{indent(stat("HEALTH", f"{p}_health_big") + stat("OXYGEN", f"{p}_oxygen_big"), 4)}"""
-    body = title("VITALS") + big + vitals(p, VITALS[2:] + DRUGS)
-    # 7-row grid: health and oxygen take two rows; the environment's five rows sit level with
-    # BODY TEMP to DRUGS, under an empty one of two rows.
+{indent(a + b, 4)}"""
+
+    # The environment's own large pair: outside temperature and whether the air is breathable
+    # (red when it isn't).
+    on("state/ext_temp", number(f"{p}_ext_temp_big", " C"))
+    alert_colour("ext_temp", f"{p}_ext_temp_big")
+    on("state/breathable", f"""      - lvgl.label.update:
+          id: {p}_air_big
+          text: !lambda '{YES_NO_EXPR}'
+          text_color: !lambda 'return theme_color(x == "OFF" ? ${{c_bad}} : ${{c_accent}});'
+""")
+    body = title("VITALS") + pair(stat("HEALTH", f"{p}_health_big"), stat("OXYGEN", f"{p}_oxygen_big")) \
+        + vitals(p, VITALS[2:] + DRUGS)
+    env = title("ENVIRONMENT") + pair(stat("EXT TEMP", f"{p}_ext_temp_big"), stat("AIR", f"{p}_air_big")) \
+        + vitals(p, [f for f in ENV if f[0] in ("gravity", "pressure", "ambient_radiation")]) + SPACER * 2
+    # 7-row grid: each large pair takes two rows; gravity, pressure and radiation sit level
+    # with BODY TEMP, HEART and HUNGER, and the last two rows stay empty.
     main = box(panel(body, grow=5, slots=[2, 1, 1, 1, 1, 1])
-               + panel(title("ENVIRONMENT") + SPACER + vitals(p, ENV), grow=4, slots=[2, 1, 1, 1, 1, 1])
+               + panel(env, grow=4, slots=[2, 1, 1, 1, 1, 1])
                + location_panel(p, wallet=True), grow=9)
     buttons = (button(p, "helmet", "HELMET", "toggleEquipHelmet")
                + button(p, "flashlight", "FLASHLIGHT", "toggle_flashlight")

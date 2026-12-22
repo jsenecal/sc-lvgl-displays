@@ -4128,6 +4128,44 @@ text_sensor:
             return v;
 
   - platform: mqtt_subscribe
+    id: ext_temp
+    topic: ${base}/state/ext_temp
+    on_value:
+      - lambda: 'id(last_rx) = millis();'
+      - lvgl.label.update:
+          id: ft_ext_temp_big
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v + " C";
+
+  - platform: mqtt_subscribe
+    id: alert_ext_temp
+    topic: ${base}/alert/ext_temp
+    on_value:
+      - lambda: 'id(last_rx) = millis();'
+      - lvgl.label.update:
+          id: ft_ext_temp_big
+          text_color: !lambda |-
+            if (x == "warning") return theme_color(${c_warn});
+            if (x == "danger" || x == "critical") return theme_color(${c_bad});
+            return theme_color(${c_text});
+
+  - platform: mqtt_subscribe
+    id: breathable
+    topic: ${base}/state/breathable
+    on_value:
+      - lambda: 'id(last_rx) = millis();'
+      - lvgl.label.update:
+          id: ft_air_big
+          text: !lambda 'if (x == "ON") return std::string("YES"); if (x == "OFF") return std::string("NO"); return x == "none" ? std::string("-") : x;'
+          text_color: !lambda 'return theme_color(x == "OFF" ? ${c_bad} : ${c_accent});'
+
+  - platform: mqtt_subscribe
     id: gravity
     topic: ${base}/state/gravity
     on_value:
@@ -4160,34 +4198,6 @@ text_sensor:
             return v + " hPa";
 
   - platform: mqtt_subscribe
-    id: ext_temp
-    topic: ${base}/state/ext_temp
-    on_value:
-      - lambda: 'id(last_rx) = millis();'
-      - lvgl.label.update:
-          id: ft_ext_temp
-          text: !lambda |-
-            if (x == "none") return std::string("-");
-            std::string v = x;
-            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
-              while (v.back() == '0') v.pop_back();
-              if (v.back() == '.') v.pop_back();
-            }
-            return v + " C";
-
-  - platform: mqtt_subscribe
-    id: alert_ext_temp
-    topic: ${base}/alert/ext_temp
-    on_value:
-      - lambda: 'id(last_rx) = millis();'
-      - lvgl.label.update:
-          id: ft_ext_temp
-          text_color: !lambda |-
-            if (x == "warning") return theme_color(${c_warn});
-            if (x == "danger" || x == "critical") return theme_color(${c_bad});
-            return theme_color(${c_text});
-
-  - platform: mqtt_subscribe
     id: ambient_radiation
     topic: ${base}/state/ambient_radiation
     on_value:
@@ -4214,15 +4224,6 @@ text_sensor:
             if (x == "warning") return theme_color(${c_warn});
             if (x == "danger" || x == "critical") return theme_color(${c_bad});
             return theme_color(${c_text});
-
-  - platform: mqtt_subscribe
-    id: breathable
-    topic: ${base}/state/breathable
-    on_value:
-      - lambda: 'id(last_rx) = millis();'
-      - lvgl.label.update:
-          id: ft_breathable
-          text: !lambda 'if (x == "ON") return std::string("YES"); if (x == "OFF") return std::string("NO"); return x == "none" ? std::string("-") : x;'
 
   - platform: mqtt_subscribe
     id: uec
@@ -8509,7 +8510,31 @@ lvgl:
                               scrollable: false
                               layout: { type: flex, flex_flow: COLUMN, flex_align_main: CENTER, flex_align_cross: START }
                               widgets:
-                              - obj: { styles: bare, width: 100%, height: 1 }
+                              - obj:
+                                  styles: bare
+                                  width: 100%
+                                  height: SIZE_CONTENT
+                                  scrollable: false
+                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_AROUND }
+                                  widgets:
+                                  - obj:
+                                      styles: bare
+                                      width: SIZE_CONTENT
+                                      height: SIZE_CONTENT
+                                      scrollable: false
+                                      layout: { type: flex, flex_flow: COLUMN, flex_align_cross: CENTER, pad_row: 0 }
+                                      widgets:
+                                      - label: { text: "EXT TEMP", text_font: "${font_small}", text_color: "${c_muted}" }
+                                      - label: { id: ft_ext_temp_big, text: "-", text_font: "${font_big}", text_color: "${c_accent}" }
+                                  - obj:
+                                      styles: bare
+                                      width: SIZE_CONTENT
+                                      height: SIZE_CONTENT
+                                      scrollable: false
+                                      layout: { type: flex, flex_flow: COLUMN, flex_align_cross: CENTER, pad_row: 0 }
+                                      widgets:
+                                      - label: { text: "AIR", text_font: "${font_small}", text_color: "${c_muted}" }
+                                      - label: { id: ft_air_big, text: "-", text_font: "${font_big}", text_color: "${c_accent}" }
                           - obj:
                               styles: bare
                               width: 100%
@@ -8556,22 +8581,6 @@ lvgl:
                                   scrollable: false
                                   layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, pad_column: 10 }
                                   widgets:
-                                  - label: { text: "EXT TEMP", text_color: "${c_muted}" }
-                                  - label: { id: ft_ext_temp, text: "-", text_color: "${c_text}" }
-                          - obj:
-                              styles: bare
-                              width: 100%
-                              flex_grow: 1
-                              scrollable: false
-                              layout: { type: flex, flex_flow: COLUMN, flex_align_main: CENTER, flex_align_cross: START }
-                              widgets:
-                              - obj:
-                                  styles: bare
-                                  width: 100%
-                                  height: SIZE_CONTENT
-                                  scrollable: false
-                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, pad_column: 10 }
-                                  widgets:
                                   - label: { text: "RADIATION", text_color: "${c_muted}" }
                                   - label: { id: ft_ambient_radiation, text: "-", text_color: "${c_text}" }
                           - obj:
@@ -8581,15 +8590,15 @@ lvgl:
                               scrollable: false
                               layout: { type: flex, flex_flow: COLUMN, flex_align_main: CENTER, flex_align_cross: START }
                               widgets:
-                              - obj:
-                                  styles: bare
-                                  width: 100%
-                                  height: SIZE_CONTENT
-                                  scrollable: false
-                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, pad_column: 10 }
-                                  widgets:
-                                  - label: { text: "BREATHABLE", text_color: "${c_muted}" }
-                                  - label: { id: ft_breathable, text: "-", text_color: "${c_text}" }
+                              - obj: { styles: bare, width: 100%, height: 1 }
+                          - obj:
+                              styles: bare
+                              width: 100%
+                              flex_grow: 1
+                              scrollable: false
+                              layout: { type: flex, flex_flow: COLUMN, flex_align_main: CENTER, flex_align_cross: START }
+                              widgets:
+                              - obj: { styles: bare, width: 100%, height: 1 }
                       - label: { text: "ENVIRONMENT", text_color: "${c_accent}", floating: true, align: TOP_LEFT, x: 10, y: "${legend_y}", pad_left: 6, pad_right: 6, pad_top: 0, pad_bottom: 0, bg_opa: COVER, bg_color: "${c_bg}", bg_grad_color: "${c_panel}", bg_grad_dir: VER, bg_main_stop: 128, bg_grad_stop: 128 }
                   - obj:
                       styles: bare
