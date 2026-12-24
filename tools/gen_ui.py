@@ -340,6 +340,53 @@ def show_if(widget_id, cond):
 """
 
 
+CHIP_BOXES = []
+
+
+def chip_fit_step():
+    """Interval action: on the page shown, a chip that doesn't fit whole in its box turns
+    invisible instead of showing cut (it keeps its place, so nothing moves)."""
+    if not CHIP_BOXES:
+        return ""
+    boxes = ", ".join(f"id({b})" for b in CHIP_BOXES)
+    return f"""      - lambda: |-
+          for (lv_obj_t *box : {{{boxes}}}) {{
+            if (lv_obj_get_screen(box) != lv_screen_active()) continue;
+            lv_obj_update_layout(box);
+            lv_area_t b;
+            lv_obj_get_coords(box, &b);
+            for (uint32_t i = 0; i < lv_obj_get_child_count(box); i++) {{
+              lv_obj_t *c = lv_obj_get_child(box, i);
+              lv_area_t a;
+              lv_obj_get_coords(c, &a);
+              lv_opa_t want = a.x1 < b.x1 ? LV_OPA_TRANSP : LV_OPA_COVER;
+              if (lv_obj_get_style_opa(c, LV_PART_MAIN) != want) lv_obj_set_style_opa(c, want, LV_PART_MAIN);
+            }}
+          }}
+"""
+
+
+# The vehicle name without its maker's first word or initials when it starts with them
+# ("Aegis Avenger Titan" by "Aegis Dynamics" -> "Avenger Titan", "RSI Aurora" by "Roberts Space
+# Industries" -> "Aurora"); the maker has its own topic.
+SHORT_NAME = """std::string n = id(veh_name_raw);
+            const std::string &m = id(veh_maker);
+            std::string w = m.substr(0, m.find(' '));
+            std::string ini;  // initials: "Roberts Space Industries" -> "RSI"
+            for (size_t i = 0; i < m.size(); i++)
+              if (isalpha(m[i]) && (i == 0 || m[i - 1] == ' ')) ini += m[i];
+            for (const std::string &pre : {w, ini})
+              if (pre.size() > 1 && n.rfind(pre + " ", 0) == 0) { n = n.substr(pre.size() + 1); break; }
+            return n == "none" || n.empty() ? std::string("-") : n;"""
+NAME_GLOBALS = """  - id: veh_name_raw
+    type: std::string
+    initial_value: '"none"'
+  - id: veh_maker
+    type: std::string
+    initial_value: '""'
+"""
+
+
 def hints(p):
     """The operator mode (MINING, COMBAT...) and the setting chips."""
     on("state/operator_mode", f"""      - lvgl.label.update:
@@ -359,7 +406,9 @@ def hints(p):
               'text_color: ${c_text} }\n')
     # Aligned right in a box that takes the free space and clips: the mode sits next to the
     # link status, and when the chips don't fit, the furthest are cut, never the link status.
+    CHIP_BOXES.append(f"{p}_chips")
     return f"""- obj:
+    id: {p}_chips
     styles: bare
     flex_grow: 1
     height: SIZE_CONTENT
@@ -372,7 +421,16 @@ def hints(p):
 def header(p, name_field="veh_name", location=True, ship=False):
     """Vehicle (or player) name, location, armistice badge and link status; in a ship, also the
     operator mode and setting hints."""
-    on(f"state/{name_field}", label(f"{p}_name", f'return {DASH}x;'))
+    if name_field == "veh_name":
+        paint = f"""      - lvgl.label.update:
+          id: {p}_name
+          text: !lambda |-
+            {SHORT_NAME}
+"""
+        on("state/veh_name", "      - lambda: 'id(veh_name_raw) = x;'\n" + paint)
+        on("state/veh_manufacturer", "      - lambda: 'id(veh_maker) = x == \"none\" ? std::string(\"\") : x;'\n" + paint)
+    else:
+        on(f"state/{name_field}", label(f"{p}_name", f'return {DASH}x;'))
     on("bridge/status", link_status_paint(f"{p}_status", f"{p}_link_dot"))
     on("state/armistice_zone", f"""      - if:
           condition:
@@ -952,6 +1010,7 @@ def full():
     BLINKERS.clear()
     SUBS.clear()
     VEILS.clear()
+    CHIP_BOXES.clear()
     screens = [flight_page(), quantum_page(), combat_page(), mining_page(), drive_page(), foot_page()]
     veil_globals, anims = wire_veils()
     alarm = wire_alarms([pid for pid, _ in screens])
@@ -973,8 +1032,8 @@ def full():
     return (HEADER.format(title=title_) + text_sensors() + CHOOSE_PAGE + FOCUS_SCRIPTS + EMERGENCY_SCRIPTS
             + page_lock_yaml(LOCK_7IN)
             + pages(screens, 10, 8, anims, top=emergency_modal())
-            + blink_yaml(extra_globals=FOCUS_GLOBALS + veil_globals + ALARM_GLOBALS + EMERGENCY_GLOBALS,
-                         extra_steps=alarm))
+            + blink_yaml(extra_globals=FOCUS_GLOBALS + veil_globals + ALARM_GLOBALS + EMERGENCY_GLOBALS
+                         + NAME_GLOBALS, extra_steps=alarm + chip_fit_step()))
 
 
 # ---- 4.3": one page ---------------------------------------------------------------------------
@@ -999,7 +1058,7 @@ def compact():
     return (HEADER.format(title=title_) + text_sensors()
             + choose_page_yaml("- lvgl.page.show: cockpit\n", "# otherwise the cockpit page.")
             + pages([("cockpit", head + shields + quantum + buttons)], 16, 12, anims)
-            + blink_yaml(extra_globals=veil_globals + ALARM_GLOBALS, extra_steps=alarm))
+            + blink_yaml(extra_globals=veil_globals + ALARM_GLOBALS + NAME_GLOBALS, extra_steps=alarm))
 
 
 (UI / "full.yaml").write_text(full())

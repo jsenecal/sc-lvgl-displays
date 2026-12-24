@@ -149,7 +149,8 @@ scenes:
       state/master_mode: NAVIGATION
       # Quantum mode with every hint on and a long name: the chips must not push the link
       # status off the header.
-      state/veh_name: Constellation Andromeda
+      state/veh_name: RSI Constellation Andromeda
+      state/veh_manufacturer: Roberts Space Industries
       state/operator_mode: QUANTUM_NAVIGATION
       state/hud_adv_nav: "ON"
       state/ifcs_spacebrake_boost: "ON"

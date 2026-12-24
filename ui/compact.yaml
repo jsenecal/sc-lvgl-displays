@@ -12,9 +12,38 @@ text_sensor:
     on_value:
       - lambda: 'id(last_rx) = millis();'
       - lambda: 'if (x != "none") id(last_vehicle) = x;'
+      - lambda: 'id(veh_name_raw) = x;'
       - lvgl.label.update:
           id: c_name
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            std::string n = id(veh_name_raw);
+            const std::string &m = id(veh_maker);
+            std::string w = m.substr(0, m.find(' '));
+            std::string ini;  // initials: "Roberts Space Industries" -> "RSI"
+            for (size_t i = 0; i < m.size(); i++)
+              if (isalpha(m[i]) && (i == 0 || m[i - 1] == ' ')) ini += m[i];
+            for (const std::string &pre : {w, ini})
+              if (pre.size() > 1 && n.rfind(pre + " ", 0) == 0) { n = n.substr(pre.size() + 1); break; }
+            return n == "none" || n.empty() ? std::string("-") : n;
+
+  - platform: mqtt_subscribe
+    id: veh_manufacturer
+    topic: ${base}/state/veh_manufacturer
+    on_value:
+      - lambda: 'id(last_rx) = millis();'
+      - lambda: 'id(veh_maker) = x == "none" ? std::string("") : x;'
+      - lvgl.label.update:
+          id: c_name
+          text: !lambda |-
+            std::string n = id(veh_name_raw);
+            const std::string &m = id(veh_maker);
+            std::string w = m.substr(0, m.find(' '));
+            std::string ini;  // initials: "Roberts Space Industries" -> "RSI"
+            for (size_t i = 0; i < m.size(); i++)
+              if (isalpha(m[i]) && (i == 0 || m[i - 1] == ' ')) ini += m[i];
+            for (const std::string &pre : {w, ini})
+              if (pre.size() > 1 && n.rfind(pre + " ", 0) == 0) { n = n.substr(pre.size() + 1); break; }
+            return n == "none" || n.empty() ? std::string("-") : n;
 
   - platform: mqtt_subscribe
     id: bridge_status
@@ -763,6 +792,12 @@ globals:
   - id: alarm_misl
     type: bool
     initial_value: "false"
+  - id: veh_name_raw
+    type: std::string
+    initial_value: '"none"'
+  - id: veh_maker
+    type: std::string
+    initial_value: '""'
   - id: mv_c_btn_gear
     type: bool
     initial_value: "false"

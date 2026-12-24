@@ -2471,21 +2471,142 @@ text_sensor:
     on_value:
       - lambda: 'id(last_rx) = millis();'
       - lambda: 'if (x != "none") id(last_vehicle) = x;'
+      - lambda: 'id(veh_name_raw) = x;'
       - lvgl.label.update:
           id: fl_name
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            std::string n = id(veh_name_raw);
+            const std::string &m = id(veh_maker);
+            std::string w = m.substr(0, m.find(' '));
+            std::string ini;  // initials: "Roberts Space Industries" -> "RSI"
+            for (size_t i = 0; i < m.size(); i++)
+              if (isalpha(m[i]) && (i == 0 || m[i - 1] == ' ')) ini += m[i];
+            for (const std::string &pre : {w, ini})
+              if (pre.size() > 1 && n.rfind(pre + " ", 0) == 0) { n = n.substr(pre.size() + 1); break; }
+            return n == "none" || n.empty() ? std::string("-") : n;
+      - lambda: 'id(veh_name_raw) = x;'
       - lvgl.label.update:
           id: qj_name
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            std::string n = id(veh_name_raw);
+            const std::string &m = id(veh_maker);
+            std::string w = m.substr(0, m.find(' '));
+            std::string ini;  // initials: "Roberts Space Industries" -> "RSI"
+            for (size_t i = 0; i < m.size(); i++)
+              if (isalpha(m[i]) && (i == 0 || m[i - 1] == ' ')) ini += m[i];
+            for (const std::string &pre : {w, ini})
+              if (pre.size() > 1 && n.rfind(pre + " ", 0) == 0) { n = n.substr(pre.size() + 1); break; }
+            return n == "none" || n.empty() ? std::string("-") : n;
+      - lambda: 'id(veh_name_raw) = x;'
       - lvgl.label.update:
           id: cb_name
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            std::string n = id(veh_name_raw);
+            const std::string &m = id(veh_maker);
+            std::string w = m.substr(0, m.find(' '));
+            std::string ini;  // initials: "Roberts Space Industries" -> "RSI"
+            for (size_t i = 0; i < m.size(); i++)
+              if (isalpha(m[i]) && (i == 0 || m[i - 1] == ' ')) ini += m[i];
+            for (const std::string &pre : {w, ini})
+              if (pre.size() > 1 && n.rfind(pre + " ", 0) == 0) { n = n.substr(pre.size() + 1); break; }
+            return n == "none" || n.empty() ? std::string("-") : n;
+      - lambda: 'id(veh_name_raw) = x;'
       - lvgl.label.update:
           id: mn_name
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            std::string n = id(veh_name_raw);
+            const std::string &m = id(veh_maker);
+            std::string w = m.substr(0, m.find(' '));
+            std::string ini;  // initials: "Roberts Space Industries" -> "RSI"
+            for (size_t i = 0; i < m.size(); i++)
+              if (isalpha(m[i]) && (i == 0 || m[i - 1] == ' ')) ini += m[i];
+            for (const std::string &pre : {w, ini})
+              if (pre.size() > 1 && n.rfind(pre + " ", 0) == 0) { n = n.substr(pre.size() + 1); break; }
+            return n == "none" || n.empty() ? std::string("-") : n;
+      - lambda: 'id(veh_name_raw) = x;'
       - lvgl.label.update:
           id: dr_name
-          text: !lambda 'return x == "none" ? std::string("-") : x;'
+          text: !lambda |-
+            std::string n = id(veh_name_raw);
+            const std::string &m = id(veh_maker);
+            std::string w = m.substr(0, m.find(' '));
+            std::string ini;  // initials: "Roberts Space Industries" -> "RSI"
+            for (size_t i = 0; i < m.size(); i++)
+              if (isalpha(m[i]) && (i == 0 || m[i - 1] == ' ')) ini += m[i];
+            for (const std::string &pre : {w, ini})
+              if (pre.size() > 1 && n.rfind(pre + " ", 0) == 0) { n = n.substr(pre.size() + 1); break; }
+            return n == "none" || n.empty() ? std::string("-") : n;
+
+  - platform: mqtt_subscribe
+    id: veh_manufacturer
+    topic: ${base}/state/veh_manufacturer
+    on_value:
+      - lambda: 'id(last_rx) = millis();'
+      - lambda: 'id(veh_maker) = x == "none" ? std::string("") : x;'
+      - lvgl.label.update:
+          id: fl_name
+          text: !lambda |-
+            std::string n = id(veh_name_raw);
+            const std::string &m = id(veh_maker);
+            std::string w = m.substr(0, m.find(' '));
+            std::string ini;  // initials: "Roberts Space Industries" -> "RSI"
+            for (size_t i = 0; i < m.size(); i++)
+              if (isalpha(m[i]) && (i == 0 || m[i - 1] == ' ')) ini += m[i];
+            for (const std::string &pre : {w, ini})
+              if (pre.size() > 1 && n.rfind(pre + " ", 0) == 0) { n = n.substr(pre.size() + 1); break; }
+            return n == "none" || n.empty() ? std::string("-") : n;
+      - lambda: 'id(veh_maker) = x == "none" ? std::string("") : x;'
+      - lvgl.label.update:
+          id: qj_name
+          text: !lambda |-
+            std::string n = id(veh_name_raw);
+            const std::string &m = id(veh_maker);
+            std::string w = m.substr(0, m.find(' '));
+            std::string ini;  // initials: "Roberts Space Industries" -> "RSI"
+            for (size_t i = 0; i < m.size(); i++)
+              if (isalpha(m[i]) && (i == 0 || m[i - 1] == ' ')) ini += m[i];
+            for (const std::string &pre : {w, ini})
+              if (pre.size() > 1 && n.rfind(pre + " ", 0) == 0) { n = n.substr(pre.size() + 1); break; }
+            return n == "none" || n.empty() ? std::string("-") : n;
+      - lambda: 'id(veh_maker) = x == "none" ? std::string("") : x;'
+      - lvgl.label.update:
+          id: cb_name
+          text: !lambda |-
+            std::string n = id(veh_name_raw);
+            const std::string &m = id(veh_maker);
+            std::string w = m.substr(0, m.find(' '));
+            std::string ini;  // initials: "Roberts Space Industries" -> "RSI"
+            for (size_t i = 0; i < m.size(); i++)
+              if (isalpha(m[i]) && (i == 0 || m[i - 1] == ' ')) ini += m[i];
+            for (const std::string &pre : {w, ini})
+              if (pre.size() > 1 && n.rfind(pre + " ", 0) == 0) { n = n.substr(pre.size() + 1); break; }
+            return n == "none" || n.empty() ? std::string("-") : n;
+      - lambda: 'id(veh_maker) = x == "none" ? std::string("") : x;'
+      - lvgl.label.update:
+          id: mn_name
+          text: !lambda |-
+            std::string n = id(veh_name_raw);
+            const std::string &m = id(veh_maker);
+            std::string w = m.substr(0, m.find(' '));
+            std::string ini;  // initials: "Roberts Space Industries" -> "RSI"
+            for (size_t i = 0; i < m.size(); i++)
+              if (isalpha(m[i]) && (i == 0 || m[i - 1] == ' ')) ini += m[i];
+            for (const std::string &pre : {w, ini})
+              if (pre.size() > 1 && n.rfind(pre + " ", 0) == 0) { n = n.substr(pre.size() + 1); break; }
+            return n == "none" || n.empty() ? std::string("-") : n;
+      - lambda: 'id(veh_maker) = x == "none" ? std::string("") : x;'
+      - lvgl.label.update:
+          id: dr_name
+          text: !lambda |-
+            std::string n = id(veh_name_raw);
+            const std::string &m = id(veh_maker);
+            std::string w = m.substr(0, m.find(' '));
+            std::string ini;  // initials: "Roberts Space Industries" -> "RSI"
+            for (size_t i = 0; i < m.size(); i++)
+              if (isalpha(m[i]) && (i == 0 || m[i - 1] == ' ')) ini += m[i];
+            for (const std::string &pre : {w, ini})
+              if (pre.size() > 1 && n.rfind(pre + " ", 0) == 0) { n = n.substr(pre.size() + 1); break; }
+            return n == "none" || n.empty() ? std::string("-") : n;
 
   - platform: mqtt_subscribe
     id: bridge_status
@@ -4857,6 +4978,7 @@ lvgl:
                   - label: { id: fl_name, text: "-", text_font: "${font_mid}", text_color: "${c_accent}" }
                   - label: { id: fl_location, text: "", text_color: "${c_muted}" }
                   - obj:
+                      id: fl_chips
                       styles: bare
                       flex_grow: 1
                       height: SIZE_CONTENT
@@ -5865,6 +5987,7 @@ lvgl:
                   - label: { id: qj_name, text: "-", text_font: "${font_mid}", text_color: "${c_accent}" }
                   - label: { id: qj_location, text: "", text_color: "${c_muted}" }
                   - obj:
+                      id: qj_chips
                       styles: bare
                       flex_grow: 1
                       height: SIZE_CONTENT
@@ -6333,6 +6456,7 @@ lvgl:
                   - label: { id: cb_name, text: "-", text_font: "${font_mid}", text_color: "${c_accent}" }
                   - label: { id: cb_location, text: "", text_color: "${c_muted}" }
                   - obj:
+                      id: cb_chips
                       styles: bare
                       flex_grow: 1
                       height: SIZE_CONTENT
@@ -6976,6 +7100,7 @@ lvgl:
                   - label: { id: mn_name, text: "-", text_font: "${font_mid}", text_color: "${c_accent}" }
                   - label: { id: mn_location, text: "", text_color: "${c_muted}" }
                   - obj:
+                      id: mn_chips
                       styles: bare
                       flex_grow: 1
                       height: SIZE_CONTENT
@@ -8922,6 +9047,12 @@ globals:
   - id: emg_armed
     type: std::string
     initial_value: '""'
+  - id: veh_name_raw
+    type: std::string
+    initial_value: '"none"'
+  - id: veh_maker
+    type: std::string
+    initial_value: '""'
   - id: mv_fl_tile_gear
     type: bool
     initial_value: "false"
@@ -9010,3 +9141,17 @@ interval:
             - lvgl.widget.hide: page_mining_alarm
             - lvgl.widget.hide: page_drive_alarm
             - lvgl.widget.hide: page_foot_alarm
+      - lambda: |-
+          for (lv_obj_t *box : {id(fl_chips), id(qj_chips), id(cb_chips), id(mn_chips)}) {
+            if (lv_obj_get_screen(box) != lv_screen_active()) continue;
+            lv_obj_update_layout(box);
+            lv_area_t b;
+            lv_obj_get_coords(box, &b);
+            for (uint32_t i = 0; i < lv_obj_get_child_count(box); i++) {
+              lv_obj_t *c = lv_obj_get_child(box, i);
+              lv_area_t a;
+              lv_obj_get_coords(c, &a);
+              lv_opa_t want = a.x1 < b.x1 ? LV_OPA_TRANSP : LV_OPA_COVER;
+              if (lv_obj_get_style_opa(c, LV_PART_MAIN) != want) lv_obj_set_style_opa(c, want, LV_PART_MAIN);
+            }
+          }

@@ -71,9 +71,11 @@ and three focus pages in a spaceship: **combat** for 20 s after a major hit, mis
 warning, **quantum** while the drive aligns or travels, and **mining** while the seat is in
 mining mode, in that order of priority. A FLIGHT PAGE button leaves combat or quantum until the
 situation ends. Every page has a header with the vehicle (or the player on foot), an armistice
-badge and the bridge status; in a ship, also the operator mode and chips for the HUD and assist
+badge and the bridge status (in a vehicle, its name without the maker's prefix, which has its
+own topic); in a ship, also the operator mode and chips for the HUD and assist
 settings that are on (course prediction, advanced HUD and navigation, labels, brake boost, boost without
-G-safe). The cards of a page share a row grid, so their rows line up.
+G-safe), right-aligned next to the link status; a chip that doesn't fit is hidden whole. The
+cards of a page share a row grid, so their rows line up.
 
 - **Flight:** four panels: the shield gauge with hull, flight (speed, altitude, radar altitude,
   vertical speed, heading, G), quantum (state, destination, ETA, fuel, calibration) and the
