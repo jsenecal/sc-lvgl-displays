@@ -61,7 +61,9 @@ Every page has a header with the ship, location, jurisdiction, an armistice badg
 aUEC and the bridge status. Status tiles are filled amber when on, outlined when off, dark amber
 while moving (gear, VTOL), and dark when not installed or without a value. Tiles for toggleable systems are
 also buttons that send the toggle action the SDK field catalog gives for that field; PWR ALL
-and IFCS CORE need a long press, so a stray touch can't turn the ship off. Vitals and
+and IFCS CORE need a long press, so a stray touch can't turn the ship off: the button fills
+while held and sends when full, with a pulse of its border; letting go early sends nothing. The
+time to hold is `hold_ms` in `common/base.yaml` (800 ms). Vitals and
 environment values turn orange or red at the catalog's warning limits.
 
 **Full layout (7"):** the same three pages as the 10.1", chosen the same way, with less on each,
@@ -70,7 +72,7 @@ warning, **quantum** while the drive aligns or travels, and **mining** while the
 mining mode, in that order of priority. A FLIGHT PAGE button leaves combat or quantum until the
 situation ends. Every page has a header with the vehicle (or the player on foot), an armistice
 badge and the bridge status; in a ship, also the operator mode and chips for the HUD and assist
-settings that are on (course prediction, advanced HUD, labels, brake boost, boost without
+settings that are on (course prediction, advanced HUD and navigation, labels, brake boost, boost without
 G-safe). The cards of a page share a row grid, so their rows line up.
 
 - **Flight:** four panels: the shield gauge with hull, flight (speed, altitude, radar altitude,
@@ -85,7 +87,9 @@ G-safe). The cards of a page share a row grid, so their rows line up.
 - **On foot:** large health and oxygen with the other vitals, the environment, and location
   with CrimeStat and wallet; HELMET, FLASHLIGHT, VISOR WIPE, MOBIGLAS and STARMAP buttons.
 - **Quantum:** destination, a progress bar, ETA and distance in large figures, speed (km/s in
-  quantum), quantum fuel, spool and calibration, beside the shields.
+  quantum), quantum fuel, spool and calibration; beside it hull, hydrogen fuel and the pilot's
+  vitals, hunger and thirst in large figures. The game drops the shields in quantum travel, so
+  this page leaves them out.
 - **Combat:** shields and hull, speed, G, boost, health and master mode, the weapons (preset,
   ready guns, decoys, noise), power and weapon tiles, the annunciators; SCM and EMERGENCY.
 - **Mining:** the flight data that matters near a rock, power and assist tiles; FLIGHT MODE,

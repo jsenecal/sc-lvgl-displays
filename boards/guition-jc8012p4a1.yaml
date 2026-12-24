@@ -21,5 +21,8 @@ display:
     auto_clear_enabled: false
 
 lvgl:
+  touchscreens:
+    - touchscreen_id: touch
+      long_press_time: ${hold_ms}ms   # the long-press buttons fill over this time
   rotation: ${rotation}
   buffer_size: 100%

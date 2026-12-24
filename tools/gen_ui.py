@@ -5,7 +5,7 @@ Run from anywhere: python3 tools/gen_ui.py
 import re
 from pathlib import Path
 
-from lvgl_common import SCROLL_FIT, YES_NO, YES_NO_EXPR, clean_text, distance_text, number, power_key, veil, veil_wiring, ALARMS, ALARM_GLOBALS, alarm_actions, alarm_frame, alarm_steps, LOW_LIMITS, low_colour, BLINKERS, choose_page_yaml, page_lock_yaml, legend_wrap, link_dot, link_hooks, link_status_paint, split_title, FACES, STYLES, ann_paint, blink_paint, blink_yaml, face_update, flag_paint, shield_gauge, speed_text, title, total_update
+from lvgl_common import SCROLL_FIT, YES_NO, YES_NO_EXPR, clean_text, distance_text, number, power_key, veil, veil_wiring, ALARMS, ALARM_GLOBALS, alarm_actions, alarm_frame, alarm_steps, LOW_LIMITS, low_colour, BLINKERS, choose_page_yaml, page_lock_yaml, hold_button, legend_wrap, link_dot, link_hooks, link_status_paint, split_title, FACES, STYLES, ann_paint, blink_paint, blink_yaml, face_update, flag_paint, shield_gauge, speed_text, title, total_update
 
 UI = Path(__file__).resolve().parent.parent / "ui"
 DASH = 'x == "none" ? std::string("-") : '
@@ -143,18 +143,20 @@ def toggle(p, field, text_, action=None, long_press=False, on_values=("ON",), mo
     if action is None:
         return (f"- obj: {{ id: {tid}, styles: tile, flex_grow: 1, height: 100%, "
                 f"widgets: [label: {{ text: \"{text_}\", align: CENTER }}] }}\n")
-    ev = "on_long_press" if long_press else "on_click"
+    send = f"""- mqtt.publish:
+    topic: ${{base}}/cmd/trigger
+    payload: '{{"action":"{action}","source":"${{source}}/{field}"}}'
+"""
+    if long_press:
+        return hold_button(tid, text_, send)
     return f"""- button:
     id: {tid}
     styles: tile
     flex_grow: 1
     height: 100%
     widgets: [label: {{ text: "{text_}", align: CENTER }}]
-    {ev}:
-      - mqtt.publish:
-          topic: ${{base}}/cmd/trigger
-          payload: '{{"action":"{action}","source":"${{source}}/{field}"}}'
-"""
+    on_click:
+{indent(send, 6)}"""
 
 
 def key(p, field, text_, action):
@@ -322,8 +324,8 @@ def wrapped(id_, field, font="font_small"):
 
 # Hints in a ship's header: a chip shows only while its setting is on.
 HINTS = [("course_prediction", "CRS PRED"), ("hud_adv_scm", "ADV HUD"), ("hud_adv_nav", "ADV NAV"),
-         ("hud_labels", "HUD LBL"), ("ifcs_spacebrake_boost", "BRAKE BOOST"),
-         ("ifcs_g_safe_boost_off", "BOOST NO G-SAFE")]
+         ("hud_labels", "HUD LBL"), ("ifcs_spacebrake_boost", "BRK BOOST"),
+         ("ifcs_g_safe_boost_off", "NO G-SAFE")]
 CHIP = "radius: 3, pad_left: 6, pad_right: 6, pad_top: 1, pad_bottom: 1, border_width: 1"
 
 
@@ -344,16 +346,27 @@ def hints(p):
           id: {p}_opmode
           text: !lambda |-
             std::string v = x;
+            if (v == "QUANTUM_NAVIGATION") v = "QUANTUM";
             for (auto &c : v) if (c == '_') c = ' ';
             return v;
 """ + show_if(f"{p}_opmode", 'x != "none" && x != "---" && x != "INACTIVE" && !x.empty()'))
-    out = (f'- label: {{ id: {p}_opmode, text: "", hidden: true, {CHIP}, border_color: ${{c_accent}}, '
-           'text_color: ${c_text} }\n')
-    for field, text_ in HINTS:
+    chips = ""
+    for field, text_ in reversed(HINTS):
         on(f"state/{field}", show_if(f"{p}_hint_{field}", 'x == "ON"'))
-        out += (f'- label: {{ id: {p}_hint_{field}, text: "{text_}", hidden: true, {CHIP}, '
-                'border_color: ${c_frame}, text_color: ${c_muted} }\n')
-    return out
+        chips += (f'- label: {{ id: {p}_hint_{field}, text: "{text_}", hidden: true, {CHIP}, '
+                  'border_color: ${c_frame}, text_color: ${c_muted} }\n')
+    chips += (f'- label: {{ id: {p}_opmode, text: "", hidden: true, {CHIP}, border_color: ${{c_accent}}, '
+              'text_color: ${c_text} }\n')
+    # Aligned right in a box that takes the free space and clips: the mode sits next to the
+    # link status, and when the chips don't fit, the furthest are cut, never the link status.
+    return f"""- obj:
+    styles: bare
+    flex_grow: 1
+    height: SIZE_CONTENT
+    scrollable: false
+    layout: {{ type: flex, flex_flow: ROW, flex_align_main: END, flex_align_cross: CENTER, pad_column: 8 }}
+    widgets:
+{indent(chips, 4)}"""
 
 
 def header(p, name_field="veh_name", location=True, ship=False):
@@ -373,7 +386,7 @@ def header(p, name_field="veh_name", location=True, ship=False):
     if location:
         on("state/location", label(f"{p}_location", 'return x == "none" ? std::string("") : x;'))
         extra = '- label: { id: ' + p + '_location, text: "", text_color: ${c_muted} }\n'
-    extra += '- obj: { styles: bare, flex_grow: 1, height: 1 }\n' + (hints(p) if ship else "")
+    extra += hints(p) if ship else '- obj: { styles: bare, flex_grow: 1, height: 1 }\n'
     extra += ('- label: { id: ' + p + '_armistice, text: "ARMISTICE", hidden: true, bg_color: ${c_accent}, '
               'bg_opa: COVER, text_color: ${c_ink}, radius: 3, pad_left: 8, pad_right: 8, pad_top: 2, pad_bottom: 2 }\n')
     body = (text(f"{p}_name", "font_mid", "c_accent") + extra + link_dot(f"{p}_link_dot")
@@ -601,8 +614,19 @@ def quantum_page():
             + row_kv("SPEED", f"{p}_speed") + value(p, "qt_fuel", "Q FUEL", "%")
             + bar_value(p, "qt_spool", "SPOOL") + bar_value(p, "qt_calib", "CALIBRATION"))
     grid = [1, 1, 1, 2, 1, 1, 1, 1]  # the ETA and distance figures take two rows
+    # The game drops the shields during quantum travel, so this page shows the ship and the
+    # pilot instead: hull, fuel, and the vitals that matter on a long jump, hunger and thirst
+    # in large figures level with ETA and distance.
+    for f in ("hunger", "thirst"):
+        on(f"state/{f}", number(f"{p}_{f}_big", whole=True))
+        on(f"state/{f}", low_colour(f, f"{p}_{f}_big"))
+    crew = (title("SHIP AND PILOT") + bar_value(p, "hull", "HULL") + bar_value(p, "h2_fuel", "H2 FUEL")
+            + value(p, "health", "HEALTH")
+            + stats_row(big_stat("HUNGER", f"{p}_hunger_big") + big_stat("THIRST", f"{p}_thirst_big"))
+            + value(p, "oxygen", "OXYGEN", "%") + value(p, "body_temp", "BODY TEMP", "C")
+            + value(p, "heart_rate", "HEART", "BPM") + value(p, "intoxication", "DRUGS"))
     main = box(panel(jump, grow=6, veiled=ship_off(p, "jump"), slots=grid)
-               + shields_panel(p, grow=4, slots=grid), grow=7)
+               + panel(crew, grow=4, slots=grid), grow=7)
     buttons = (focus_button(p, "qt_dismissed", "FLIGHT PAGE")
                + button(p, "quantum", "QUANTUM", "v_toggle_qdrive_engagement"))
     return ("page_quantum", header(p, ship=True) + main + warn_row(p) + box(buttons, grow=2))
@@ -808,9 +832,9 @@ def drive_page():
 def foot_page():
     p = "ft"
     # Large health and oxygen: caption above value, so both fit side by side.
-    on("state/health", number(f"{p}_health_big"))
+    on("state/health", number(f"{p}_health_big", whole=True))
     alert_colour("health", f"{p}_health_big")
-    on("state/oxygen", number(f"{p}_oxygen_big", "%"))
+    on("state/oxygen", number(f"{p}_oxygen_big", "%", whole=True))
     alert_colour("oxygen", f"{p}_oxygen_big")
 
     def stat(caption, id_):
@@ -835,7 +859,7 @@ def foot_page():
 
     # The environment's own large pair: outside temperature and whether the air is breathable
     # (red when it isn't).
-    on("state/ext_temp", number(f"{p}_ext_temp_big", " C"))
+    on("state/ext_temp", number(f"{p}_ext_temp_big", " C", whole=True))
     alert_colour("ext_temp", f"{p}_ext_temp_big")
     on("state/breathable", f"""      - lvgl.label.update:
           id: {p}_air_big

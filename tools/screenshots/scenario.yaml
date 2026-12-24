@@ -147,6 +147,15 @@ scenes:
       state/vsi: none
       state/g_current: "1.0"
       state/master_mode: NAVIGATION
+      # Quantum mode with every hint on and a long name: the chips must not push the link
+      # status off the header.
+      state/veh_name: Constellation Andromeda
+      state/operator_mode: QUANTUM_NAVIGATION
+      state/hud_adv_nav: "ON"
+      state/ifcs_spacebrake_boost: "ON"
+      state/ifcs_g_safe_boost_off: "ON"
+      state/hunger: "77.6"
+      state/thirst: "85.1"
       state/qt_state: TRAVELING
       state/qt_dest: ArcCorp
       state/qt_dist: "18400000000"

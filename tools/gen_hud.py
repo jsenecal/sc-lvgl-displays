@@ -6,7 +6,7 @@ import re
 from collections import defaultdict
 from pathlib import Path
 
-from lvgl_common import LOW_LIMITS, low_colour, SCROLL_FIT, YES_NO_EXPR, clean_text, distance_text, number, power_key, choose_page_yaml, page_lock_yaml, legend_wrap, link_dot, link_hooks, link_status_paint, FACES, ann_paint, blink_yaml, face_update, flag_paint, shield_gauge, speed_text, total_update
+from lvgl_common import LOW_LIMITS, low_colour, SCROLL_FIT, YES_NO_EXPR, clean_text, distance_text, number, power_key, choose_page_yaml, page_lock_yaml, hold_button, legend_wrap, link_dot, link_hooks, link_status_paint, FACES, ann_paint, blink_yaml, face_update, flag_paint, shield_gauge, speed_text, total_update
 
 ACTIONS = defaultdict(list)   # topic -> list of YAML action blocks (6-space indented)
 ORDER = []
@@ -123,14 +123,15 @@ def tile(page, field, text, action=None, long_press=False, on_values=("ON",), am
     if action is None:
         return f"""- obj: {{ id: {tid}, styles: tile, flex_grow: 1, height: 100%, widgets: [label: {{ text: "{text}", align: CENTER }}] }}
 """
-    ev = "on_long_press" if long_press else "on_click"
+    if long_press:
+        return hold_button(tid, text, publish(action, field))
     return f"""- button:
     id: {tid}
     styles: tile
     flex_grow: 1
     height: 100%
     widgets: [label: {{ text: "{text}", align: CENTER }}]
-    {ev}:
+    on_click:
 {indent(publish(action, field), 6)}"""
 
 def tile_row(caption, tiles, extra=""):

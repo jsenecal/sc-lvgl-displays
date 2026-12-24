@@ -471,61 +471,6 @@ text_sensor:
                     if (v < 50) return theme_color(${c_warn});
                     return theme_color(${c_accent});
       - lvgl.label.update:
-          id: qj_lbl_shields
-          text: !lambda 'return x == "none" ? std::string("-") : x + "%";'
-      - if:
-          condition:
-            lambda: 'return id(shield_front).state == "none" || id(shield_front).state.empty();'
-          then:
-            - lvgl.arc.update:
-                id: qj_arc_sf
-                value: !lambda 'return parse_number<float>(x).value_or(0);'
-                indicator:
-                  arc_color: !lambda |-
-                    float v = parse_number<float>(x).value_or(0);
-                    if (v < 25) return theme_color(${c_bad});
-                    if (v < 50) return theme_color(${c_warn});
-                    return theme_color(${c_accent});
-      - if:
-          condition:
-            lambda: 'return id(shield_right).state == "none" || id(shield_right).state.empty();'
-          then:
-            - lvgl.arc.update:
-                id: qj_arc_sr
-                value: !lambda 'return parse_number<float>(x).value_or(0);'
-                indicator:
-                  arc_color: !lambda |-
-                    float v = parse_number<float>(x).value_or(0);
-                    if (v < 25) return theme_color(${c_bad});
-                    if (v < 50) return theme_color(${c_warn});
-                    return theme_color(${c_accent});
-      - if:
-          condition:
-            lambda: 'return id(shield_back).state == "none" || id(shield_back).state.empty();'
-          then:
-            - lvgl.arc.update:
-                id: qj_arc_sb
-                value: !lambda 'return parse_number<float>(x).value_or(0);'
-                indicator:
-                  arc_color: !lambda |-
-                    float v = parse_number<float>(x).value_or(0);
-                    if (v < 25) return theme_color(${c_bad});
-                    if (v < 50) return theme_color(${c_warn});
-                    return theme_color(${c_accent});
-      - if:
-          condition:
-            lambda: 'return id(shield_left).state == "none" || id(shield_left).state.empty();'
-          then:
-            - lvgl.arc.update:
-                id: qj_arc_sl
-                value: !lambda 'return parse_number<float>(x).value_or(0);'
-                indicator:
-                  arc_color: !lambda |-
-                    float v = parse_number<float>(x).value_or(0);
-                    if (v < 25) return theme_color(${c_bad});
-                    if (v < 50) return theme_color(${c_warn});
-                    return theme_color(${c_accent});
-      - lvgl.label.update:
           id: cb_lbl_shields
           text: !lambda 'return x == "none" ? std::string("-") : x + "%";'
       - if:
@@ -727,32 +672,6 @@ text_sensor:
             lambda: 'return x == "none";'
           then:
             - lvgl.arc.update:
-                id: qj_arc_sf
-                value: !lambda 'return parse_number<float>(id(shields).state).value_or(0);'
-                indicator:
-                  arc_color: !lambda |-
-                    float v = parse_number<float>(id(shields).state).value_or(0);
-                    if (v < 25) return theme_color(${c_bad});
-                    if (v < 50) return theme_color(${c_warn});
-                    return theme_color(${c_accent});
-          else:
-            - lvgl.arc.update:
-                id: qj_arc_sf
-                value: !lambda 'return parse_number<float>(x).value_or(0);'
-                indicator:
-                  arc_color: !lambda |-
-                    float v = parse_number<float>(x).value_or(0);
-                    if (v < 25) return theme_color(${c_bad});
-                    if (v < 50) return theme_color(${c_warn});
-                    return theme_color(${c_accent});
-      - lvgl.label.update:
-          id: qj_lbl_sf
-          text: !lambda 'return x == "none" ? std::string("") : std::string("F ") + x;'
-      - if:
-          condition:
-            lambda: 'return x == "none";'
-          then:
-            - lvgl.arc.update:
                 id: cb_arc_sf
                 value: !lambda 'return parse_number<float>(id(shields).state).value_or(0);'
                 indicator:
@@ -857,32 +776,6 @@ text_sensor:
                     return theme_color(${c_accent});
       - lvgl.label.update:
           id: fl_lbl_sr
-          text: !lambda 'return x == "none" ? std::string("") : std::string("R\n") + x;'
-      - if:
-          condition:
-            lambda: 'return x == "none";'
-          then:
-            - lvgl.arc.update:
-                id: qj_arc_sr
-                value: !lambda 'return parse_number<float>(id(shields).state).value_or(0);'
-                indicator:
-                  arc_color: !lambda |-
-                    float v = parse_number<float>(id(shields).state).value_or(0);
-                    if (v < 25) return theme_color(${c_bad});
-                    if (v < 50) return theme_color(${c_warn});
-                    return theme_color(${c_accent});
-          else:
-            - lvgl.arc.update:
-                id: qj_arc_sr
-                value: !lambda 'return parse_number<float>(x).value_or(0);'
-                indicator:
-                  arc_color: !lambda |-
-                    float v = parse_number<float>(x).value_or(0);
-                    if (v < 25) return theme_color(${c_bad});
-                    if (v < 50) return theme_color(${c_warn});
-                    return theme_color(${c_accent});
-      - lvgl.label.update:
-          id: qj_lbl_sr
           text: !lambda 'return x == "none" ? std::string("") : std::string("R\n") + x;'
       - if:
           condition:
@@ -999,32 +892,6 @@ text_sensor:
             lambda: 'return x == "none";'
           then:
             - lvgl.arc.update:
-                id: qj_arc_sb
-                value: !lambda 'return parse_number<float>(id(shields).state).value_or(0);'
-                indicator:
-                  arc_color: !lambda |-
-                    float v = parse_number<float>(id(shields).state).value_or(0);
-                    if (v < 25) return theme_color(${c_bad});
-                    if (v < 50) return theme_color(${c_warn});
-                    return theme_color(${c_accent});
-          else:
-            - lvgl.arc.update:
-                id: qj_arc_sb
-                value: !lambda 'return parse_number<float>(x).value_or(0);'
-                indicator:
-                  arc_color: !lambda |-
-                    float v = parse_number<float>(x).value_or(0);
-                    if (v < 25) return theme_color(${c_bad});
-                    if (v < 50) return theme_color(${c_warn});
-                    return theme_color(${c_accent});
-      - lvgl.label.update:
-          id: qj_lbl_sb
-          text: !lambda 'return x == "none" ? std::string("") : std::string("B ") + x;'
-      - if:
-          condition:
-            lambda: 'return x == "none";'
-          then:
-            - lvgl.arc.update:
                 id: cb_arc_sb
                 value: !lambda 'return parse_number<float>(id(shields).state).value_or(0);'
                 indicator:
@@ -1135,32 +1002,6 @@ text_sensor:
             lambda: 'return x == "none";'
           then:
             - lvgl.arc.update:
-                id: qj_arc_sl
-                value: !lambda 'return parse_number<float>(id(shields).state).value_or(0);'
-                indicator:
-                  arc_color: !lambda |-
-                    float v = parse_number<float>(id(shields).state).value_or(0);
-                    if (v < 25) return theme_color(${c_bad});
-                    if (v < 50) return theme_color(${c_warn});
-                    return theme_color(${c_accent});
-          else:
-            - lvgl.arc.update:
-                id: qj_arc_sl
-                value: !lambda 'return parse_number<float>(x).value_or(0);'
-                indicator:
-                  arc_color: !lambda |-
-                    float v = parse_number<float>(x).value_or(0);
-                    if (v < 25) return theme_color(${c_bad});
-                    if (v < 50) return theme_color(${c_warn});
-                    return theme_color(${c_accent});
-      - lvgl.label.update:
-          id: qj_lbl_sl
-          text: !lambda 'return x == "none" ? std::string("") : std::string("L\n") + x;'
-      - if:
-          condition:
-            lambda: 'return x == "none";'
-          then:
-            - lvgl.arc.update:
                 id: cb_arc_sl
                 value: !lambda 'return parse_number<float>(id(shields).state).value_or(0);'
                 indicator:
@@ -1256,16 +1097,6 @@ text_sensor:
       - lvgl.bar.update:
           id: qj_bar_hull
           value: !lambda 'return parse_number<float>(x).value_or(0);'
-      - lvgl.label.update:
-          id: qj_hull
-          text: !lambda |-
-            if (x == "none") return std::string("-");
-            std::string v = x;
-            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
-              while (v.back() == '0') v.pop_back();
-              if (v.back() == '.') v.pop_back();
-            }
-            return v + " %";
       - lvgl.bar.update:
           id: cb_bar_hull
           value: !lambda 'return parse_number<float>(x).value_or(0);'
@@ -1322,6 +1153,16 @@ text_sensor:
             }
             return v;
       - lvgl.label.update:
+          id: qj_health
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v;
+      - lvgl.label.update:
           id: cb_health
           text: !lambda |-
             if (x == "none") return std::string("-");
@@ -1355,6 +1196,8 @@ text_sensor:
           id: ft_health_big
           text: !lambda |-
             if (x == "none") return std::string("-");
+            auto n = parse_number<float>(x);
+            if (n.has_value()) return to_string((int) roundf(*n));
             std::string v = x;
             if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
               while (v.back() == '0') v.pop_back();
@@ -1369,6 +1212,12 @@ text_sensor:
       - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: fl_health
+          text_color: !lambda |-
+            if (x == "warning") return theme_color(${c_warn});
+            if (x == "danger" || x == "critical") return theme_color(${c_bad});
+            return theme_color(${c_text});
+      - lvgl.label.update:
+          id: qj_health
           text_color: !lambda |-
             if (x == "warning") return theme_color(${c_warn});
             if (x == "danger" || x == "critical") return theme_color(${c_bad});
@@ -1414,6 +1263,16 @@ text_sensor:
             }
             return v + " %";
       - lvgl.label.update:
+          id: qj_oxygen
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v + " %";
+      - lvgl.label.update:
           id: mn_oxygen
           text: !lambda |-
             if (x == "none") return std::string("-");
@@ -1437,6 +1296,8 @@ text_sensor:
           id: ft_oxygen_big
           text: !lambda |-
             if (x == "none") return std::string("-");
+            auto n = parse_number<float>(x);
+            if (n.has_value()) return to_string((int) roundf(*n)) + "%";
             std::string v = x;
             if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
               while (v.back() == '0') v.pop_back();
@@ -1451,6 +1312,12 @@ text_sensor:
       - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: fl_oxygen
+          text_color: !lambda |-
+            if (x == "warning") return theme_color(${c_warn});
+            if (x == "danger" || x == "critical") return theme_color(${c_bad});
+            return theme_color(${c_text});
+      - lvgl.label.update:
+          id: qj_oxygen
           text_color: !lambda |-
             if (x == "warning") return theme_color(${c_warn});
             if (x == "danger" || x == "critical") return theme_color(${c_bad});
@@ -1481,6 +1348,16 @@ text_sensor:
       - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: fl_body_temp
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v + " C";
+      - lvgl.label.update:
+          id: qj_body_temp
           text: !lambda |-
             if (x == "none") return std::string("-");
             std::string v = x;
@@ -1532,6 +1409,12 @@ text_sensor:
             if (x == "danger" || x == "critical") return theme_color(${c_bad});
             return theme_color(${c_text});
       - lvgl.label.update:
+          id: qj_body_temp
+          text_color: !lambda |-
+            if (x == "warning") return theme_color(${c_warn});
+            if (x == "danger" || x == "critical") return theme_color(${c_bad});
+            return theme_color(${c_text});
+      - lvgl.label.update:
           id: mn_body_temp
           text_color: !lambda |-
             if (x == "warning") return theme_color(${c_warn});
@@ -1557,6 +1440,16 @@ text_sensor:
       - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: fl_heart_rate
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v + " BPM";
+      - lvgl.label.update:
+          id: qj_heart_rate
           text: !lambda |-
             if (x == "none") return std::string("-");
             std::string v = x;
@@ -1613,6 +1506,26 @@ text_sensor:
             return v;
       - lvgl.label.update:
           id: fl_hunger
+          text_color: !lambda |-
+            auto v = parse_number<float>(x);
+            if (!v.has_value()) return theme_color(${c_text});
+            if (*v <= 15) return theme_color(${c_bad});
+            if (*v <= 30) return theme_color(${c_warn});
+            return theme_color(${c_text});
+      - lvgl.label.update:
+          id: qj_hunger_big
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            auto n = parse_number<float>(x);
+            if (n.has_value()) return to_string((int) roundf(*n));
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v;
+      - lvgl.label.update:
+          id: qj_hunger_big
           text_color: !lambda |-
             auto v = parse_number<float>(x);
             if (!v.has_value()) return theme_color(${c_text});
@@ -1698,6 +1611,26 @@ text_sensor:
             if (*v <= 30) return theme_color(${c_warn});
             return theme_color(${c_text});
       - lvgl.label.update:
+          id: qj_thirst_big
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            auto n = parse_number<float>(x);
+            if (n.has_value()) return to_string((int) roundf(*n));
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v;
+      - lvgl.label.update:
+          id: qj_thirst_big
+          text_color: !lambda |-
+            auto v = parse_number<float>(x);
+            if (!v.has_value()) return theme_color(${c_text});
+            if (*v <= 15) return theme_color(${c_bad});
+            if (*v <= 30) return theme_color(${c_warn});
+            return theme_color(${c_text});
+      - lvgl.label.update:
           id: mn_thirst
           text: !lambda |-
             if (x == "none") return std::string("-");
@@ -1759,6 +1692,16 @@ text_sensor:
       - lambda: 'id(last_rx) = millis();'
       - lvgl.label.update:
           id: fl_intoxication
+          text: !lambda |-
+            if (x == "none") return std::string("-");
+            std::string v = x;
+            if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
+              while (v.back() == '0') v.pop_back();
+              if (v.back() == '.') v.pop_back();
+            }
+            return v;
+      - lvgl.label.update:
+          id: qj_intoxication
           text: !lambda |-
             if (x == "none") return std::string("-");
             std::string v = x;
@@ -2213,9 +2156,6 @@ text_sensor:
                       id: fl_veil_shields_txt
                       text: "SHIELDS OFFLINE"
                   - lvgl.label.update:
-                      id: qj_veil_shields_txt
-                      text: "SHIELDS OFFLINE"
-                  - lvgl.label.update:
                       id: cb_veil_shields_txt
                       text: "SHIELDS OFFLINE"
                   - lvgl.label.update:
@@ -2228,9 +2168,6 @@ text_sensor:
                       id: fl_veil_shields
                       opa: 0%
                   - lvgl.widget.update:
-                      id: qj_veil_shields
-                      opa: 0%
-                  - lvgl.widget.update:
                       id: cb_veil_shields
                       opa: 0%
                   - lvgl.widget.update:
@@ -2240,7 +2177,6 @@ text_sensor:
                       id: dr_veil_shields
                       opa: 0%
                   - lvgl.widget.show: fl_veil_shields
-                  - lvgl.widget.show: qj_veil_shields
                   - lvgl.widget.show: cb_veil_shields
                   - lvgl.widget.show: mn_veil_shields
                   - lvgl.widget.show: dr_veil_shields
@@ -2253,9 +2189,6 @@ text_sensor:
                   - lambda: 'id(veil_lifting_pwr_shields) = true;'
                   - lvgl.label.update:
                       id: fl_veil_shields_txt
-                      text: "POWERING UP"
-                  - lvgl.label.update:
-                      id: qj_veil_shields_txt
                       text: "POWERING UP"
                   - lvgl.label.update:
                       id: cb_veil_shields_txt
@@ -2275,15 +2208,11 @@ text_sensor:
                         - lvgl.animation.stop: veil_up_pwr_shields
                         - lambda: 'id(veil_on_pwr_shields) = false; id(veil_lifting_pwr_shields) = false;'
                         - lvgl.widget.hide: fl_veil_shields
-                        - lvgl.widget.hide: qj_veil_shields
                         - lvgl.widget.hide: cb_veil_shields
                         - lvgl.widget.hide: mn_veil_shields
                         - lvgl.widget.hide: dr_veil_shields
                         - lvgl.widget.update:
                             id: fl_veil_shields
-                            opa: 100%
-                        - lvgl.widget.update:
-                            id: qj_veil_shields
                             opa: 100%
                         - lvgl.widget.update:
                             id: cb_veil_shields
@@ -2296,9 +2225,6 @@ text_sensor:
                             opa: 100%
                         - lvgl.label.update:
                             id: fl_veil_shields_txt
-                            text: "SHIELDS OFFLINE"
-                        - lvgl.label.update:
-                            id: qj_veil_shields_txt
                             text: "SHIELDS OFFLINE"
                         - lvgl.label.update:
                             id: cb_veil_shields_txt
@@ -2705,6 +2631,7 @@ text_sensor:
           id: fl_opmode
           text: !lambda |-
             std::string v = x;
+            if (v == "QUANTUM_NAVIGATION") v = "QUANTUM";
             for (auto &c : v) if (c == '_') c = ' ';
             return v;
       - if:
@@ -2718,6 +2645,7 @@ text_sensor:
           id: qj_opmode
           text: !lambda |-
             std::string v = x;
+            if (v == "QUANTUM_NAVIGATION") v = "QUANTUM";
             for (auto &c : v) if (c == '_') c = ' ';
             return v;
       - if:
@@ -2731,6 +2659,7 @@ text_sensor:
           id: cb_opmode
           text: !lambda |-
             std::string v = x;
+            if (v == "QUANTUM_NAVIGATION") v = "QUANTUM";
             for (auto &c : v) if (c == '_') c = ' ';
             return v;
       - if:
@@ -2744,6 +2673,7 @@ text_sensor:
           id: mn_opmode
           text: !lambda |-
             std::string v = x;
+            if (v == "QUANTUM_NAVIGATION") v = "QUANTUM";
             for (auto &c : v) if (c == '_') c = ' ';
             return v;
       - if:
@@ -2756,140 +2686,38 @@ text_sensor:
       - script.execute: choose_page
 
   - platform: mqtt_subscribe
-    id: course_prediction
-    topic: ${base}/state/course_prediction
+    id: ifcs_g_safe_boost_off
+    topic: ${base}/state/ifcs_g_safe_boost_off
     on_value:
       - lambda: 'id(last_rx) = millis();'
       - if:
           condition:
             lambda: 'return x == "ON";'
           then:
-            - lvgl.widget.show: fl_hint_course_prediction
+            - lvgl.widget.show: fl_hint_ifcs_g_safe_boost_off
           else:
-            - lvgl.widget.hide: fl_hint_course_prediction
+            - lvgl.widget.hide: fl_hint_ifcs_g_safe_boost_off
       - if:
           condition:
             lambda: 'return x == "ON";'
           then:
-            - lvgl.widget.show: qj_hint_course_prediction
+            - lvgl.widget.show: qj_hint_ifcs_g_safe_boost_off
           else:
-            - lvgl.widget.hide: qj_hint_course_prediction
+            - lvgl.widget.hide: qj_hint_ifcs_g_safe_boost_off
       - if:
           condition:
             lambda: 'return x == "ON";'
           then:
-            - lvgl.widget.show: cb_hint_course_prediction
+            - lvgl.widget.show: cb_hint_ifcs_g_safe_boost_off
           else:
-            - lvgl.widget.hide: cb_hint_course_prediction
+            - lvgl.widget.hide: cb_hint_ifcs_g_safe_boost_off
       - if:
           condition:
             lambda: 'return x == "ON";'
           then:
-            - lvgl.widget.show: mn_hint_course_prediction
+            - lvgl.widget.show: mn_hint_ifcs_g_safe_boost_off
           else:
-            - lvgl.widget.hide: mn_hint_course_prediction
-
-  - platform: mqtt_subscribe
-    id: hud_adv_scm
-    topic: ${base}/state/hud_adv_scm
-    on_value:
-      - lambda: 'id(last_rx) = millis();'
-      - if:
-          condition:
-            lambda: 'return x == "ON";'
-          then:
-            - lvgl.widget.show: fl_hint_hud_adv_scm
-          else:
-            - lvgl.widget.hide: fl_hint_hud_adv_scm
-      - if:
-          condition:
-            lambda: 'return x == "ON";'
-          then:
-            - lvgl.widget.show: qj_hint_hud_adv_scm
-          else:
-            - lvgl.widget.hide: qj_hint_hud_adv_scm
-      - if:
-          condition:
-            lambda: 'return x == "ON";'
-          then:
-            - lvgl.widget.show: cb_hint_hud_adv_scm
-          else:
-            - lvgl.widget.hide: cb_hint_hud_adv_scm
-      - if:
-          condition:
-            lambda: 'return x == "ON";'
-          then:
-            - lvgl.widget.show: mn_hint_hud_adv_scm
-          else:
-            - lvgl.widget.hide: mn_hint_hud_adv_scm
-
-  - platform: mqtt_subscribe
-    id: hud_adv_nav
-    topic: ${base}/state/hud_adv_nav
-    on_value:
-      - lambda: 'id(last_rx) = millis();'
-      - if:
-          condition:
-            lambda: 'return x == "ON";'
-          then:
-            - lvgl.widget.show: fl_hint_hud_adv_nav
-          else:
-            - lvgl.widget.hide: fl_hint_hud_adv_nav
-      - if:
-          condition:
-            lambda: 'return x == "ON";'
-          then:
-            - lvgl.widget.show: qj_hint_hud_adv_nav
-          else:
-            - lvgl.widget.hide: qj_hint_hud_adv_nav
-      - if:
-          condition:
-            lambda: 'return x == "ON";'
-          then:
-            - lvgl.widget.show: cb_hint_hud_adv_nav
-          else:
-            - lvgl.widget.hide: cb_hint_hud_adv_nav
-      - if:
-          condition:
-            lambda: 'return x == "ON";'
-          then:
-            - lvgl.widget.show: mn_hint_hud_adv_nav
-          else:
-            - lvgl.widget.hide: mn_hint_hud_adv_nav
-
-  - platform: mqtt_subscribe
-    id: hud_labels
-    topic: ${base}/state/hud_labels
-    on_value:
-      - lambda: 'id(last_rx) = millis();'
-      - if:
-          condition:
-            lambda: 'return x == "ON";'
-          then:
-            - lvgl.widget.show: fl_hint_hud_labels
-          else:
-            - lvgl.widget.hide: fl_hint_hud_labels
-      - if:
-          condition:
-            lambda: 'return x == "ON";'
-          then:
-            - lvgl.widget.show: qj_hint_hud_labels
-          else:
-            - lvgl.widget.hide: qj_hint_hud_labels
-      - if:
-          condition:
-            lambda: 'return x == "ON";'
-          then:
-            - lvgl.widget.show: cb_hint_hud_labels
-          else:
-            - lvgl.widget.hide: cb_hint_hud_labels
-      - if:
-          condition:
-            lambda: 'return x == "ON";'
-          then:
-            - lvgl.widget.show: mn_hint_hud_labels
-          else:
-            - lvgl.widget.hide: mn_hint_hud_labels
+            - lvgl.widget.hide: mn_hint_ifcs_g_safe_boost_off
 
   - platform: mqtt_subscribe
     id: ifcs_spacebrake_boost
@@ -2926,38 +2754,140 @@ text_sensor:
             - lvgl.widget.hide: mn_hint_ifcs_spacebrake_boost
 
   - platform: mqtt_subscribe
-    id: ifcs_g_safe_boost_off
-    topic: ${base}/state/ifcs_g_safe_boost_off
+    id: hud_labels
+    topic: ${base}/state/hud_labels
     on_value:
       - lambda: 'id(last_rx) = millis();'
       - if:
           condition:
             lambda: 'return x == "ON";'
           then:
-            - lvgl.widget.show: fl_hint_ifcs_g_safe_boost_off
+            - lvgl.widget.show: fl_hint_hud_labels
           else:
-            - lvgl.widget.hide: fl_hint_ifcs_g_safe_boost_off
+            - lvgl.widget.hide: fl_hint_hud_labels
       - if:
           condition:
             lambda: 'return x == "ON";'
           then:
-            - lvgl.widget.show: qj_hint_ifcs_g_safe_boost_off
+            - lvgl.widget.show: qj_hint_hud_labels
           else:
-            - lvgl.widget.hide: qj_hint_ifcs_g_safe_boost_off
+            - lvgl.widget.hide: qj_hint_hud_labels
       - if:
           condition:
             lambda: 'return x == "ON";'
           then:
-            - lvgl.widget.show: cb_hint_ifcs_g_safe_boost_off
+            - lvgl.widget.show: cb_hint_hud_labels
           else:
-            - lvgl.widget.hide: cb_hint_ifcs_g_safe_boost_off
+            - lvgl.widget.hide: cb_hint_hud_labels
       - if:
           condition:
             lambda: 'return x == "ON";'
           then:
-            - lvgl.widget.show: mn_hint_ifcs_g_safe_boost_off
+            - lvgl.widget.show: mn_hint_hud_labels
           else:
-            - lvgl.widget.hide: mn_hint_ifcs_g_safe_boost_off
+            - lvgl.widget.hide: mn_hint_hud_labels
+
+  - platform: mqtt_subscribe
+    id: hud_adv_nav
+    topic: ${base}/state/hud_adv_nav
+    on_value:
+      - lambda: 'id(last_rx) = millis();'
+      - if:
+          condition:
+            lambda: 'return x == "ON";'
+          then:
+            - lvgl.widget.show: fl_hint_hud_adv_nav
+          else:
+            - lvgl.widget.hide: fl_hint_hud_adv_nav
+      - if:
+          condition:
+            lambda: 'return x == "ON";'
+          then:
+            - lvgl.widget.show: qj_hint_hud_adv_nav
+          else:
+            - lvgl.widget.hide: qj_hint_hud_adv_nav
+      - if:
+          condition:
+            lambda: 'return x == "ON";'
+          then:
+            - lvgl.widget.show: cb_hint_hud_adv_nav
+          else:
+            - lvgl.widget.hide: cb_hint_hud_adv_nav
+      - if:
+          condition:
+            lambda: 'return x == "ON";'
+          then:
+            - lvgl.widget.show: mn_hint_hud_adv_nav
+          else:
+            - lvgl.widget.hide: mn_hint_hud_adv_nav
+
+  - platform: mqtt_subscribe
+    id: hud_adv_scm
+    topic: ${base}/state/hud_adv_scm
+    on_value:
+      - lambda: 'id(last_rx) = millis();'
+      - if:
+          condition:
+            lambda: 'return x == "ON";'
+          then:
+            - lvgl.widget.show: fl_hint_hud_adv_scm
+          else:
+            - lvgl.widget.hide: fl_hint_hud_adv_scm
+      - if:
+          condition:
+            lambda: 'return x == "ON";'
+          then:
+            - lvgl.widget.show: qj_hint_hud_adv_scm
+          else:
+            - lvgl.widget.hide: qj_hint_hud_adv_scm
+      - if:
+          condition:
+            lambda: 'return x == "ON";'
+          then:
+            - lvgl.widget.show: cb_hint_hud_adv_scm
+          else:
+            - lvgl.widget.hide: cb_hint_hud_adv_scm
+      - if:
+          condition:
+            lambda: 'return x == "ON";'
+          then:
+            - lvgl.widget.show: mn_hint_hud_adv_scm
+          else:
+            - lvgl.widget.hide: mn_hint_hud_adv_scm
+
+  - platform: mqtt_subscribe
+    id: course_prediction
+    topic: ${base}/state/course_prediction
+    on_value:
+      - lambda: 'id(last_rx) = millis();'
+      - if:
+          condition:
+            lambda: 'return x == "ON";'
+          then:
+            - lvgl.widget.show: fl_hint_course_prediction
+          else:
+            - lvgl.widget.hide: fl_hint_course_prediction
+      - if:
+          condition:
+            lambda: 'return x == "ON";'
+          then:
+            - lvgl.widget.show: qj_hint_course_prediction
+          else:
+            - lvgl.widget.hide: qj_hint_course_prediction
+      - if:
+          condition:
+            lambda: 'return x == "ON";'
+          then:
+            - lvgl.widget.show: cb_hint_course_prediction
+          else:
+            - lvgl.widget.hide: cb_hint_course_prediction
+      - if:
+          condition:
+            lambda: 'return x == "ON";'
+          then:
+            - lvgl.widget.show: mn_hint_course_prediction
+          else:
+            - lvgl.widget.hide: mn_hint_course_prediction
 
   - platform: mqtt_subscribe
     id: ann_pwr
@@ -3887,6 +3817,18 @@ text_sensor:
             - script.execute: combat_hold
 
   - platform: mqtt_subscribe
+    id: h2_fuel
+    topic: ${base}/state/h2_fuel
+    on_value:
+      - lambda: 'id(last_rx) = millis();'
+      - lvgl.bar.update:
+          id: qj_bar_h2_fuel
+          value: !lambda 'return parse_number<float>(x).value_or(0);'
+      - lvgl.bar.update:
+          id: dr_bar_h2_fuel
+          value: !lambda 'return parse_number<float>(x).value_or(0);'
+
+  - platform: mqtt_subscribe
     id: wpn_preset_name
     topic: ${base}/state/wpn_preset_name
     on_value:
@@ -4041,15 +3983,6 @@ text_sensor:
             return theme_color(${c_muted});
 
   - platform: mqtt_subscribe
-    id: h2_fuel
-    topic: ${base}/state/h2_fuel
-    on_value:
-      - lambda: 'id(last_rx) = millis();'
-      - lvgl.bar.update:
-          id: dr_bar_h2_fuel
-          value: !lambda 'return parse_number<float>(x).value_or(0);'
-
-  - platform: mqtt_subscribe
     id: location_system
     topic: ${base}/state/location_system
     on_value:
@@ -4136,6 +4069,8 @@ text_sensor:
           id: ft_ext_temp_big
           text: !lambda |-
             if (x == "none") return std::string("-");
+            auto n = parse_number<float>(x);
+            if (n.has_value()) return to_string((int) roundf(*n)) + " C";
             std::string v = x;
             if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {
               while (v.back() == '0') v.pop_back();
@@ -4599,8 +4534,6 @@ lvgl:
       widgets:
       - id: fl_veil_shields
         opa: { from: 0%, to: 100% }
-      - id: qj_veil_shields
-        opa: { from: 0%, to: 100% }
       - id: cb_veil_shields
         opa: { from: 0%, to: 100% }
       - id: mn_veil_shields
@@ -4612,8 +4545,6 @@ lvgl:
       timing: ease_in
       widgets:
       - id: fl_veil_shields
-        opa: { from: 100%, to: 0% }
-      - id: qj_veil_shields
         opa: { from: 100%, to: 0% }
       - id: cb_veil_shields
         opa: { from: 100%, to: 0% }
@@ -4628,15 +4559,11 @@ lvgl:
             then:
               - lambda: 'id(veil_on_pwr_shields) = false; id(veil_lifting_pwr_shields) = false;'
               - lvgl.widget.hide: fl_veil_shields
-              - lvgl.widget.hide: qj_veil_shields
               - lvgl.widget.hide: cb_veil_shields
               - lvgl.widget.hide: mn_veil_shields
               - lvgl.widget.hide: dr_veil_shields
               - lvgl.widget.update:
                   id: fl_veil_shields
-                  opa: 100%
-              - lvgl.widget.update:
-                  id: qj_veil_shields
                   opa: 100%
               - lvgl.widget.update:
                   id: cb_veil_shields
@@ -4649,9 +4576,6 @@ lvgl:
                   opa: 100%
               - lvgl.label.update:
                   id: fl_veil_shields_txt
-                  text: "SHIELDS OFFLINE"
-              - lvgl.label.update:
-                  id: qj_veil_shields_txt
                   text: "SHIELDS OFFLINE"
               - lvgl.label.update:
                   id: cb_veil_shields_txt
@@ -4932,14 +4856,20 @@ lvgl:
                   widgets:
                   - label: { id: fl_name, text: "-", text_font: "${font_mid}", text_color: "${c_accent}" }
                   - label: { id: fl_location, text: "", text_color: "${c_muted}" }
-                  - obj: { styles: bare, flex_grow: 1, height: 1 }
-                  - label: { id: fl_opmode, text: "", hidden: true, radius: 3, pad_left: 6, pad_right: 6, pad_top: 1, pad_bottom: 1, border_width: 1, border_color: "${c_accent}", text_color: "${c_text}" }
-                  - label: { id: fl_hint_course_prediction, text: "CRS PRED", hidden: true, radius: 3, pad_left: 6, pad_right: 6, pad_top: 1, pad_bottom: 1, border_width: 1, border_color: "${c_frame}", text_color: "${c_muted}" }
-                  - label: { id: fl_hint_hud_adv_scm, text: "ADV HUD", hidden: true, radius: 3, pad_left: 6, pad_right: 6, pad_top: 1, pad_bottom: 1, border_width: 1, border_color: "${c_frame}", text_color: "${c_muted}" }
-                  - label: { id: fl_hint_hud_adv_nav, text: "ADV NAV", hidden: true, radius: 3, pad_left: 6, pad_right: 6, pad_top: 1, pad_bottom: 1, border_width: 1, border_color: "${c_frame}", text_color: "${c_muted}" }
-                  - label: { id: fl_hint_hud_labels, text: "HUD LBL", hidden: true, radius: 3, pad_left: 6, pad_right: 6, pad_top: 1, pad_bottom: 1, border_width: 1, border_color: "${c_frame}", text_color: "${c_muted}" }
-                  - label: { id: fl_hint_ifcs_spacebrake_boost, text: "BRAKE BOOST", hidden: true, radius: 3, pad_left: 6, pad_right: 6, pad_top: 1, pad_bottom: 1, border_width: 1, border_color: "${c_frame}", text_color: "${c_muted}" }
-                  - label: { id: fl_hint_ifcs_g_safe_boost_off, text: "BOOST NO G-SAFE", hidden: true, radius: 3, pad_left: 6, pad_right: 6, pad_top: 1, pad_bottom: 1, border_width: 1, border_color: "${c_frame}", text_color: "${c_muted}" }
+                  - obj:
+                      styles: bare
+                      flex_grow: 1
+                      height: SIZE_CONTENT
+                      scrollable: false
+                      layout: { type: flex, flex_flow: ROW, flex_align_main: END, flex_align_cross: CENTER, pad_column: 8 }
+                      widgets:
+                      - label: { id: fl_hint_ifcs_g_safe_boost_off, text: "NO G-SAFE", hidden: true, radius: 3, pad_left: 6, pad_right: 6, pad_top: 1, pad_bottom: 1, border_width: 1, border_color: "${c_frame}", text_color: "${c_muted}" }
+                      - label: { id: fl_hint_ifcs_spacebrake_boost, text: "BRK BOOST", hidden: true, radius: 3, pad_left: 6, pad_right: 6, pad_top: 1, pad_bottom: 1, border_width: 1, border_color: "${c_frame}", text_color: "${c_muted}" }
+                      - label: { id: fl_hint_hud_labels, text: "HUD LBL", hidden: true, radius: 3, pad_left: 6, pad_right: 6, pad_top: 1, pad_bottom: 1, border_width: 1, border_color: "${c_frame}", text_color: "${c_muted}" }
+                      - label: { id: fl_hint_hud_adv_nav, text: "ADV NAV", hidden: true, radius: 3, pad_left: 6, pad_right: 6, pad_top: 1, pad_bottom: 1, border_width: 1, border_color: "${c_frame}", text_color: "${c_muted}" }
+                      - label: { id: fl_hint_hud_adv_scm, text: "ADV HUD", hidden: true, radius: 3, pad_left: 6, pad_right: 6, pad_top: 1, pad_bottom: 1, border_width: 1, border_color: "${c_frame}", text_color: "${c_muted}" }
+                      - label: { id: fl_hint_course_prediction, text: "CRS PRED", hidden: true, radius: 3, pad_left: 6, pad_right: 6, pad_top: 1, pad_bottom: 1, border_width: 1, border_color: "${c_frame}", text_color: "${c_muted}" }
+                      - label: { id: fl_opmode, text: "", hidden: true, radius: 3, pad_left: 6, pad_right: 6, pad_top: 1, pad_bottom: 1, border_width: 1, border_color: "${c_accent}", text_color: "${c_text}" }
                   - label: { id: fl_armistice, text: "ARMISTICE", hidden: true, bg_color: "${c_accent}", bg_opa: COVER, text_color: "${c_ink}", radius: 3, pad_left: 8, pad_right: 8, pad_top: 2, pad_bottom: 2 }
                   - obj: { id: fl_link_dot, width: 10, height: 10, radius: 5, pad_all: 0, border_width: 0, bg_opa: COVER, bg_color: "${c_warn}", scrollable: false }
                   - label: { id: fl_status, text: "BRIDGE OFFLINE", text_font: "${font_small}", text_color: "${c_warn}" }
@@ -5530,11 +5460,37 @@ lvgl:
                       styles: tile
                       flex_grow: 1
                       height: 100%
-                      widgets: [label: { text: "CORE", align: CENTER }]
+                      widgets:
+                        - bar:
+                            id: fl_tile_ifcs_core_fill
+                            align: CENTER
+                            width: 100%
+                            height: 100%
+                            min_value: 0
+                            max_value: 100
+                            value: 0
+                            bg_opa: TRANSP
+                            radius: 0
+                            clickable: false
+                            indicator: { bg_color: "${c_text}", bg_opa: 45%, radius: 0 }
+                        - label: { text: "CORE", align: CENTER }
+                      on_press:
+                        - lambda: |-
+                            lv_obj_t *f = id(fl_tile_ifcs_core_fill);
+                            lv_obj_set_style_anim_duration(f, ${hold_ms}, LV_PART_MAIN);
+                            lv_bar_set_value(f, 100, LV_ANIM_ON);
+                      on_release:
+                        - lambda: |-
+                            lv_obj_t *f = id(fl_tile_ifcs_core_fill);
+                            lv_obj_set_style_anim_duration(f, 150, LV_PART_MAIN);
+                            lv_bar_set_value(f, 0, LV_ANIM_ON);
                       on_long_press:
                         - mqtt.publish:
                             topic: ${base}/cmd/trigger
                             payload: '{"action":"v_ifcs_core_toggle","source":"${source}/ifcs_core"}'
+                        - lvgl.widget.update: { id: fl_tile_ifcs_core, border_width: 3 }
+                        - delay: 250ms
+                        - lvgl.widget.update: { id: fl_tile_ifcs_core, border_width: 1 }
                   - button:
                       id: fl_tile_ifcs_stability
                       styles: tile
@@ -5621,11 +5577,37 @@ lvgl:
                       bg_color: ${c_panel}
                       border_color: ${c_key}
                       text_color: ${c_text}
-                      widgets: [label: { text: "PWR ALL", align: CENTER }]
+                      widgets:
+                        - bar:
+                            id: fl_key_pwr_all_fill
+                            align: CENTER
+                            width: 100%
+                            height: 100%
+                            min_value: 0
+                            max_value: 100
+                            value: 0
+                            bg_opa: TRANSP
+                            radius: 0
+                            clickable: false
+                            indicator: { bg_color: "${c_text}", bg_opa: 45%, radius: 0 }
+                        - label: { text: "PWR ALL", align: CENTER }
+                      on_press:
+                        - lambda: |-
+                            lv_obj_t *f = id(fl_key_pwr_all_fill);
+                            lv_obj_set_style_anim_duration(f, ${hold_ms}, LV_PART_MAIN);
+                            lv_bar_set_value(f, 100, LV_ANIM_ON);
+                      on_release:
+                        - lambda: |-
+                            lv_obj_t *f = id(fl_key_pwr_all_fill);
+                            lv_obj_set_style_anim_duration(f, 150, LV_PART_MAIN);
+                            lv_bar_set_value(f, 0, LV_ANIM_ON);
                       on_long_press:
                         - mqtt.publish:
                             topic: ${base}/cmd/trigger
                             payload: '{"action":"v_power_toggle","source":"${source}/pwr_all"}'
+                        - lvgl.widget.update: { id: fl_key_pwr_all, border_width: 3 }
+                        - delay: 250ms
+                        - lvgl.widget.update: { id: fl_key_pwr_all, border_width: 1 }
                   - button:
                       id: fl_tile_pwr_engines
                       styles: tile
@@ -5882,14 +5864,20 @@ lvgl:
                   widgets:
                   - label: { id: qj_name, text: "-", text_font: "${font_mid}", text_color: "${c_accent}" }
                   - label: { id: qj_location, text: "", text_color: "${c_muted}" }
-                  - obj: { styles: bare, flex_grow: 1, height: 1 }
-                  - label: { id: qj_opmode, text: "", hidden: true, radius: 3, pad_left: 6, pad_right: 6, pad_top: 1, pad_bottom: 1, border_width: 1, border_color: "${c_accent}", text_color: "${c_text}" }
-                  - label: { id: qj_hint_course_prediction, text: "CRS PRED", hidden: true, radius: 3, pad_left: 6, pad_right: 6, pad_top: 1, pad_bottom: 1, border_width: 1, border_color: "${c_frame}", text_color: "${c_muted}" }
-                  - label: { id: qj_hint_hud_adv_scm, text: "ADV HUD", hidden: true, radius: 3, pad_left: 6, pad_right: 6, pad_top: 1, pad_bottom: 1, border_width: 1, border_color: "${c_frame}", text_color: "${c_muted}" }
-                  - label: { id: qj_hint_hud_adv_nav, text: "ADV NAV", hidden: true, radius: 3, pad_left: 6, pad_right: 6, pad_top: 1, pad_bottom: 1, border_width: 1, border_color: "${c_frame}", text_color: "${c_muted}" }
-                  - label: { id: qj_hint_hud_labels, text: "HUD LBL", hidden: true, radius: 3, pad_left: 6, pad_right: 6, pad_top: 1, pad_bottom: 1, border_width: 1, border_color: "${c_frame}", text_color: "${c_muted}" }
-                  - label: { id: qj_hint_ifcs_spacebrake_boost, text: "BRAKE BOOST", hidden: true, radius: 3, pad_left: 6, pad_right: 6, pad_top: 1, pad_bottom: 1, border_width: 1, border_color: "${c_frame}", text_color: "${c_muted}" }
-                  - label: { id: qj_hint_ifcs_g_safe_boost_off, text: "BOOST NO G-SAFE", hidden: true, radius: 3, pad_left: 6, pad_right: 6, pad_top: 1, pad_bottom: 1, border_width: 1, border_color: "${c_frame}", text_color: "${c_muted}" }
+                  - obj:
+                      styles: bare
+                      flex_grow: 1
+                      height: SIZE_CONTENT
+                      scrollable: false
+                      layout: { type: flex, flex_flow: ROW, flex_align_main: END, flex_align_cross: CENTER, pad_column: 8 }
+                      widgets:
+                      - label: { id: qj_hint_ifcs_g_safe_boost_off, text: "NO G-SAFE", hidden: true, radius: 3, pad_left: 6, pad_right: 6, pad_top: 1, pad_bottom: 1, border_width: 1, border_color: "${c_frame}", text_color: "${c_muted}" }
+                      - label: { id: qj_hint_ifcs_spacebrake_boost, text: "BRK BOOST", hidden: true, radius: 3, pad_left: 6, pad_right: 6, pad_top: 1, pad_bottom: 1, border_width: 1, border_color: "${c_frame}", text_color: "${c_muted}" }
+                      - label: { id: qj_hint_hud_labels, text: "HUD LBL", hidden: true, radius: 3, pad_left: 6, pad_right: 6, pad_top: 1, pad_bottom: 1, border_width: 1, border_color: "${c_frame}", text_color: "${c_muted}" }
+                      - label: { id: qj_hint_hud_adv_nav, text: "ADV NAV", hidden: true, radius: 3, pad_left: 6, pad_right: 6, pad_top: 1, pad_bottom: 1, border_width: 1, border_color: "${c_frame}", text_color: "${c_muted}" }
+                      - label: { id: qj_hint_hud_adv_scm, text: "ADV HUD", hidden: true, radius: 3, pad_left: 6, pad_right: 6, pad_top: 1, pad_bottom: 1, border_width: 1, border_color: "${c_frame}", text_color: "${c_muted}" }
+                      - label: { id: qj_hint_course_prediction, text: "CRS PRED", hidden: true, radius: 3, pad_left: 6, pad_right: 6, pad_top: 1, pad_bottom: 1, border_width: 1, border_color: "${c_frame}", text_color: "${c_muted}" }
+                      - label: { id: qj_opmode, text: "", hidden: true, radius: 3, pad_left: 6, pad_right: 6, pad_top: 1, pad_bottom: 1, border_width: 1, border_color: "${c_accent}", text_color: "${c_text}" }
                   - label: { id: qj_armistice, text: "ARMISTICE", hidden: true, bg_color: "${c_accent}", bg_opa: COVER, text_color: "${c_ink}", radius: 3, pad_left: 8, pad_right: 8, pad_top: 2, pad_bottom: 2 }
                   - obj: { id: qj_link_dot, width: 10, height: 10, radius: 5, pad_all: 0, border_width: 0, bg_opa: COVER, bg_color: "${c_warn}", scrollable: false }
                   - label: { id: qj_status, text: "BRIDGE OFFLINE", text_font: "${font_small}", text_color: "${c_warn}" }
@@ -6062,139 +6050,14 @@ lvgl:
                           width: 100%
                           height: 100%
                           scrollable: false
-                          layout: { type: flex, flex_flow: COLUMN, flex_align_main: START, flex_align_cross: CENTER, pad_row: 0 }
+                          layout: { type: flex, flex_flow: COLUMN, flex_align_main: START, flex_align_cross: START, pad_row: 0 }
                           widgets:
-                          - obj:
-                              styles: bare
-                              width: 100%
-                              flex_grow: 8
-                              scrollable: false
-                              layout: { type: flex, flex_flow: COLUMN, flex_align_main: CENTER, flex_align_cross: CENTER }
-                              widgets:
-                              - obj:
-                                  width: 100%
-                                  height: ${arc_size}
-                                  bg_opa: TRANSP
-                                  border_width: 0
-                                  pad_all: 0
-                                  scrollable: false
-                                  widgets:
-                                  - obj:
-                                      width: ${arc_size}
-                                      height: ${arc_size}
-                                      align: CENTER
-                                      bg_opa: TRANSP
-                                      border_width: 0
-                                      pad_all: 0
-                                      scrollable: false
-                                      widgets:
-                                      - arc:
-                                          id: qj_arc_sf
-                                          align: CENTER
-                                          width: 100%
-                                          height: 100%
-                                          rotation: 227
-                                          start_angle: 0
-                                          end_angle: 86
-                                          min_value: 0
-                                          max_value: 100
-                                          value: 0
-                                          adjustable: false
-                                          clickable: false
-                                          bg_opa: TRANSP
-                                          arc_width: 16
-                                          arc_color: ${c_dim}
-                                          arc_rounded: false
-                                          indicator:
-                                            arc_width: 16
-                                            arc_color: ${c_accent}
-                                            arc_rounded: false
-                                          knob:
-                                            bg_opa: TRANSP
-                                            pad_all: 0
-                                      - arc:
-                                          id: qj_arc_sr
-                                          align: CENTER
-                                          width: 100%
-                                          height: 100%
-                                          rotation: 317
-                                          start_angle: 0
-                                          end_angle: 86
-                                          min_value: 0
-                                          max_value: 100
-                                          value: 0
-                                          adjustable: false
-                                          clickable: false
-                                          bg_opa: TRANSP
-                                          arc_width: 16
-                                          arc_color: ${c_dim}
-                                          arc_rounded: false
-                                          indicator:
-                                            arc_width: 16
-                                            arc_color: ${c_accent}
-                                            arc_rounded: false
-                                          knob:
-                                            bg_opa: TRANSP
-                                            pad_all: 0
-                                      - arc:
-                                          id: qj_arc_sb
-                                          align: CENTER
-                                          width: 100%
-                                          height: 100%
-                                          rotation: 47
-                                          start_angle: 0
-                                          end_angle: 86
-                                          min_value: 0
-                                          max_value: 100
-                                          value: 0
-                                          adjustable: false
-                                          clickable: false
-                                          bg_opa: TRANSP
-                                          arc_width: 16
-                                          arc_color: ${c_dim}
-                                          arc_rounded: false
-                                          indicator:
-                                            arc_width: 16
-                                            arc_color: ${c_accent}
-                                            arc_rounded: false
-                                          knob:
-                                            bg_opa: TRANSP
-                                            pad_all: 0
-                                      - arc:
-                                          id: qj_arc_sl
-                                          align: CENTER
-                                          width: 100%
-                                          height: 100%
-                                          rotation: 137
-                                          start_angle: 0
-                                          end_angle: 86
-                                          min_value: 0
-                                          max_value: 100
-                                          value: 0
-                                          adjustable: false
-                                          clickable: false
-                                          bg_opa: TRANSP
-                                          arc_width: 16
-                                          arc_color: ${c_dim}
-                                          arc_rounded: false
-                                          indicator:
-                                            arc_width: 16
-                                            arc_color: ${c_accent}
-                                            arc_rounded: false
-                                          knob:
-                                            bg_opa: TRANSP
-                                            pad_all: 0
-                                      - label: { id: qj_lbl_shields, align: CENTER, text: "-", text_font: "${font_mid}", text_color: "${c_text}" }
-                                      - label: { id: qj_lbl_sf, align: TOP_MID, y: 24, text: "F -", text_color: "${c_text}" }
-                                      - label: { id: qj_lbl_sb, align: BOTTOM_MID, y: -24, text: "B -", text_color: "${c_text}" }
-                                  - label: { id: qj_lbl_sl, align: LEFT_MID, text: "L\n-", text_align: CENTER, text_color: "${c_text}" }
-                                  - label: { id: qj_lbl_sr, align: RIGHT_MID, text: "R\n-", text_align: CENTER, text_color: "${c_text}" }
                           - obj:
                               styles: bare
                               width: 100%
                               flex_grow: 1
                               scrollable: false
-                              layout: { type: flex, flex_flow: COLUMN, flex_align_main: CENTER, flex_align_cross: CENTER }
+                              layout: { type: flex, flex_flow: COLUMN, flex_align_main: CENTER, flex_align_cross: START }
                               widgets:
                               - obj:
                                   styles: bare
@@ -6205,23 +6068,135 @@ lvgl:
                                   widgets:
                                   - label: { text: "HULL", text_color: "${c_muted}" }
                                   - bar: { id: qj_bar_hull, flex_grow: 1, height: 8, min_value: 0, max_value: 100, value: 0, radius: 2, bg_color: "${c_dim}", bg_opa: COVER, indicator: { bg_color: "${c_accent}", radius: 2 } }
-                                  - label: { id: qj_hull, text: "-", text_color: "${c_text}" }
-                      - obj:
-                          id: qj_veil_shields
-                          hidden: true
-                          align: TOP_LEFT
-                          width: 100%
-                          height: 100%
-                          radius: 6
-                          bg_color: ${c_bg}
-                          bg_opa: 85%
-                          border_color: ${c_frame}
-                          border_width: 1
-                          pad_all: 0
-                          scrollable: false
-                          widgets:
-                          - label: { id: qj_veil_shields_txt, text: "SHIELDS OFFLINE", align: CENTER, width: 90%, long_mode: WRAP, text_align: CENTER, text_font: "${font_mid}", text_color: "${c_muted}" }
-                      - label: { text: "SHIELDS", text_color: "${c_accent}", floating: true, align: TOP_LEFT, x: 10, y: "${legend_y}", pad_left: 6, pad_right: 6, pad_top: 0, pad_bottom: 0, bg_opa: COVER, bg_color: "${c_bg}", bg_grad_color: "${c_panel}", bg_grad_dir: VER, bg_main_stop: 128, bg_grad_stop: 128 }
+                          - obj:
+                              styles: bare
+                              width: 100%
+                              flex_grow: 1
+                              scrollable: false
+                              layout: { type: flex, flex_flow: COLUMN, flex_align_main: CENTER, flex_align_cross: START }
+                              widgets:
+                              - obj:
+                                  styles: bare
+                                  width: 100%
+                                  height: SIZE_CONTENT
+                                  scrollable: false
+                                  layout: { type: flex, flex_flow: ROW, flex_align_cross: CENTER, pad_column: 10 }
+                                  widgets:
+                                  - label: { text: "H2 FUEL", text_color: "${c_muted}" }
+                                  - bar: { id: qj_bar_h2_fuel, flex_grow: 1, height: 8, min_value: 0, max_value: 100, value: 0, radius: 2, bg_color: "${c_dim}", bg_opa: COVER, indicator: { bg_color: "${c_accent}", radius: 2 } }
+                          - obj:
+                              styles: bare
+                              width: 100%
+                              flex_grow: 1
+                              scrollable: false
+                              layout: { type: flex, flex_flow: COLUMN, flex_align_main: CENTER, flex_align_cross: START }
+                              widgets:
+                              - obj:
+                                  styles: bare
+                                  width: 100%
+                                  height: SIZE_CONTENT
+                                  scrollable: false
+                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, pad_column: 10 }
+                                  widgets:
+                                  - label: { text: "HEALTH", text_color: "${c_muted}" }
+                                  - label: { id: qj_health, text: "-", text_color: "${c_text}" }
+                          - obj:
+                              styles: bare
+                              width: 100%
+                              flex_grow: 2
+                              scrollable: false
+                              layout: { type: flex, flex_flow: COLUMN, flex_align_main: CENTER, flex_align_cross: START }
+                              widgets:
+                              - obj:
+                                  styles: bare
+                                  width: 100%
+                                  height: SIZE_CONTENT
+                                  scrollable: false
+                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_AROUND }
+                                  widgets:
+                                  - obj:
+                                      styles: bare
+                                      width: SIZE_CONTENT
+                                      height: SIZE_CONTENT
+                                      scrollable: false
+                                      layout: { type: flex, flex_flow: COLUMN, flex_align_cross: CENTER, pad_row: 0 }
+                                      widgets:
+                                      - label: { text: "HUNGER", text_font: "${font_small}", text_color: "${c_muted}" }
+                                      - label: { id: qj_hunger_big, text: "-", text_font: "${font_big}", text_color: "${c_accent}" }
+                                  - obj:
+                                      styles: bare
+                                      width: SIZE_CONTENT
+                                      height: SIZE_CONTENT
+                                      scrollable: false
+                                      layout: { type: flex, flex_flow: COLUMN, flex_align_cross: CENTER, pad_row: 0 }
+                                      widgets:
+                                      - label: { text: "THIRST", text_font: "${font_small}", text_color: "${c_muted}" }
+                                      - label: { id: qj_thirst_big, text: "-", text_font: "${font_big}", text_color: "${c_accent}" }
+                          - obj:
+                              styles: bare
+                              width: 100%
+                              flex_grow: 1
+                              scrollable: false
+                              layout: { type: flex, flex_flow: COLUMN, flex_align_main: CENTER, flex_align_cross: START }
+                              widgets:
+                              - obj:
+                                  styles: bare
+                                  width: 100%
+                                  height: SIZE_CONTENT
+                                  scrollable: false
+                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, pad_column: 10 }
+                                  widgets:
+                                  - label: { text: "OXYGEN", text_color: "${c_muted}" }
+                                  - label: { id: qj_oxygen, text: "-", text_color: "${c_text}" }
+                          - obj:
+                              styles: bare
+                              width: 100%
+                              flex_grow: 1
+                              scrollable: false
+                              layout: { type: flex, flex_flow: COLUMN, flex_align_main: CENTER, flex_align_cross: START }
+                              widgets:
+                              - obj:
+                                  styles: bare
+                                  width: 100%
+                                  height: SIZE_CONTENT
+                                  scrollable: false
+                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, pad_column: 10 }
+                                  widgets:
+                                  - label: { text: "BODY TEMP", text_color: "${c_muted}" }
+                                  - label: { id: qj_body_temp, text: "-", text_color: "${c_text}" }
+                          - obj:
+                              styles: bare
+                              width: 100%
+                              flex_grow: 1
+                              scrollable: false
+                              layout: { type: flex, flex_flow: COLUMN, flex_align_main: CENTER, flex_align_cross: START }
+                              widgets:
+                              - obj:
+                                  styles: bare
+                                  width: 100%
+                                  height: SIZE_CONTENT
+                                  scrollable: false
+                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, pad_column: 10 }
+                                  widgets:
+                                  - label: { text: "HEART", text_color: "${c_muted}" }
+                                  - label: { id: qj_heart_rate, text: "-", text_color: "${c_text}" }
+                          - obj:
+                              styles: bare
+                              width: 100%
+                              flex_grow: 1
+                              scrollable: false
+                              layout: { type: flex, flex_flow: COLUMN, flex_align_main: CENTER, flex_align_cross: START }
+                              widgets:
+                              - obj:
+                                  styles: bare
+                                  width: 100%
+                                  height: SIZE_CONTENT
+                                  scrollable: false
+                                  layout: { type: flex, flex_flow: ROW, flex_align_main: SPACE_BETWEEN, pad_column: 10 }
+                                  widgets:
+                                  - label: { text: "DRUGS", text_color: "${c_muted}" }
+                                  - label: { id: qj_intoxication, text: "-", text_color: "${c_text}" }
+                      - label: { text: "SHIP AND PILOT", text_color: "${c_accent}", floating: true, align: TOP_LEFT, x: 10, y: "${legend_y}", pad_left: 6, pad_right: 6, pad_top: 0, pad_bottom: 0, bg_opa: COVER, bg_color: "${c_bg}", bg_grad_color: "${c_panel}", bg_grad_dir: VER, bg_main_stop: 128, bg_grad_stop: 128 }
               - obj:
                   styles: bare
                   width: 100%
@@ -6357,14 +6332,20 @@ lvgl:
                   widgets:
                   - label: { id: cb_name, text: "-", text_font: "${font_mid}", text_color: "${c_accent}" }
                   - label: { id: cb_location, text: "", text_color: "${c_muted}" }
-                  - obj: { styles: bare, flex_grow: 1, height: 1 }
-                  - label: { id: cb_opmode, text: "", hidden: true, radius: 3, pad_left: 6, pad_right: 6, pad_top: 1, pad_bottom: 1, border_width: 1, border_color: "${c_accent}", text_color: "${c_text}" }
-                  - label: { id: cb_hint_course_prediction, text: "CRS PRED", hidden: true, radius: 3, pad_left: 6, pad_right: 6, pad_top: 1, pad_bottom: 1, border_width: 1, border_color: "${c_frame}", text_color: "${c_muted}" }
-                  - label: { id: cb_hint_hud_adv_scm, text: "ADV HUD", hidden: true, radius: 3, pad_left: 6, pad_right: 6, pad_top: 1, pad_bottom: 1, border_width: 1, border_color: "${c_frame}", text_color: "${c_muted}" }
-                  - label: { id: cb_hint_hud_adv_nav, text: "ADV NAV", hidden: true, radius: 3, pad_left: 6, pad_right: 6, pad_top: 1, pad_bottom: 1, border_width: 1, border_color: "${c_frame}", text_color: "${c_muted}" }
-                  - label: { id: cb_hint_hud_labels, text: "HUD LBL", hidden: true, radius: 3, pad_left: 6, pad_right: 6, pad_top: 1, pad_bottom: 1, border_width: 1, border_color: "${c_frame}", text_color: "${c_muted}" }
-                  - label: { id: cb_hint_ifcs_spacebrake_boost, text: "BRAKE BOOST", hidden: true, radius: 3, pad_left: 6, pad_right: 6, pad_top: 1, pad_bottom: 1, border_width: 1, border_color: "${c_frame}", text_color: "${c_muted}" }
-                  - label: { id: cb_hint_ifcs_g_safe_boost_off, text: "BOOST NO G-SAFE", hidden: true, radius: 3, pad_left: 6, pad_right: 6, pad_top: 1, pad_bottom: 1, border_width: 1, border_color: "${c_frame}", text_color: "${c_muted}" }
+                  - obj:
+                      styles: bare
+                      flex_grow: 1
+                      height: SIZE_CONTENT
+                      scrollable: false
+                      layout: { type: flex, flex_flow: ROW, flex_align_main: END, flex_align_cross: CENTER, pad_column: 8 }
+                      widgets:
+                      - label: { id: cb_hint_ifcs_g_safe_boost_off, text: "NO G-SAFE", hidden: true, radius: 3, pad_left: 6, pad_right: 6, pad_top: 1, pad_bottom: 1, border_width: 1, border_color: "${c_frame}", text_color: "${c_muted}" }
+                      - label: { id: cb_hint_ifcs_spacebrake_boost, text: "BRK BOOST", hidden: true, radius: 3, pad_left: 6, pad_right: 6, pad_top: 1, pad_bottom: 1, border_width: 1, border_color: "${c_frame}", text_color: "${c_muted}" }
+                      - label: { id: cb_hint_hud_labels, text: "HUD LBL", hidden: true, radius: 3, pad_left: 6, pad_right: 6, pad_top: 1, pad_bottom: 1, border_width: 1, border_color: "${c_frame}", text_color: "${c_muted}" }
+                      - label: { id: cb_hint_hud_adv_nav, text: "ADV NAV", hidden: true, radius: 3, pad_left: 6, pad_right: 6, pad_top: 1, pad_bottom: 1, border_width: 1, border_color: "${c_frame}", text_color: "${c_muted}" }
+                      - label: { id: cb_hint_hud_adv_scm, text: "ADV HUD", hidden: true, radius: 3, pad_left: 6, pad_right: 6, pad_top: 1, pad_bottom: 1, border_width: 1, border_color: "${c_frame}", text_color: "${c_muted}" }
+                      - label: { id: cb_hint_course_prediction, text: "CRS PRED", hidden: true, radius: 3, pad_left: 6, pad_right: 6, pad_top: 1, pad_bottom: 1, border_width: 1, border_color: "${c_frame}", text_color: "${c_muted}" }
+                      - label: { id: cb_opmode, text: "", hidden: true, radius: 3, pad_left: 6, pad_right: 6, pad_top: 1, pad_bottom: 1, border_width: 1, border_color: "${c_accent}", text_color: "${c_text}" }
                   - label: { id: cb_armistice, text: "ARMISTICE", hidden: true, bg_color: "${c_accent}", bg_opa: COVER, text_color: "${c_ink}", radius: 3, pad_left: 8, pad_right: 8, pad_top: 2, pad_bottom: 2 }
                   - obj: { id: cb_link_dot, width: 10, height: 10, radius: 5, pad_all: 0, border_width: 0, bg_opa: COVER, bg_color: "${c_warn}", scrollable: false }
                   - label: { id: cb_status, text: "BRIDGE OFFLINE", text_font: "${font_small}", text_color: "${c_warn}" }
@@ -6767,11 +6748,37 @@ lvgl:
                       bg_color: ${c_panel}
                       border_color: ${c_key}
                       text_color: ${c_text}
-                      widgets: [label: { text: "PWR ALL", align: CENTER }]
+                      widgets:
+                        - bar:
+                            id: cb_key_pwr_all_fill
+                            align: CENTER
+                            width: 100%
+                            height: 100%
+                            min_value: 0
+                            max_value: 100
+                            value: 0
+                            bg_opa: TRANSP
+                            radius: 0
+                            clickable: false
+                            indicator: { bg_color: "${c_text}", bg_opa: 45%, radius: 0 }
+                        - label: { text: "PWR ALL", align: CENTER }
+                      on_press:
+                        - lambda: |-
+                            lv_obj_t *f = id(cb_key_pwr_all_fill);
+                            lv_obj_set_style_anim_duration(f, ${hold_ms}, LV_PART_MAIN);
+                            lv_bar_set_value(f, 100, LV_ANIM_ON);
+                      on_release:
+                        - lambda: |-
+                            lv_obj_t *f = id(cb_key_pwr_all_fill);
+                            lv_obj_set_style_anim_duration(f, 150, LV_PART_MAIN);
+                            lv_bar_set_value(f, 0, LV_ANIM_ON);
                       on_long_press:
                         - mqtt.publish:
                             topic: ${base}/cmd/trigger
                             payload: '{"action":"v_power_toggle","source":"${source}/pwr_all"}'
+                        - lvgl.widget.update: { id: cb_key_pwr_all, border_width: 3 }
+                        - delay: 250ms
+                        - lvgl.widget.update: { id: cb_key_pwr_all, border_width: 1 }
                   - button:
                       id: cb_tile_pwr_engines
                       styles: tile
@@ -6968,14 +6975,20 @@ lvgl:
                   widgets:
                   - label: { id: mn_name, text: "-", text_font: "${font_mid}", text_color: "${c_accent}" }
                   - label: { id: mn_location, text: "", text_color: "${c_muted}" }
-                  - obj: { styles: bare, flex_grow: 1, height: 1 }
-                  - label: { id: mn_opmode, text: "", hidden: true, radius: 3, pad_left: 6, pad_right: 6, pad_top: 1, pad_bottom: 1, border_width: 1, border_color: "${c_accent}", text_color: "${c_text}" }
-                  - label: { id: mn_hint_course_prediction, text: "CRS PRED", hidden: true, radius: 3, pad_left: 6, pad_right: 6, pad_top: 1, pad_bottom: 1, border_width: 1, border_color: "${c_frame}", text_color: "${c_muted}" }
-                  - label: { id: mn_hint_hud_adv_scm, text: "ADV HUD", hidden: true, radius: 3, pad_left: 6, pad_right: 6, pad_top: 1, pad_bottom: 1, border_width: 1, border_color: "${c_frame}", text_color: "${c_muted}" }
-                  - label: { id: mn_hint_hud_adv_nav, text: "ADV NAV", hidden: true, radius: 3, pad_left: 6, pad_right: 6, pad_top: 1, pad_bottom: 1, border_width: 1, border_color: "${c_frame}", text_color: "${c_muted}" }
-                  - label: { id: mn_hint_hud_labels, text: "HUD LBL", hidden: true, radius: 3, pad_left: 6, pad_right: 6, pad_top: 1, pad_bottom: 1, border_width: 1, border_color: "${c_frame}", text_color: "${c_muted}" }
-                  - label: { id: mn_hint_ifcs_spacebrake_boost, text: "BRAKE BOOST", hidden: true, radius: 3, pad_left: 6, pad_right: 6, pad_top: 1, pad_bottom: 1, border_width: 1, border_color: "${c_frame}", text_color: "${c_muted}" }
-                  - label: { id: mn_hint_ifcs_g_safe_boost_off, text: "BOOST NO G-SAFE", hidden: true, radius: 3, pad_left: 6, pad_right: 6, pad_top: 1, pad_bottom: 1, border_width: 1, border_color: "${c_frame}", text_color: "${c_muted}" }
+                  - obj:
+                      styles: bare
+                      flex_grow: 1
+                      height: SIZE_CONTENT
+                      scrollable: false
+                      layout: { type: flex, flex_flow: ROW, flex_align_main: END, flex_align_cross: CENTER, pad_column: 8 }
+                      widgets:
+                      - label: { id: mn_hint_ifcs_g_safe_boost_off, text: "NO G-SAFE", hidden: true, radius: 3, pad_left: 6, pad_right: 6, pad_top: 1, pad_bottom: 1, border_width: 1, border_color: "${c_frame}", text_color: "${c_muted}" }
+                      - label: { id: mn_hint_ifcs_spacebrake_boost, text: "BRK BOOST", hidden: true, radius: 3, pad_left: 6, pad_right: 6, pad_top: 1, pad_bottom: 1, border_width: 1, border_color: "${c_frame}", text_color: "${c_muted}" }
+                      - label: { id: mn_hint_hud_labels, text: "HUD LBL", hidden: true, radius: 3, pad_left: 6, pad_right: 6, pad_top: 1, pad_bottom: 1, border_width: 1, border_color: "${c_frame}", text_color: "${c_muted}" }
+                      - label: { id: mn_hint_hud_adv_nav, text: "ADV NAV", hidden: true, radius: 3, pad_left: 6, pad_right: 6, pad_top: 1, pad_bottom: 1, border_width: 1, border_color: "${c_frame}", text_color: "${c_muted}" }
+                      - label: { id: mn_hint_hud_adv_scm, text: "ADV HUD", hidden: true, radius: 3, pad_left: 6, pad_right: 6, pad_top: 1, pad_bottom: 1, border_width: 1, border_color: "${c_frame}", text_color: "${c_muted}" }
+                      - label: { id: mn_hint_course_prediction, text: "CRS PRED", hidden: true, radius: 3, pad_left: 6, pad_right: 6, pad_top: 1, pad_bottom: 1, border_width: 1, border_color: "${c_frame}", text_color: "${c_muted}" }
+                      - label: { id: mn_opmode, text: "", hidden: true, radius: 3, pad_left: 6, pad_right: 6, pad_top: 1, pad_bottom: 1, border_width: 1, border_color: "${c_accent}", text_color: "${c_text}" }
                   - label: { id: mn_armistice, text: "ARMISTICE", hidden: true, bg_color: "${c_accent}", bg_opa: COVER, text_color: "${c_ink}", radius: 3, pad_left: 8, pad_right: 8, pad_top: 2, pad_bottom: 2 }
                   - obj: { id: mn_link_dot, width: 10, height: 10, radius: 5, pad_all: 0, border_width: 0, bg_opa: COVER, bg_color: "${c_warn}", scrollable: false }
                   - label: { id: mn_status, text: "BRIDGE OFFLINE", text_font: "${font_small}", text_color: "${c_warn}" }
@@ -7435,11 +7448,37 @@ lvgl:
                       bg_color: ${c_panel}
                       border_color: ${c_key}
                       text_color: ${c_text}
-                      widgets: [label: { text: "PWR ALL", align: CENTER }]
+                      widgets:
+                        - bar:
+                            id: mn_key_pwr_all_fill
+                            align: CENTER
+                            width: 100%
+                            height: 100%
+                            min_value: 0
+                            max_value: 100
+                            value: 0
+                            bg_opa: TRANSP
+                            radius: 0
+                            clickable: false
+                            indicator: { bg_color: "${c_text}", bg_opa: 45%, radius: 0 }
+                        - label: { text: "PWR ALL", align: CENTER }
+                      on_press:
+                        - lambda: |-
+                            lv_obj_t *f = id(mn_key_pwr_all_fill);
+                            lv_obj_set_style_anim_duration(f, ${hold_ms}, LV_PART_MAIN);
+                            lv_bar_set_value(f, 100, LV_ANIM_ON);
+                      on_release:
+                        - lambda: |-
+                            lv_obj_t *f = id(mn_key_pwr_all_fill);
+                            lv_obj_set_style_anim_duration(f, 150, LV_PART_MAIN);
+                            lv_bar_set_value(f, 0, LV_ANIM_ON);
                       on_long_press:
                         - mqtt.publish:
                             topic: ${base}/cmd/trigger
                             payload: '{"action":"v_power_toggle","source":"${source}/pwr_all"}'
+                        - lvgl.widget.update: { id: mn_key_pwr_all, border_width: 3 }
+                        - delay: 250ms
+                        - lvgl.widget.update: { id: mn_key_pwr_all, border_width: 1 }
                   - button:
                       id: mn_tile_pwr_engines
                       styles: tile
@@ -8159,11 +8198,37 @@ lvgl:
                       bg_color: ${c_panel}
                       border_color: ${c_key}
                       text_color: ${c_text}
-                      widgets: [label: { text: "PWR ALL", align: CENTER }]
+                      widgets:
+                        - bar:
+                            id: dr_key_pwr_all_fill
+                            align: CENTER
+                            width: 100%
+                            height: 100%
+                            min_value: 0
+                            max_value: 100
+                            value: 0
+                            bg_opa: TRANSP
+                            radius: 0
+                            clickable: false
+                            indicator: { bg_color: "${c_text}", bg_opa: 45%, radius: 0 }
+                        - label: { text: "PWR ALL", align: CENTER }
+                      on_press:
+                        - lambda: |-
+                            lv_obj_t *f = id(dr_key_pwr_all_fill);
+                            lv_obj_set_style_anim_duration(f, ${hold_ms}, LV_PART_MAIN);
+                            lv_bar_set_value(f, 100, LV_ANIM_ON);
+                      on_release:
+                        - lambda: |-
+                            lv_obj_t *f = id(dr_key_pwr_all_fill);
+                            lv_obj_set_style_anim_duration(f, 150, LV_PART_MAIN);
+                            lv_bar_set_value(f, 0, LV_ANIM_ON);
                       on_long_press:
                         - mqtt.publish:
                             topic: ${base}/cmd/trigger
                             payload: '{"action":"v_power_toggle","source":"${source}/pwr_all"}'
+                        - lvgl.widget.update: { id: dr_key_pwr_all, border_width: 3 }
+                        - delay: 250ms
+                        - lvgl.widget.update: { id: dr_key_pwr_all, border_width: 1 }
                   - button:
                       id: dr_tile_pwr_engines
                       styles: tile

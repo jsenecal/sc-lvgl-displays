@@ -2,6 +2,7 @@
 substitutions:
   base: sc                     # SCB_MQTT_BASE_TOPIC of the bridge
   source: ${name}              # `source` prefix of each command, logged by the bridge
+  hold_ms: "800"               # long press (PWR ALL, IFCS CORE): the time to hold, in ms
   # Colours: design E, amber on warm black. Amber fill means on, an outline off or normal,
   # orange a caution, red only a major warning.
   c_bg: "0x0A0907"       # page

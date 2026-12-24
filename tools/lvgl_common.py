@@ -605,14 +605,18 @@ def link_dot(dot_id):
 
 # ---- value formatting, shared by every screen -------------------------------------------------
 
-def number(label_id, suffix=""):
+def number(label_id, suffix="", whole=False):
     """lvgl.label.update showing a value without a zero decimal part (100.0 -> 100, 1.00 -> 1,
-    36.5 stays), followed by `suffix`; "none" shows as "-". Text values pass through."""
+    36.5 stays), followed by `suffix`; "none" shows as "-". Text values pass through.
+    whole: round to a whole number (large figures)."""
     tail = f' + "{suffix}"' if suffix else ""
+    rounding = """
+            auto n = parse_number<float>(x);
+            if (n.has_value()) return to_string((int) roundf(*n))""" + tail + ";" if whole else ""
     return f"""      - lvgl.label.update:
           id: {label_id}
           text: !lambda |-
-            if (x == "none") return std::string("-");
+            if (x == "none") return std::string("-");{rounding}
             std::string v = x;
             if (v.find('.') != std::string::npos && v.find_first_not_of("-0123456789.") == std::string::npos) {{
               while (v.back() == '0') v.pop_back();
@@ -682,21 +686,65 @@ def distance_text(label_id):
 SCROLL_FIT = ", flex_grow: 1, width: 10, long_mode: SCROLL_CIRCULAR, text_align: RIGHT"
 
 
+# Long press: the button fills while held, over the board's long-press time (hold_ms in
+# common/base.yaml, which the boards give LVGL), sends when full, pulses its border, and drains
+# on release. Letting go early sends nothing.
+def hold_fill(btn_id):
+    """The fill, a bar under the label (list it before the label)."""
+    return f"""- bar:
+    id: {btn_id}_fill
+    align: CENTER
+    width: 100%
+    height: 100%
+    min_value: 0
+    max_value: 100
+    value: 0
+    bg_opa: TRANSP
+    radius: 0
+    clickable: false
+    indicator: {{ bg_color: ${{c_text}}, bg_opa: 45%, radius: 0 }}
+"""
+
+
+def hold_events(btn_id, send):
+    """on_press, on_release and on_long_press of a hold button; `send` is the action list
+    (unindented) run when the fill completes."""
+    return f"""on_press:
+  - lambda: |-
+      lv_obj_t *f = id({btn_id}_fill);
+      lv_obj_set_style_anim_duration(f, ${{hold_ms}}, LV_PART_MAIN);
+      lv_bar_set_value(f, 100, LV_ANIM_ON);
+on_release:
+  - lambda: |-
+      lv_obj_t *f = id({btn_id}_fill);
+      lv_obj_set_style_anim_duration(f, 150, LV_PART_MAIN);
+      lv_bar_set_value(f, 0, LV_ANIM_ON);
+on_long_press:
+{indent_(send, 2)}  - lvgl.widget.update: {{ id: {btn_id}, border_width: 3 }}
+  - delay: 250ms
+  - lvgl.widget.update: {{ id: {btn_id}, border_width: 1 }}
+"""
+
+
+def hold_button(btn_id, text_, send, styles="tile", extra=""):
+    """A tile-sized button sending `send` after a long press, with the fill."""
+    label = f'- label: {{ text: "{text_}", align: CENTER }}\n'
+    return f"""- button:
+    id: {btn_id}
+    styles: {styles}
+    flex_grow: 1
+    height: 100%
+{extra}    widgets:
+{indent_(hold_fill(btn_id) + label, 6)}{indent_(hold_events(btn_id, send), 4)}"""
+
+
 def power_key(key_id, text_, action, source):
     """A tile-sized key that only sends its action on a long press and shows no state. For PWR
     ALL: players use it to power everything up, and its telemetry state reads off while single
     systems are on, which looked wrong as a lit/unlit tile."""
-    return f"""- button:
-    id: {key_id}
-    styles: tile
-    flex_grow: 1
-    height: 100%
-    bg_color: ${{c_panel}}
-    border_color: ${{c_key}}
-    text_color: ${{c_text}}
-    widgets: [label: {{ text: "{text_}", align: CENTER }}]
-    on_long_press:
-      - mqtt.publish:
-          topic: ${{base}}/cmd/trigger
-          payload: '{{"action":"{action}","source":"${{source}}/{source}"}}'
+    send = f"""- mqtt.publish:
+    topic: ${{base}}/cmd/trigger
+    payload: '{{"action":"{action}","source":"${{source}}/{source}"}}'
 """
+    extra = "    bg_color: ${c_panel}\n    border_color: ${c_key}\n    text_color: ${c_text}\n"
+    return hold_button(key_id, text_, send, extra=extra)

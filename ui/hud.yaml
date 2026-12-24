@@ -4007,11 +4007,37 @@ lvgl:
                         styles: tile
                         flex_grow: 1
                         height: 100%
-                        widgets: [label: { text: "CORE", align: CENTER }]
+                        widgets:
+                          - bar:
+                              id: fl_tile_ifcs_core_fill
+                              align: CENTER
+                              width: 100%
+                              height: 100%
+                              min_value: 0
+                              max_value: 100
+                              value: 0
+                              bg_opa: TRANSP
+                              radius: 0
+                              clickable: false
+                              indicator: { bg_color: "${c_text}", bg_opa: 45%, radius: 0 }
+                          - label: { text: "CORE", align: CENTER }
+                        on_press:
+                          - lambda: |-
+                              lv_obj_t *f = id(fl_tile_ifcs_core_fill);
+                              lv_obj_set_style_anim_duration(f, ${hold_ms}, LV_PART_MAIN);
+                              lv_bar_set_value(f, 100, LV_ANIM_ON);
+                        on_release:
+                          - lambda: |-
+                              lv_obj_t *f = id(fl_tile_ifcs_core_fill);
+                              lv_obj_set_style_anim_duration(f, 150, LV_PART_MAIN);
+                              lv_bar_set_value(f, 0, LV_ANIM_ON);
                         on_long_press:
                           - mqtt.publish:
                               topic: ${base}/cmd/trigger
                               payload: '{"action":"v_ifcs_core_toggle","source":"${source}/ifcs_core"}'
+                          - lvgl.widget.update: { id: fl_tile_ifcs_core, border_width: 3 }
+                          - delay: 250ms
+                          - lvgl.widget.update: { id: fl_tile_ifcs_core, border_width: 1 }
                     - button:
                         id: fl_tile_ifcs_stability
                         styles: tile
@@ -4128,11 +4154,37 @@ lvgl:
                         bg_color: ${c_panel}
                         border_color: ${c_key}
                         text_color: ${c_text}
-                        widgets: [label: { text: "PWR ALL", align: CENTER }]
+                        widgets:
+                          - bar:
+                              id: fl_key_pwr_all_fill
+                              align: CENTER
+                              width: 100%
+                              height: 100%
+                              min_value: 0
+                              max_value: 100
+                              value: 0
+                              bg_opa: TRANSP
+                              radius: 0
+                              clickable: false
+                              indicator: { bg_color: "${c_text}", bg_opa: 45%, radius: 0 }
+                          - label: { text: "PWR ALL", align: CENTER }
+                        on_press:
+                          - lambda: |-
+                              lv_obj_t *f = id(fl_key_pwr_all_fill);
+                              lv_obj_set_style_anim_duration(f, ${hold_ms}, LV_PART_MAIN);
+                              lv_bar_set_value(f, 100, LV_ANIM_ON);
+                        on_release:
+                          - lambda: |-
+                              lv_obj_t *f = id(fl_key_pwr_all_fill);
+                              lv_obj_set_style_anim_duration(f, 150, LV_PART_MAIN);
+                              lv_bar_set_value(f, 0, LV_ANIM_ON);
                         on_long_press:
                           - mqtt.publish:
                               topic: ${base}/cmd/trigger
                               payload: '{"action":"v_power_toggle","source":"${source}/pwr_all"}'
+                          - lvgl.widget.update: { id: fl_key_pwr_all, border_width: 3 }
+                          - delay: 250ms
+                          - lvgl.widget.update: { id: fl_key_pwr_all, border_width: 1 }
                     - button:
                         id: fl_tile_pwr_engines
                         styles: tile
@@ -4687,11 +4739,37 @@ lvgl:
                         bg_color: ${c_panel}
                         border_color: ${c_key}
                         text_color: ${c_text}
-                        widgets: [label: { text: "PWR ALL", align: CENTER }]
+                        widgets:
+                          - bar:
+                              id: dr_key_pwr_all_fill
+                              align: CENTER
+                              width: 100%
+                              height: 100%
+                              min_value: 0
+                              max_value: 100
+                              value: 0
+                              bg_opa: TRANSP
+                              radius: 0
+                              clickable: false
+                              indicator: { bg_color: "${c_text}", bg_opa: 45%, radius: 0 }
+                          - label: { text: "PWR ALL", align: CENTER }
+                        on_press:
+                          - lambda: |-
+                              lv_obj_t *f = id(dr_key_pwr_all_fill);
+                              lv_obj_set_style_anim_duration(f, ${hold_ms}, LV_PART_MAIN);
+                              lv_bar_set_value(f, 100, LV_ANIM_ON);
+                        on_release:
+                          - lambda: |-
+                              lv_obj_t *f = id(dr_key_pwr_all_fill);
+                              lv_obj_set_style_anim_duration(f, 150, LV_PART_MAIN);
+                              lv_bar_set_value(f, 0, LV_ANIM_ON);
                         on_long_press:
                           - mqtt.publish:
                               topic: ${base}/cmd/trigger
                               payload: '{"action":"v_power_toggle","source":"${source}/pwr_all"}'
+                          - lvgl.widget.update: { id: dr_key_pwr_all, border_width: 3 }
+                          - delay: 250ms
+                          - lvgl.widget.update: { id: dr_key_pwr_all, border_width: 1 }
                     - button:
                         id: dr_tile_pwr_engines
                         styles: tile
