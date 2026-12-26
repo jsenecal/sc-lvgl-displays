@@ -112,6 +112,11 @@ screen. With the switch on, the situation picks the page as above; picking a pag
 and keeps the screen on that page until it is turned back on. The offline page still shows while
 the link is down.
 
+**Wake on connect (every screen):** a "Wake on connect" switch in Home Assistant, on by default.
+When the link comes up, a screen whose backlight was turned off lights up, so a screen switched
+off between sessions wakes when the game starts. Turning it off while the link is up keeps it
+off.
+
 **Offline page (every screen):** shown at boot and when the link is down: after 60 s without
 a message, or 60 s of a bridge status other than online. It shows what is missing (Wi-Fi, the
 broker, the bridge or the game), the last data received, the last vehicle and the uptime. When

@@ -9,8 +9,12 @@
 # define the script choose_page, showing page_offline while link_up is false. Changing page is a
 # display update only; nothing is sent to the game.
 #
-# Needs the substitutions font_small and font_big; offline_width sets the width of the status
-# panel.
+# Wake on connect (a switch in Home Assistant, on by default): when the link comes up, the
+# backlight turns on if it was off, so a screen switched off between sessions lights up when
+# the game starts. Turning the screen off while the link is up stays off.
+#
+# Needs the light backlight (boards/guition-p4-common.yaml), and the substitutions font_small
+# and font_big; offline_width sets the width of the status panel.
 
 substitutions:
   offline_width: 60%
@@ -40,6 +44,15 @@ globals:
     type: bool
     initial_value: "false"
 
+switch:
+  - platform: template
+    id: wake_on_connect
+    name: Wake on connect
+    icon: mdi:monitor-shimmer
+    entity_category: config
+    optimistic: true
+    restore_mode: RESTORE_DEFAULT_ON
+
 interval:
   - interval: 1s
     then:
@@ -54,6 +67,8 @@ interval:
           if (up && (!fresh || (!online && now - id(not_online_since) >= 60000))) up = false;
           // The first check after boot always picks the page, whatever page LVGL started on.
           if (up != id(link_up) || !id(link_checked)) {
+            if (up && !id(link_up) && id(wake_on_connect).state && !id(backlight).current_values.is_on())
+              id(backlight).turn_on().perform();
             id(link_up) = up;
             id(link_checked) = true;
             id(choose_page).execute();
